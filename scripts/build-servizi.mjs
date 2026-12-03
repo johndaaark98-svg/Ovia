@@ -8,6 +8,7 @@ import { FONTI_EN } from '../data/en/fonti.mjs';
 import { head, header, footer, esc, rich, calBtn, urlIn } from './lib/layout.mjs';
 import { UI, pathFor } from './lib/i18n.mjs';
 import { ctaBand, manifesto, sistemi, pipeline } from './lib/blocchi.mjs';
+import { inboxFunzioni } from './lib/inbox-blocco.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
@@ -99,6 +100,7 @@ function page(p, s, lang) {
     </section>
     <div class="sv-stats">${stats}</div>
   </div>
+${p.id === 'inbox' ? inboxFunzioni(lang) : ''}
 
   <section class="ov-section"><div class="ov-narrow rv">
     <p class="ov-eyebrow">${t.problem}</p>

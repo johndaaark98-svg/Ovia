@@ -26,9 +26,9 @@ export const PRODOTTI = [
     glyph: '<path class="g-line" d="M44 14 L20 34 L28 62 L60 62 L68 34 Z M44 14 L44 44 M20 34 L44 44 M68 34 L44 44 M28 62 L44 44 M60 62 L44 44"/><circle class="g-node" cx="44" cy="14" r="3"/><circle class="g-node" cx="20" cy="34" r="3"/><circle class="g-node" cx="68" cy="34" r="3"/><circle class="g-node" cx="28" cy="62" r="3"/><circle class="g-node" cx="60" cy="62" r="3"/><circle class="g-core" cx="44" cy="44" r="5"/>',
   },
   {
-    id: 'inbox', name: 'Ovia Inbox', short: 'Inbox', kicker: 'Email',
-    tagline: 'La tua casella, letta e capita.',
-    pitch: 'Ogni email riconosciuta per cliente, argomento e urgenza, assegnata e con bozza di risposta pronta da approvare.',
+    id: 'inbox', name: 'Ovia Inbox', short: 'Inbox', kicker: 'In evidenza · Email e PEC',
+    tagline: 'La posta di tutto lo studio, già ordinata.',
+    pitch: 'Email e PEC di tutte le caselle ordinate per tipo, compiti con scadenza assegnati a chi segue il cliente e bozze di risposta pronte: niente parte senza il clic di una persona.',
     keywords: ['email', 'posta', 'PEC', 'casella', 'smistamento', 'risposte automatiche', 'customer service', 'triage', 'agenti AI email'],
     glyph: '<path class="g-line" d="M12 44 L36 24 L60 40 L78 18 M36 24 L44 56 L60 40 M12 44 L44 56 L70 70"/><circle class="g-node" cx="12" cy="44" r="3"/><circle class="g-node" cx="60" cy="40" r="3"/><circle class="g-node" cx="78" cy="18" r="3"/><circle class="g-node" cx="70" cy="70" r="3"/><circle class="g-core" cx="36" cy="24" r="4.5"/><circle class="g-core" cx="44" cy="56" r="4.5"/>',
   },
