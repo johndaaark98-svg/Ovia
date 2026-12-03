@@ -1,6 +1,7 @@
 // Build completo: pagine servizio, blog (da content/blog/*.json), feed, sitemap, llms.txt.
 // Idempotente: si può rilanciare quando si vuole.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { SITE, PRODOTTI, urlOf } from '../data/prodotti.mjs';
 import { renderArticolo, renderIndice, renderFeed, loc } from './blog/render.mjs';
 import { pathFor } from './lib/i18n.mjs';
@@ -29,6 +30,28 @@ export function caricaArticoli() {
   return readdirSync(DIR).filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(DIR + f, 'utf8')))
     .filter(a => a.stato !== 'bozza')
     .sort((x, y) => y.data.localeCompare(x.data));
+}
+
+// Versione dei file di stile e script nei link (?v=impronta): quando un file cambia, cambia
+// l'indirizzo e il browser scarica subito quello nuovo invece di tenere la copia vecchia
+// (GitHub Pages fa tenere i file in memoria ai browser per 10 minuti). Vale per tutte le pagine,
+// generate e scritte a mano.
+function versionaRisorse() {
+  const imp = {};
+  const impronta = rel => (imp[rel] ??= existsSync(ROOT + rel) ? createHash('sha256').update(readFileSync(ROOT + rel)).digest('hex').slice(0, 10) : null);
+  const re = /((?:href|src)=")\/((?:assets\/[\w.-]+|landing)\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g;
+  const visita = dir => {
+    for (const n of readdirSync(ROOT + dir)) {
+      if (n === 'node_modules' || n.startsWith('.')) continue;
+      const rel = dir + n;
+      if (statSync(ROOT + rel).isDirectory()) { visita(rel + '/'); continue; }
+      if (!n.endsWith('.html')) continue;
+      const s = readFileSync(ROOT + rel, 'utf8');
+      const t = s.replace(re, (m, a, file) => { const h = impronta(file); return h ? `${a}/${file}?v=${h}"` : m; });
+      if (t !== s) writeFileSync(ROOT + rel, t);
+    }
+  };
+  visita('');
 }
 
 export async function buildTutto({ log = console.log } = {}) {
@@ -110,6 +133,7 @@ ${en.slice(0, 20).map(a => `- [${a.title}](${SITE.url}/en/blog/${a._en}.html): $
 - Email: ${SITE.email}
 - Sito: ${SITE.url}
 `);
+  versionaRisorse();
   log(`✓ Blog: ${articoli.length} articoli · sitemap ${urls.length} URL · feed · llms.txt`);
   return articoli;
 }
