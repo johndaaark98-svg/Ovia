@@ -4,7 +4,7 @@
 
 ## Servizi
 - [Ovia Second Brain](https://oviaitalia.it/servizi/second-brain.html): Chiamate, decisioni, note e impegni catturati, collegati al cliente giusto e ritrovati con una domanda.
-- [Ovia Inbox](https://oviaitalia.it/servizi/inbox.html): Ogni email riconosciuta per cliente, argomento e urgenza, assegnata e con bozza di risposta pronta da approvare.
+- [Ovia Inbox](https://oviaitalia.it/servizi/inbox.html): Email e PEC di tutte le caselle ordinate per tipo, compiti con scadenza assegnati a chi segue il cliente e bozze di risposta pronte: niente parte senza il clic di una persona.
 - [Ovia Lead Generation](https://oviaitalia.it/servizi/lead-generation.html): Risposta immediata ai nuovi contatti, qualifica, follow-up dei preventivi e riattivazione dei contatti freddi.
 - [Ovia Chiamate](https://oviaitalia.it/servizi/chiamate.html): Trascrizione e sintesi di chiamate e riunioni, trasformate in attività, scadenze e scheda cliente aggiornata.
 - [Ovia Documenti](https://oviaitalia.it/servizi/documenti.html): Richieste, controllo di ciò che arriva, solleciti mirati solo su ciò che manca, con storico di ogni invio.
@@ -17,7 +17,6 @@
 - [Ovia Circolarizzazione](https://oviaitalia.it/circolarizzazione.html): circolarizzazione dei creditori (enti fiscali e creditori privati) generata dalle regole del Codice della crisi, lettere in Word, termini di 30 giorni, stato passivo.
 - [Ovia Piano](https://oviaitalia.it/piano.html): simulatore del piano di ristrutturazione dei debiti, test di convenienza rispetto alla liquidazione controllata, preventivo compensi OCC ex DM 202/2014.
 - [Ovia Esecuzione](https://oviaitalia.it/esecuzione.html): vigilanza sull'esecuzione del piano omologato: rate, riparti, relazioni periodiche al giudice, inadempimenti, pagina riservata del debitore.
-- [Ovia Morosità](https://oviaitalia.it/morosita.html): per studi di amministrazione condominiale: solleciti, messa in mora, fascicolo per il decreto ingiuntivo, scadenze art. 1129 c.c.
 
 ## In lista d'attesa
 - [Ovia Radar](https://oviaitalia.it/radar.html): il radar delle nuove imprese per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese, segnala le imprese appena iscritte nella zona dello studio, le ordina per punteggio, spiega perché presentarsi e prepara la bozza del primo messaggio; non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.

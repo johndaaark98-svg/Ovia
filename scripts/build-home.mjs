@@ -10,6 +10,7 @@ import { head, header, footer, esc, calBtn, urlIn } from './lib/layout.mjs';
 import { ctaBand, sistemi } from './lib/blocchi.mjs';
 import { UI, pathFor } from './lib/i18n.mjs';
 import { bloccoHome } from './build-faq.mjs';
+import { inboxHome } from './lib/inbox-blocco.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ALT = { it: '/', en: '/en/' };
@@ -156,7 +157,7 @@ const T = {
       ['Ogni passaggio tracciato', 'Modifiche, chiamate, approvazioni: chi ha fatto cosa e quando, sempre consultabile.'],
     ],
     caseBridge: 'Lo stesso metodo, costruito sul processo del tuo studio.',
-    pkTag: 'Per OCC, gestori della crisi e consulenti del sovraindebitamento', pkH: 'Una suite che segue la pratica dall\'apertura all\'esdebitazione.', pkP: 'Quattro strumenti pronti, ognuno vendibile da solo, con una persona che approva ogni passaggio. Attivi in dieci giorni, configurati dallo studio senza un tecnico.', pkBtn: 'Scopri la suite', pkDemo: 'Prova la demo', pkList: [['Ovia Pratiche', 'Dalla chiamata alla pratica pronta, con documenti e solleciti.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Enti fiscali e creditori privati: lettere, PEC, scadenze, stato passivo.', '/circolarizzazione.html'], ['Ovia Piano', 'Simulatore del piano, test di convenienza, preventivo compensi OCC.', '/piano.html'], ['Ovia Esecuzione', 'Rate, riparti e relazioni al giudice per tutti gli anni del piano.', '/esecuzione.html']], moTag: 'Per amministratori di condominio', moH: 'La morosità condominiale gestita come una procedura.', moP: 'Sollecito, messa in mora, pagina del condomino, fascicolo per l\'avvocato: ogni moroso ha una fase, una scadenza e la lettera successiva pronta da approvare. Scadenze art. 1129 c.c. calcolate per ogni posizione. 990 € di attivazione.', moBtn: 'Scopri Ovia Morosità',
+    pkTag: 'Per OCC, gestori della crisi e consulenti del sovraindebitamento', pkH: 'Una suite che segue la pratica dall\'apertura all\'esdebitazione.', pkP: 'Quattro strumenti pronti, ognuno vendibile da solo, con una persona che approva ogni passaggio. Attivi in dieci giorni, configurati dallo studio senza un tecnico.', pkBtn: 'Scopri la suite', pkDemo: 'Prova la demo', pkList: [['Ovia Pratiche', 'Dalla chiamata alla pratica pronta, con documenti e solleciti.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Enti fiscali e creditori privati: lettere, PEC, scadenze, stato passivo.', '/circolarizzazione.html'], ['Ovia Piano', 'Simulatore del piano, test di convenienza, preventivo compensi OCC.', '/piano.html'], ['Ovia Esecuzione', 'Rate, riparti e relazioni al giudice per tutti gli anni del piano.', '/esecuzione.html']],
     raTag: 'Lista d\'attesa aperta · per commercialisti e consulenti del lavoro', raH: 'Ovia Radar: arriva per primo dalle nuove imprese della tua zona.', raP: 'Il radar delle nuove imprese per lo studio professionale. Ogni notte legge il Registro Imprese; al mattino ti mostra quelle appena nate vicino a te, con il motivo per presentarti; la bozza del primo messaggio la prepara quando la chiedi. Non invia niente da solo. I primi 30 professionisti entrano a 29 € al mese invece di 49.', raBtn: 'Entra in lista d\'attesa',
     founder: 'Luca Lorenzo', founderRole: 'Fondatore e CEO', story: 'La nostra storia',
     founderAlt: 'Luca Lorenzo, fondatore e CEO di Ovia',
@@ -296,7 +297,7 @@ const T = {
       ['Every step logged', 'Edits, calls, approvals: who did what and when, always available.'],
     ],
     caseBridge: 'The same method, built on your firm’s own process.',
-    pkTag: 'For debt-restructuring bodies, crisis managers and consultants', pkH: 'A suite that follows the case from opening to discharge.', pkP: 'Four ready tools, each sold on its own, with a person approving every step. Live in ten days, configured by the firm without a developer. Italian only for now.', pkBtn: 'Discover the suite', pkDemo: 'Try the demo', pkList: [['Ovia Pratiche', 'From the call to a ready case, with documents and reminders.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Tax bodies and private creditors: letters, PEC, deadlines, liabilities statement.', '/circolarizzazione.html'], ['Ovia Piano', 'Plan simulator, convenience test, OCC fee estimate.', '/piano.html'], ['Ovia Esecuzione', 'Instalments, distributions and reports to the judge for every year of the plan.', '/esecuzione.html']], moTag: 'For condominium administrators', moH: 'Condominium arrears handled as a procedure.', moP: 'Reminder, formal notice, a page for the debtor, a ready file for the lawyer: every arrear has a stage, a deadline and the next letter ready for approval. Italian only for now. €990 activation.', moBtn: 'Discover Ovia Morosità',
+    pkTag: 'For debt-restructuring bodies, crisis managers and consultants', pkH: 'A suite that follows the case from opening to discharge.', pkP: 'Four ready tools, each sold on its own, with a person approving every step. Live in ten days, configured by the firm without a developer. Italian only for now.', pkBtn: 'Discover the suite', pkDemo: 'Try the demo', pkList: [['Ovia Pratiche', 'From the call to a ready case, with documents and reminders.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Tax bodies and private creditors: letters, PEC, deadlines, liabilities statement.', '/circolarizzazione.html'], ['Ovia Piano', 'Plan simulator, convenience test, OCC fee estimate.', '/piano.html'], ['Ovia Esecuzione', 'Instalments, distributions and reports to the judge for every year of the plan.', '/esecuzione.html']],
     raTag: 'Waiting list open · for accountants and employment consultants', raH: 'Ovia Radar: be the first to reach the new companies in your area.', raP: 'The new-company radar for professional firms. It reads the Italian Business Register every night; in the morning it shows you the companies just set up near you, with a reason to introduce yourself; it drafts the first message when you ask. It never sends anything on its own. The first 30 professionals join at €29 a month instead of €49. Italian only for now.', raBtn: 'Join the waiting list',
     founder: 'Luca Lorenzo', founderRole: 'Founder and CEO', story: 'Our story',
     founderAlt: 'Luca Lorenzo, founder and CEO of Ovia',
@@ -385,6 +386,8 @@ function pagina(lang) {
     </div>
   </section>
 
+  ${inboxHome(lang)}
+
   <section class="ov-section kit-sec" id="sistema"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(t.kit.h)}</h2>
     <p class="ov-lead">${esc(t.kit.p)}</p>
@@ -429,14 +432,6 @@ function pagina(lang) {
           <ul class="hm-pk-list">${t.pkList.map(([n, d, h]) => `<li><a href="${h}"><strong>${esc(n)}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul>
         </div>
         <div class="hm-pk-cta"><a class="ov-btn" href="/sovraindebitamento.html">${esc(t.pkBtn)}</a><a class="ov-btn ov-btn-ghost" href="/pacchetti.html#demo">${esc(t.pkDemo)}</a></div>
-      </div>
-      <div class="hm-pk-in hm-pk-mo">
-        <div>
-          <p class="case-tag">${esc(t.moTag)}</p>
-          <h2 class="ov-h2">${esc(t.moH)}</h2>
-          <p class="ov-lead">${esc(t.moP)}</p>
-        </div>
-        <div class="hm-pk-cta"><a class="ov-btn" href="/morosita.html">${esc(t.moBtn)}</a></div>
       </div>
       <div class="hm-pk-in hm-pk-ra">
         <div>
