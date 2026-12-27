@@ -3,7 +3,7 @@
    Il pallino blu del logo significa "in attesa": ogni sistema Ovia prepara
    il lavoro e poi si ferma finché una persona non approva.
    0. Trova la tua strada: tre domande che portano a Impara, Usa o Fai costruire.
-   1. Coda di approvazione (hero): tieni premuto il pallino per approvare.
+   1. Apertura: è arrivato, Ovia prepara, decidi tu (tieni premuto il pallino).
    2. Monta il tuo sistema: il flusso reale in cinque pezzi, il pallino indica cosa fare.
    Pallino di chiusura e manifesto sono in ovia-pages.js (condivisi).
    Testi e scenari arrivano dal JSON #hx-data (generato da scripts/build-home.mjs).
@@ -33,7 +33,7 @@ const ovHome = () => {
      Si ferma fuori schermo e con le animazioni ridotte resta una griglia statica. */
   const field = (() => {
     const sec = document.querySelector('.hx'), cv = sec && sec.querySelector('.hx-field');
-    const origin = sec && sec.querySelector('[data-hx-dot]');
+    const origin = sec && sec.querySelector('[data-hx-press]');
     if (!cv || !origin || !cv.getContext) return { pulse() {} };
     const ctx = cv.getContext('2d');
     const GAP = 26, SPEED = 300, SIGMA = 44, PERIOD = 3200, HALO = 120;
@@ -375,110 +375,124 @@ const ovHome = () => {
     attiva(0);
   }
 
-  /* ---------- 1. Coda di approvazione ---------- */
+  /* ---------- 1. Apertura: è arrivato, Ovia prepara, decidi tu ----------
+     Una storia sola in tre righe. Il pallino dice sempre a che punto siamo: sta sulla riga che
+     lavora, poi scende al suo posto, cresce e si ferma. Da lì in poi non succede niente finché
+     il visitatore non lo tiene premuto. La prima volta nella sessione la storia parte da sola,
+     una volta; poi si muove solo quando qualcuno tocca. Con «riduci movimento» tutto è fermo e leggibile. */
   const stage = document.querySelector('[data-hx-stage]');
-  if (stage) {
-    const Q = D.q;
-    const queue = stage.querySelector('[data-hx-queue]');
-    const dot = stage.querySelector('[data-hx-dot]');
-    const press = dot.parentElement;
-    const ring = dot.querySelector('circle');
-    const nEl = stage.querySelector('[data-hx-n]');
-    const cEl = stage.querySelector('[data-hx-count]');
-    const C = 2 * Math.PI * 57;
-    const no = stage.querySelector('[data-hx-no]');
-    let next = 3, refill = 0;
+  if (stage && D.ap) {
+    const A = D.ap, lato = stage.parentElement, uno = s => stage.querySelector(s), tutti = s => [...stage.querySelectorAll(s)];
+    const press = uno('[data-hx-press]'), dot = uno('[data-hx-dot]'), giro = dot.querySelector('circle'), no = uno('[data-hx-no]');
+    const tabs = tutti('[data-caso]'), pista = uno('.ap-tabs'), tappe = tutti('.ap-et i');
+    const msg = tutti('.ap-v'), leg = tutti('.ap-legge'), boz = tutti('.ap-boz'), esi = tutti('.ap-esito:not(.ap-ind)'), ind = uno('.ap-ind');
+    const et = uno('[data-ap-et]'), hint = uno('[data-ap-hint]'), azione = uno('[data-ap-azione]');
+    const voce = lato.querySelector('[data-ap-voce]'), poi = lato.querySelector('[data-ap-poi]');
+    const C = 358.15, pausa = ms => new Promise(r => setTimeout(r, ms));
+    let caso = 0, fase = 'decidi', turno = 0, vuota = false, toccato = false, viaggio = 0;
 
-    ring.style.strokeDasharray = C;
-    ring.style.strokeDashoffset = C;
-    queue.dataset.empty = Q.empty;
-
-    const live = () => [...queue.querySelectorAll('.hx-card:not(.is-done)')];
-    const layout = () => {
-      const cs = live();
-      cs.forEach((c, i) => {
-        c.style.setProperty('--i', i);
-        c.classList.toggle('is-top', i === 0);
-        c.setAttribute('aria-hidden', i ? 'true' : 'false');
+    // centro di un elemento dentro il riquadro, senza contare le trasformazioni in corso
+    const centro = e => { let x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (let n = e; n && n !== stage; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+    const posa = () => {
+      const i = fase === 'arriva' ? 0 : fase === 'prepara' || fase === 'pronto' ? 1 : -1, s = dot.style;
+      if (i < 0) { s.setProperty('--tx', '0px'); s.setProperty('--ty', '0px'); s.setProperty('--k', 1); return; }
+      const [ax, ay] = centro(tappe[i]), [bx, by] = centro(press);
+      s.setProperty('--tx', (ax - bx) + 'px'); s.setProperty('--ty', (ay - by) + 'px'); s.setProperty('--k', 8 / press.offsetWidth);
+      s.setProperty('--mx', '0px'); s.setProperty('--my', '0px');
+    };
+    const metti = f => {
+      fase = f; stage.dataset.fase = f;
+      msg.forEach((e, i) => e.classList.toggle('is-on', i === caso && !vuota));
+      leg.forEach((e, i) => e.classList.toggle('is-on', i === caso && f === 'prepara'));
+      esi.forEach((e, i) => e.classList.toggle('is-on', i === caso && f === 'fatto'));
+      boz.forEach((e, i) => {
+        e.classList.toggle('is-on', i === caso && (f === 'pronto' || f === 'decidi'));
+        e.classList.toggle('is-via', i === caso && f === 'fatto'); e.classList.toggle('is-giu', i === caso && f === 'indietro');
       });
-      nEl.textContent = cs.length;
-      stage.classList.toggle('is-empty', cs.length === 0);
-      dot.setAttribute('aria-disabled', cs.length ? 'false' : 'true');
+      ind.classList.toggle('is-on', f === 'indietro');
+      et.textContent = f === 'arriva' || f === 'prepara' ? A.prepara : A.pronto;
+      hint.textContent = f === 'fatto' ? A.fatto : f === 'indietro' ? '' : A.tocca;
+      dot.setAttribute('aria-disabled', f === 'decidi' ? 'false' : 'true');
+      azione.textContent = A.casi[caso].azione;
+      tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === caso ? 'true' : 'false'));
+      pista.style.setProperty('--k', caso);
+      posa();
     };
-    const card = ([k, t, m, esito]) => {
-      const li = el('li', 'hx-card is-in');
-      li.append(el('span', 'k', k), el('strong', '', t), el('span', 'm', m), el('em', 'st', Q.pending));
-      li.dataset.esito = esito;
-      return li;
-    };
-    live().forEach((c, i) => { c.dataset.esito = Q.pool[i][3]; });
-    const add = () => {
-      refill = 0;
-      if (live().length >= 3) return;
-      const li = card(Q.pool[next++ % Q.pool.length]);
-      li.style.setProperty('--i', live().length);
-      queue.append(li);
-      requestAnimationFrame(() => requestAnimationFrame(() => { li.classList.remove('is-in'); layout(); }));
-      if (live().length < 3) refill = setTimeout(add, 2600);
-    };
-    const burst = () => {
-      if (RM) return;
-      const b = el('span', 'hx-burst');
-      press.append(b);
-      setTimeout(() => b.remove(), 1000);
+    const viaggia = () => { dot.classList.add('is-viaggio'); clearTimeout(viaggio); viaggio = setTimeout(() => dot.classList.remove('is-viaggio'), 700); };
+
+    // un caso dall'inizio: arriva, Ovia prepara per un secondo, il pallino scende e aspetta
+    const racconta = async (i, prima) => {
+      const io = ++turno, oltre = () => io !== turno;
+      caso = i;
+      if (RM) { vuota = false; metti('decidi'); return; }
+      if (!prima) { vuota = true; viaggia(); metti('arriva'); await pausa(380); if (oltre()) return; }
+      vuota = false; metti('arriva');
+      await pausa(prima ? 1000 : 700); if (oltre()) return;
+      viaggia(); metti('prepara');
+      await pausa(1150); if (oltre()) return;
+      metti('pronto');
+      await pausa(550); if (oltre()) return;
+      viaggia(); metti('decidi');
+      if (prima) invito(); else voce.textContent = A.voce.replace('{nome}', A.casi[i].nome).replace('{da}', A.casi[i].da);
     };
 
-    // Una proposta esce dalla coda: approvata (va a destra, l'onda blu parte) o rimandata indietro (torna a sinistra).
-    const esci = ok => {
-      const top = live()[0];
-      if (!top) return;
-      top.classList.add('is-done', ok ? 'is-ok' : 'is-no');
-      top.querySelector('.st').textContent = ok ? Q.ok : Q.no;
-      nEl.textContent = live().length;
-      setTimeout(() => { top.classList.add('is-out'); top.setAttribute('aria-hidden', 'true'); setTimeout(layout, RM ? 0 : 220); }, RM ? 0 : 480);
-      setTimeout(() => top.remove(), RM ? 50 : 1100);
+    const decidi = ok => {
+      if (fase !== 'decidi') return;
+      const io = ++turno;
+      metti(ok ? 'fatto' : 'indietro');
+      voce.textContent = ok ? A.casi[caso].esito : A.indietro;
       if (ok) {
-        burst(); field.pulse();
-        dot.classList.remove('is-go'); void dot.offsetWidth; dot.classList.add('is-go');
+        poi.classList.add('is-on');
+        if (!RM) { const s = el('span', 'ap-scia'); press.append(s); setTimeout(() => s.remove(), 1000); field.pulse(); }
       }
-      cEl.textContent = ok ? Q.okMsg.replace('{esito}', top.dataset.esito) : Q.noMsg;
-      if (!refill) refill = setTimeout(add, live().length ? 2200 : 1400);
+      pausa(ok ? 2400 : 2200).then(() => { if (io === turno) racconta((caso + 1) % A.casi.length); });
     };
 
-    layout();
     holdToApprove(dot, {
       ms: 850,
-      onProgress: p => { ring.style.strokeDashoffset = C * (1 - p); toccato = true; },
-      onDone: () => { ring.style.strokeDashoffset = C; esci(true); },
+      onProgress: p => { giro.style.strokeDashoffset = C * (1 - p); stage.style.setProperty('--p', p.toFixed(3)); toccato = true; },
+      onDone: () => { giro.style.strokeDashoffset = C; stage.style.setProperty('--p', 0); decidi(true); },
     });
-    if (no) no.addEventListener('click', () => { toccato = true; esci(false); });
+    no.addEventListener('click', () => { toccato = true; decidi(false); });
+    tabs.forEach((b, i) => b.addEventListener('click', () => { toccato = true; racconta(i); }));
+    addEventListener('resize', posa);
 
-    // Un invito solo: poco dopo l'ingresso l'anello si riempie appena e torna indietro, per far vedere il gesto.
-    let toccato = false;
-    const invito = () => {
-      if (RM || toccato || !('IntersectionObserver' in window)) return;
-      const io = new IntersectionObserver(es => {
-        if (!es[0].isIntersecting) return;
-        io.disconnect();
-        setTimeout(() => {
-          if (toccato) return;
-          ring.animate([{ strokeDashoffset: C }, { strokeDashoffset: C * .62, offset: .45 }, { strokeDashoffset: C }], { duration: 1500, easing: 'cubic-bezier(.6,0,.1,1)' });
-        }, 1300);
-      }, { threshold: .6 });
-      io.observe(press);
-    };
-    invito();
+    // un invito solo: l'anello si riempie appena e torna indietro, per far vedere il gesto
+    const invito = () => setTimeout(() => {
+      if (!RM && !toccato && giro.animate) giro.animate([{ strokeDashoffset: C }, { strokeDashoffset: C * .6, offset: .45 }, { strokeDashoffset: C }], { duration: 1500, easing: 'cubic-bezier(.6,0,.1,1)' });
+    }, 1100);
+
+    // La prima volta la storia parte da sola: dopo l'animazione d'ingresso, quando il riquadro si vede.
+    const ingresso = () => new Promise(ok => {
+      const r = document.documentElement, attivo = () => r.classList.contains('oi-attesa') || document.getElementById('ovia-ingresso');
+      if (!attivo()) { ok(); return; }
+      const t = setInterval(() => { if (!attivo()) { clearInterval(t); ok(); } }, 100);
+      document.addEventListener('ovia:onda', () => setTimeout(() => { clearInterval(t); ok(); }, 400), { once: true });
+    });
+    const inVista = () => new Promise(ok => {
+      if (!('IntersectionObserver' in window)) { ok(); return; }
+      const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect(); ok(); } }, { threshold: .45 });
+      o.observe(stage);
+    });
+    if (lato.classList.contains('ap-prima')) {
+      const io = ++turno;
+      vuota = true; dot.classList.add('is-fermo'); metti('arriva'); stage.dataset.viva = '';
+      ingresso().then(inVista).then(() => {
+        dot.classList.remove('is-fermo');
+        try { sessionStorage.setItem('ovia-apertura', '1'); } catch { /* niente memoria: riparte alla prossima visita */ }
+        if (io === turno) racconta(0, true);
+      });
+    } else { metti('decidi'); stage.dataset.viva = ''; if (!RM) inVista().then(invito); }
 
     // Il pallino segue appena il puntatore (solo mouse).
     if (!RM && matchMedia('(hover: hover)').matches) {
       let raf = 0, mx = 0, my = 0;
       stage.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || dot.classList.contains('is-holding')) return;
-        const r = press.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(10, d * .05) / d;
+        if (e.pointerType !== 'mouse' || fase !== 'decidi' || dot.classList.contains('is-holding')) return;
+        const r = press.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(8, d * .04) / d;
         mx = dx * k; my = dy * k;
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; dot.style.setProperty('--mx', mx + 'px'); dot.style.setProperty('--my', my + 'px'); });
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (fase !== 'decidi') return; dot.style.setProperty('--mx', mx + 'px'); dot.style.setProperty('--my', my + 'px'); });
       });
       stage.addEventListener('pointerleave', () => { dot.style.setProperty('--mx', '0px'); dot.style.setProperty('--my', '0px'); });
     }
