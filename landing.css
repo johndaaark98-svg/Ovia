@@ -110,7 +110,7 @@
 .lp-step p { color: var(--body); font-size: 15px; line-height: 1.55; }
 
 /* FAQ */
-.lp-faq { border-top: 1px solid var(--line); }
+.lp-faq { margin-top: 28px; border-top: 1px solid var(--line); }
 .lp-faq-item { border-bottom: 1px solid var(--line); }
 .lp-faq-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; font: 600 19px/1.4 var(--font); color: var(--ink); padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .lp-faq-q .plus { color: var(--ink); font-size: 21px; font-weight: 400; transition: transform .2s; flex-shrink: 0; line-height: 1; }
@@ -119,7 +119,7 @@
 .lp-faq-item.open .lp-faq-a { max-height: 400px; padding-bottom: 24px; }
 
 /* Richiesta demo */
-.lp-final-cta { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; padding: clamp(32px, 5vw, 64px); border-radius: var(--radius); background: var(--mist); border: 1px solid var(--line); }
+.lp-final-cta { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; gap: 0 clamp(32px, 6vw, 80px); align-items: start; padding: clamp(32px, 5vw, 64px); border-radius: var(--radius); background: var(--mist); border: 1px solid var(--line); }
 .lp-final-cta > h2, .lp-final-cta > p { grid-column: 1; }
 .lp-final-cta h2 { font-size: var(--t-h2); font-weight: 600; margin-bottom: 14px; letter-spacing: -.019em; line-height: 1.15; color: var(--ink); }
 .lp-final-cta p { color: var(--body); font-size: 17px; line-height: 1.55; margin-bottom: 16px; }

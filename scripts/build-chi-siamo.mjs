@@ -125,7 +125,7 @@ const CSS = `<style id="cs-css">
 .cs-steps li:last-child::before{background:var(--accent);left:-8px;top:4px;width:15px;height:15px;animation:ov-ping 2.4s ease-out infinite}
 .cs-steps h3{font-family:var(--font-display);font-size:17px;margin:0 0 6px;color:var(--text)}
 .cs-steps p{font-size:15px;color:var(--muted);margin:0;line-height:1.55}
-.cs-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(28px,5vw,56px) 0 clamp(36px,5vw,56px)}
+.cs-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center;padding:var(--testa) 0 0}
 .cs-hero .bl-hero{padding:0}
 .cs-founder{max-width:820px}
 .cs-photo{position:relative;background:none}
@@ -133,10 +133,10 @@ const CSS = `<style id="cs-css">
 .cs-hero .cs-photo{max-width:420px;justify-self:end;width:100%}
 .cs-photo figcaption{padding-top:14px;margin-top:14px;border-top:1px solid var(--line);font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
 .cs-photo figcaption span{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:2px}
-.cs-name{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:6px 0 6px}
-.cs-role{color:var(--accent);font-weight:600;font-size:15px;letter-spacing:.04em;margin-bottom:22px}
+.cs-name{font-family:var(--font-display);font-size:var(--t-h2);font-weight:600;letter-spacing:-.019em;line-height:1.12;margin:6px 0 6px}
+.cs-role{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:22px}
 .cs-founder p.bio{color:var(--muted);font-size:17px;line-height:1.7;margin-bottom:22px}
-.cs-quote{margin:0;padding:18px 0 18px 22px;border-left:3px solid var(--ink);font-family:var(--font-display);font-size:clamp(18px,2.2vw,22px);line-height:1.4;color:var(--text)}
+.cs-quote{margin:0;padding:18px 0 18px 22px;border-left:3px solid var(--accent);font-family:var(--font-display);font-size:var(--t-h4);line-height:1.35;letter-spacing:-.014em;color:var(--text)}
 @media (max-width:860px){.cs-story,.cs-hero{grid-template-columns:1fr}.cs-hero .cs-photo{justify-self:start;max-width:340px}}
 </style>`;
 

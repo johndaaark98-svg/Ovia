@@ -426,7 +426,7 @@ input[type=range].sv-range::-moz-range-thumb { width: 16px; height: 16px; border
 .ar-disclosure { margin-top: 34px; font-size: 14px; color: var(--muted); line-height: 1.6; padding: 16px 0 0; border-top: 1px solid var(--line); }
 
 /* ---------- Pagina FAQ ---------- */
-.fq-search { width: 100%; flex: none; margin-bottom: 16px; padding: 14px 16px; font-size: 15px; }
+.fq-search { width: 100%; flex: none; margin: 32px 0 16px; padding: 14px 16px; font-size: 15px; }
 .fq-filters { margin-bottom: 8px; }
 .fq-group { margin-top: 48px; scroll-margin-top: 96px; }
 .fq-h2 { font-size: var(--t-h4); letter-spacing: -.014em; margin-bottom: -12px; }
@@ -607,7 +607,7 @@ input[type=range].sv-range::-moz-range-thumb { width: 16px; height: 16px; border
 }
 
 /* Due sistemi */
-.hm-sys { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: 48px; }
+.hm-sys { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: clamp(40px, 5vw, 64px); }
 .hm-sys h3 { font-size: 24px; letter-spacing: -.014em; margin-bottom: 6px; }
 .hm-sys .goal { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
 .hm-svc { list-style: none; border-top: 1px solid var(--ink); }
