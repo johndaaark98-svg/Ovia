@@ -6,7 +6,7 @@
 // della piattaforma. Poi si rilancia `npm run sito`.
 // =====================================================================
 
-// Indirizzo della piattaforma (accesso, acquisto, corsi, recesso, attestati).
+// Indirizzo della piattaforma (accesso, acquisto, corsi, recesso, certificati).
 // È scritto SOLO qui: si cambia questa riga, si rilancia `npm run sito` e tutto il
 // sito lo segue. Definitivo: https://academy.oviaitalia.it (appena il DNS è attivo).
 // La prova giocabile ha la stessa variabile in academy/prova/dati.js.
@@ -30,7 +30,7 @@ export const AVVISO_GIORNI = 90;
 export const CORSO = {
   slug: 'dirigere-un-progetto-ai',
   titolo: 'Dirigere un progetto AI',
-  attestato: 'Dirigere un progetto AI. Project management di sistemi AI su dati riservati',
+  certificato: 'Dirigere un progetto AI. Project management di sistemi AI su dati riservati',
   path: '/academy/dirigere-un-progetto-ai.html',
   prova: '/academy/prova/',
   // numeri veri del corso: usare solo questi
@@ -140,7 +140,7 @@ export const MONDI = [
 export const T = {
   seo: {
     title: 'Corso: dirigere un progetto AI senza programmare | Ovia Academy',
-    desc: `Impara a dirigere un progetto AI anche se non sai programmare: 11 mondi in 3D, il piano del tuo progetto in PDF, attestato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
+    desc: `Impara a dirigere un progetto AI anche se non sai programmare: 11 mondi in 3D, il piano del tuo progetto in PDF e il certificato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
   },
   hero: {
     et: 'Corso online · circa 6 ore, quando vuoi',
@@ -171,7 +171,7 @@ export const T = {
     no: [
       'vuoi imparare a scrivere codice: qui impari a guidare chi lo scrive;',
       'cerchi trucchi per fare domande migliori a una chat: qui si parla di sistemi interi;',
-      'ti serve un titolo riconosciuto o un parere legale sul tuo caso: qui trovi un metodo e un attestato di completamento.',
+      'ti serve un titolo riconosciuto o un parere legale sul tuo caso: qui trovi un metodo e un certificato di completamento.',
     ],
   },
   saprai: {
@@ -192,7 +192,7 @@ export const T = {
       ['Giochi', 'Muovi Pallino nel mondo 3D, con la tastiera o con il dito. Ogni tappa è una lezione breve, con un disegno e un esempio. Se preferisci, la ascolti.'],
       ['Fai il tuo progetto', 'Lungo la strada trovi 22 domande sul tuo lavoro. Rispondi con parole tue: le risposte restano salvate.'],
       ['Superi i guardiani', 'Alla fine di ogni mondo un guardiano ti fa cinque domande. Ogni risposta giusta rompe uno scudo. Se sbagli trovi il perché, e riprovi.'],
-      ['Porti a casa due cose', 'Il Piano del tuo progetto in PDF e un attestato con il tuo nome e un codice che chiunque può controllare.'],
+      ['Porti a casa due cose', 'Il Piano del tuo progetto in PDF e un certificato con il tuo nome e un codice che chiunque può controllare.'],
     ],
   },
   scene: {
@@ -236,7 +236,7 @@ export const T = {
       ['Verifica di sicurezza', '54 domande per capire se un sistema regge, 17 bloccanti.'],
       ['Le 20 domande del project manager', 'Da tenere davanti a ogni riunione.'],
       ['Glossario', 'Oltre 160 termini spiegati con parole normali, a un clic da ogni lezione.'],
-      ['Attestato di completamento', 'Con il tuo nome, un codice e una pagina pubblica di verifica.'],
+      ['Certificato di completamento', 'Con il tuo nome, un codice e una pagina pubblica di verifica.'],
       ['Accesso senza scadenza', 'Computer, tablet e telefono. Riprendi sempre da dove eri.'],
     ],
   },
@@ -255,12 +255,12 @@ export const T = {
     p: 'Poco, di proposito: vogliamo che lo facciano in tanti. Il prezzo è uno, è scritto qui e vale per tutti.',
     uno: {
       h: 'Per te', sotto: 'IVA inclusa, una volta sola',
-      voci: ['Tutto il corso, senza livelli a pagamento', 'Il Piano del tuo progetto in PDF', 'L’attestato con il codice di verifica', 'Computer, tablet e telefono, con i progressi salvati', `Accesso senza scadenza, garantito per almeno ${GARANZIA_MESI} mesi`, `Rimborso completo entro ${RECESSO_GIORNI} giorni`],
+      voci: ['Tutto il corso, senza livelli a pagamento', 'Il Piano del tuo progetto in PDF', 'Il certificato con il codice di verifica', 'Computer, tablet e telefono, con i progressi salvati', `Accesso senza scadenza, garantito per almeno ${GARANZIA_MESI} mesi`, `Rimborso completo entro ${RECESSO_GIORNI} giorni`],
       cta: 'Iscriviti',
     },
     team: {
       h: 'Per il tuo gruppo', sotto: 'Studio, azienda, associazione, classe',
-      p: 'Compri i posti una volta e ricevi un codice. Ognuno crea il suo account, attiva il suo posto e ha progressi, Piano e attestato suoi.',
+      p: 'Compri i posti una volta e ricevi un codice. Ognuno crea il suo account, attiva il suo posto e ha progressi, Piano e certificato suoi.',
       etichetta: 'Quante persone?', cta: 'Acquista i posti',
       oltre: 'Più di 50 persone? Scrivici.',
     },
@@ -270,11 +270,11 @@ export const T = {
     p: 'Se il corso non fa per te, entro 14 giorni dall’acquisto riavrai tutto quello che hai pagato. Non chiediamo spiegazioni e vale anche se hai già cominciato. Si fa da soli, in un minuto, senza scrivere a nessuno.',
     btn: 'Recedi dal contratto qui',
   },
-  attestato: {
-    h: 'L’attestato, detto com’è.',
+  certificato: {
+    h: 'Il certificato, detto com’è.',
     p: 'Lo ricevi quando hai completato tutte le tappe e superato gli undici guardiani.',
     si: ['Dice che hai completato il corso, con nome, data e codice', 'Chi lo riceve controlla il codice su una pagina pubblica', 'Puoi metterlo nel curriculum o su LinkedIn'],
-    no: ['Non è un titolo di studio', 'Non è una certificazione professionale né un’abilitazione'],
+    no: ['Non è un titolo di studio', 'Non è una certificazione professionale né un’abilitazione', 'Non è rilasciato da un ente accreditato: lo rilascia Ovia'],
   },
   fine: {
     h: 'Il primo mondo è gratis. Comincia da lì.',
@@ -289,14 +289,14 @@ export const FAQ_CORSO = [
   ['Funziona dal telefono?', 'Sì: telefono, tablet e computer. Sul telefono muovi Pallino con il dito, al computer con la tastiera. Inizi su un dispositivo e riprendi su un altro. Se il tuo non regge il 3D, c’è la versione a mappa con le stesse lezioni.'],
   ['Posso provarlo prima di pagare?', 'Sì. Il primo mondo, «Il Campo Base», è gratis e senza registrazione: 5 lezioni, un laboratorio e il primo guardiano. [Giocalo adesso](/academy/prova/).'],
   ['Devo avere già un progetto in mente?', 'No. Se ce l’hai, esci con il suo Piano. Se non ce l’hai, segui il caso guida: Terraferma, un’associazione inventata con problemi molto reali. Potrai tornare e rispondere quando il progetto arriva.'],
-  ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato. Non devi spiegare perché. Con il recesso si chiudono l’accesso e l’eventuale attestato.'],
-  ['Quando scade l’accesso?', 'Non scade. Lo garantiamo per almeno 24 mesi dall’acquisto. Se un giorno dovessimo chiudere il corso, ti avvisiamo 90 giorni prima, così hai il tempo di finirlo e di scaricare Piano e attestato.'],
+  ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato. Non devi spiegare perché. Con il recesso si chiude l’accesso e l’eventuale certificato viene revocato.'],
+  ['Quando scade l’accesso?', 'Non scade. Lo garantiamo per almeno 24 mesi dall’acquisto. Se un giorno dovessimo chiudere il corso, ti avvisiamo 90 giorni prima, così hai il tempo di finirlo e di scaricare Piano e certificato.'],
   ['Posso comprarlo per i miei collaboratori, o regalarlo?', 'Sì. Quando acquisti più posti ricevi un codice da girare a chi vuoi: ognuno crea il proprio account e attiva il suo posto. ' + `Da ${PREZZI.fasce[1].da} posti costa ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Per regalarne uno solo, quando acquisti spunta «È un regalo»: ricevi un codice da consegnare a chi vuoi tu.`],
   ['Ricevo la fattura?', 'Se acquisti con partita IVA inserisci i dati al momento del pagamento e la ricevi da L3 Innovation S.r.l., la società che gestisce Ovia. In ogni caso ti arriva per email la conferma dell’ordine.'],
   ['Come si paga?', 'Online, su una pagina protetta di Stripe: i metodi disponibili li vedi lì. I dati della tua carta non passano da noi. È un pagamento unico: nessun abbonamento, nessun rinnovo.'],
-  ['L’attestato vale come titolo?', 'No, ed è giusto dirlo prima. È un attestato di completamento: dice che hai fatto tutto il percorso e superato le prove, e chiunque può controllarlo con il codice. Non è un titolo di studio, non è una certificazione professionale e non abilita a nessuna professione.'],
+  ['Il certificato vale come titolo?', 'No, ed è giusto dirlo prima. È un certificato di completamento: dice che hai fatto tutto il percorso e superato le prove, e chiunque può controllarlo con il codice. Non è un titolo di studio né una certificazione professionale, non è rilasciato da un ente accreditato e non abilita a nessuna professione.'],
   ['È una consulenza legale?', 'No. Il corso spiega in parole semplici le regole su dati e AI e ti insegna quali domande portare a chi se ne occupa. Per decidere sul tuo caso serve un avvocato o chi segue la privacy per te.'],
-  ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, attestato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Ti chiediamo solo di non scriverci dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
+  ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, certificato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Ti chiediamo solo di non scriverci dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
   ['Se cambia una legge, il corso si aggiorna?', 'Quando correggiamo una lezione la trovi aggiornata nel tuo corso, senza pagare altro. Le fonti ufficiali sono elencate nel corso, con il link: puoi controllare da te.'],
 ];
 
@@ -323,13 +323,13 @@ export const T_HUB = {
     voci: [
       ['Si giocano', 'Ogni argomento è un mondo da attraversare. Una tappa dura dai 3 ai 5 minuti: si fa anche in pausa.'],
       ['Si fanno sul tuo lavoro', 'Mentre impari rispondi a domande sul tuo progetto. Alla fine hai un documento da usare, non solo appunti.'],
-      ['Si controllano', 'Prove alla fine di ogni mondo e un attestato con un codice che chiunque può verificare.'],
+      ['Si controllano', 'Prove alla fine di ogni mondo e un certificato con un codice che chiunque può verificare.'],
       ['Restano tuoi', 'Paghi una volta. L’accesso non scade e riprendi da dove eri, da qualsiasi dispositivo.'],
     ],
   },
   team: {
     h: 'Per lo studio, l’azienda, la classe.',
-    p: 'Un progetto AI funziona se chi lo usa sa che cosa sta usando. Compri i posti una volta, ricevi un codice e lo giri a chi vuoi: ognuno ha i suoi progressi, il suo Piano e il suo attestato.',
+    p: 'Un progetto AI funziona se chi lo usa sa che cosa sta usando. Compri i posti una volta, ricevi un codice e lo giri a chi vuoi: ognuno ha i suoi progressi, il suo Piano e il suo certificato.',
     cta: 'Calcola il prezzo per il tuo gruppo',
   },
   prossimi: {

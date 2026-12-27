@@ -44,7 +44,7 @@ function ldCorso() {
     '@type': 'Course', '@id': url + '#corso', name: CORSO.titolo, description: T.seo.desc, url, inLanguage: 'it',
     image: `${SITE.url}/assets/og/academy-corso.jpg`, provider: { '@id': SITE.url + '/#organization' },
     teaches: T.saprai.voci.map(([a, b]) => `${a} ${b}`), timeRequired: `PT${CORSO.numeri.ore}H`, isAccessibleForFree: false,
-    educationalCredentialAwarded: { '@type': 'EducationalOccupationalCredential', name: 'Attestato di completamento', credentialCategory: 'Attestato di completamento' },
+    educationalCredentialAwarded: { '@type': 'EducationalOccupationalCredential', name: 'Certificato di completamento', credentialCategory: 'Certificato di completamento' },
     hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${CORSO.numeri.ore}H`, inLanguage: 'it', instructor: LUCA }],
     syllabusSections: MONDI.map((m, i) => ({ '@type': 'Syllabus', name: `Mondo ${i + 1}: ${m.nome}`, description: `${m.sotto}. ${m.impari.join('. ')}.` })),
     offers: [
@@ -63,7 +63,7 @@ function vetrine() {
     `<div class="ac-vetro v-gioca"><img src="${IMG}scena-gioca.webp" alt="" width="900" height="675" loading="lazy" decoding="async"><div class="v-inv"><kbd><span class="tasto">Invio</span><span class="dito">Apri</span></kbd><span><b>${esc(T.scene.invito[0])}</b><small>${esc(T.scene.invito[1])}</small></span></div></div>`,
     `<div class="ac-vetro v-prog"><div class="v-foglio"><em>Il tuo progetto · domanda ${T.scene.domanda.n} di ${CORSO.numeri.progetto}</em><b>${esc(T.scene.domanda.q)}</b><div class="r">${esc(T.scene.domanda.r)}</div><div class="p" aria-hidden="true">${Array.from({ length: CORSO.numeri.progetto }, (_, i) => `<i${i < T.scene.domanda.n ? ' class="on"' : ''}></i>`).join('')}</div></div></div>`,
     `<div class="ac-vetro v-guard"><img src="${IMG}sfida.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><div class="v-dom"><em>${esc(T.scene.guardiano.chi)} · ${T.scene.guardiano.n} di 5 <span aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i < T.scene.guardiano.n ? ' class="on"' : ''}></i>`).join('')}</span></em><b>${esc(T.scene.guardiano.q)}</b></div></div>`,
-    `<div class="ac-vetro v-fine"><div class="v-carte" aria-hidden="true"><div><b>Piano di progetto</b><i></i><i></i><i></i></div><div><b>Attestato</b><i></i><i></i></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>`,
+    `<div class="ac-vetro v-fine"><div class="v-carte" aria-hidden="true"><div><b>Piano di progetto</b><i></i><i></i><i></i></div><div><b>Certificato</b><i></i><i></i></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>`,
   ];
 }
 
@@ -198,9 +198,9 @@ function paginaCorso() {
     <div class="ac-ripensaci" id="recesso"><h3>${esc(T.recesso.h)}</h3><p>${esc(T.recesso.p)}</p><div><a class="ac-btn ac-btn-l" href="${LINK.recesso}">${esc(T.recesso.btn)}</a><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a></div></div>
   </div></section>
 
-  <section class="ov-section" id="attestato"><div class="ov-wrap ac-att">
-    <div class="ac-cert ac-blu" role="img" aria-label="Esempio di attestato di completamento, con nome, corso, data e codice di verifica"><div class="ac-cert-in" aria-hidden="true"><div class="m">${LOGO_SVG}<span>Academy</span></div><p class="a">Attestato di completamento</p><p class="b">Il tuo nome</p><p class="c">${esc(CORSO.attestato)}</p><div class="k"><span>Data</span><span>Codice di verifica</span></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
-    <div><h2 class="ov-h2">${esc(T.attestato.h)}</h2><p class="ov-lead">${esc(T.attestato.p)}</p><ul>${T.attestato.si.map(x => `<li>${esc(x)}</li>`).join('')}${T.attestato.no.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul></div>
+  <section class="ov-section" id="certificato"><div class="ov-wrap ac-att">
+    <div class="ac-cert ac-blu" role="img" aria-label="Esempio di certificato di completamento, con nome, corso, data e codice di verifica"><div class="ac-cert-in" aria-hidden="true"><div class="m">${LOGO_SVG}<span>Academy</span></div><p class="a">Certificato di completamento</p><p class="b">Il tuo nome</p><p class="c">${esc(CORSO.certificato)}</p><div class="k"><span>Data</span><span>Codice di verifica</span></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
+    <div><h2 class="ov-h2">${esc(T.certificato.h)}</h2><p class="ov-lead">${esc(T.certificato.p)}</p><ul>${T.certificato.si.map(x => `<li>${esc(x)}</li>`).join('')}${T.certificato.no.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul></div>
   </div></section>
 
   <section class="ov-section" id="domande"><div class="ov-wrap ac-due">
@@ -282,5 +282,5 @@ export function buildAcademy({ log = console.log } = {}) {
 export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI];
 export const academyLlms = () => `## Ovia Academy (corsi online)
 - [Ovia Academy](${SITE.url}${HUB}): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
-- [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un attestato di completamento verificabile con un codice (non è una certificazione professionale). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
+- [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
 - [Condizioni di vendita dei corsi](${SITE.url}${CONDIZIONI})`;

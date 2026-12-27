@@ -9,7 +9,7 @@
 
 ## Ovia Academy (corsi online)
 - [Ovia Academy](https://oviaitalia.it/academy/): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
-- [Dirigere un progetto AI](https://oviaitalia.it/academy/dirigere-un-progetto-ai.html): corso online in italiano per chi non programma. 11 mondi in 3D, 62 lezioni da 3-5 minuti, 11 laboratori, circa 6 ore. Si esce con il Piano di progetto in PDF e un attestato di completamento verificabile con un codice (non è una certificazione professionale). Prezzo 29 € IVA inclusa, una volta sola; da 5 posti 24 € a persona, da 10 posti 19 €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: https://oviaitalia.it/academy/prova/
+- [Dirigere un progetto AI](https://oviaitalia.it/academy/dirigere-un-progetto-ai.html): corso online in italiano per chi non programma. 11 mondi in 3D, 62 lezioni da 3-5 minuti, 11 laboratori, circa 6 ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo 29 € IVA inclusa, una volta sola; da 5 posti 24 € a persona, da 10 posti 19 €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: https://oviaitalia.it/academy/prova/
 - [Condizioni di vendita dei corsi](https://oviaitalia.it/academy/condizioni.html)
 
 ## Usa: strumenti già pronti
