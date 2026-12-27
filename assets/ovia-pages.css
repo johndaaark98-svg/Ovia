@@ -702,7 +702,7 @@ html.oa-open { overflow: hidden; }
 .ov-cookie button + button { background: #fff; color: var(--ink); border-color: var(--line-strong); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) { .ov-sign { display: none; } }
+@media (max-width: 1400px) { .ov-sign { display: none; } .ov-nav { gap: 22px; } .ov-nav > a, .ov-dd > button { white-space: nowrap; } } /* sette voci su una riga sola */
 @media (max-width: 1024px) {
   .ov-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px clamp(16px, 4vw, 40px) 24px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(11, 12, 16, .08); }
   .ov-nav.open { display: flex; }

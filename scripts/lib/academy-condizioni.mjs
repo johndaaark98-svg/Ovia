@@ -1,0 +1,102 @@
+// Condizioni di vendita dei corsi Ovia Academy: testo della pagina /academy/condizioni.html.
+// I numeri (prezzi, giorni, mesi) e gli indirizzi arrivano da data/academy.mjs.
+// Se si cambia la sostanza di una clausola: aggiornare CONDIZIONI_VERSIONE e CONDIZIONI_DATA
+// (la versione accettata resta registrata con ogni ordine).
+import {
+  CORSO, LINK, PREZZI, VENDITORE, RECESSO_GIORNI, GARANZIA_MESI, AVVISO_GIORNI, CONDIZIONI_VERSIONE, CONDIZIONI_DATA,
+} from '../../data/academy.mjs';
+
+const mail = `<a href="mailto:${VENDITORE.email}">${VENDITORE.email}</a>`;
+const p = (...t) => t.map(x => `<p>${x}</p>`).join('');
+const ul = (...t) => `<ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const ol = (...t) => `<ol>${t.map(x => `<li>${x}</li>`).join('')}</ol>`;
+
+export function condizioni() {
+  const f = PREZZI.fasce, N = CORSO.numeri;
+  return {
+    titolo: 'Condizioni di vendita dei corsi',
+    desc: 'Condizioni di vendita dei corsi online Ovia Academy: prezzo, pagamento, accesso, posti per gruppi, recesso entro 14 giorni, attestato, garanzie e assistenza.',
+    lead: 'Valgono per tutti i corsi acquistati su Ovia Academy. Le abbiamo scritte perché si leggano: se qualcosa non è chiaro, chiedi prima di comprare.',
+    versione: `Versione ${CONDIZIONI_VERSIONE} del ${CONDIZIONI_DATA}`,
+    breve: ul(
+      `<strong>Paghi una volta sola</strong>, IVA inclusa. Nessun abbonamento e nessun rinnovo.`,
+      `<strong>Hai ${RECESSO_GIORNI} giorni per ripensarci</strong> e riavere tutto, anche se hai già cominciato: <a href="${LINK.recesso}">recedi dal contratto qui</a>.`,
+      `<strong>L’accesso non scade</strong>. Lo garantiamo per almeno ${GARANZIA_MESI} mesi; se un corso chiude, avvisiamo ${AVVISO_GIORNI} giorni prima.`,
+      `<strong>L’attestato è un attestato di completamento</strong>, non un titolo di studio né una certificazione professionale.`,
+    ),
+    sezioni: [
+      { h: 'Chi vende', html: p(
+        `I corsi Ovia Academy sono venduti da <strong>${VENDITORE.nome}</strong>, ${VENDITORE.indirizzo}, partita IVA e codice fiscale ${VENDITORE.piva} (di seguito «noi»). Ovia è un marchio di ${VENDITORE.nome}`,
+        `Per qualsiasi questione sui corsi scrivi a ${mail}.`) },
+      { h: 'Che cosa compri', html: p(
+        `Compri l’accesso personale a un corso online, con le funzioni descritte nella pagina del corso al momento dell’acquisto. Per «${CORSO.titolo}» sono: ${N.lezioni} lezioni in ${N.mondi} mondi, ${N.laboratori} laboratori, ${N.prove} prove finali, le ${N.progetto} domande che compongono il Piano di progetto in PDF, la verifica di sicurezza, il glossario e l’attestato di completamento.`,
+        'Il corso è in italiano e si segue da soli, senza orari: non comprende lezioni dal vivo, tutor o correzioni individuali. La durata indicata è una stima.',
+        'I casi raccontati nel corso, compreso quello di Terraferma, sono inventati e servono da esempio.') },
+      { h: 'Che cosa ti serve per seguirlo', html: ul(
+        'un computer, un tablet o un telefono con una connessione a internet;',
+        'un browser aggiornato (Chrome, Edge, Firefox o Safari). Per il mondo in 3D il dispositivo deve supportare la grafica WebGL; se non la supporta, c’è la versione a mappa con le stesse lezioni;',
+        'un indirizzo email a cui hai accesso, per l’account, le conferme e le comunicazioni sul contratto.') + p(
+        `Prima di comprare puoi controllare che tutto funzioni con il <a href="${CORSO.prova}">primo mondo, gratis e senza registrazione</a>.`) },
+      { h: 'Prezzo e pagamento', html: p(
+        `I prezzi sono in euro e comprendono l’IVA. Per «${CORSO.titolo}»: ${f[0].euro} € per un posto; da ${f[1].da} posti ${f[1].euro} € a posto; da ${f[2].da} posti ${f[2].euro} € a posto, fino a ${PREZZI.max} posti per ordine. Vale il prezzo indicato nella pagina di acquisto quando invii l’ordine. Non ci sono altri costi, salvo quelli della tua connessione.`,
+        'Paghi subito, online, sulla pagina protetta di Stripe, con i metodi che trovi indicati lì. I dati della carta li tratta Stripe: noi non li vediamo e non li conserviamo. Il pagamento è unico: non parte nessun addebito successivo.') },
+      { h: 'Come si conclude il contratto', html: ol(
+        'Nella pagina di acquisto scegli quanti posti ti servono e vedi il totale. Finché non paghi puoi correggere i dati o tornare indietro.',
+        'Leggi e accetti queste condizioni.',
+        'Invii l’ordine pagando sulla pagina di Stripe. Con il pagamento l’ordine è inviato e comporta l’obbligo di pagare.',
+        'Il contratto è concluso quando il pagamento risulta riuscito. Ricevi subito un’email di conferma con il riepilogo dell’ordine e il collegamento a queste condizioni.') + p(
+        'Conserva quell’email: è la tua copia del contratto. Noi registriamo l’ordine insieme alla versione delle condizioni che hai accettato e te la inviamo se la chiedi. Il contratto è in italiano. Per comprare devi avere almeno 18 anni.') },
+      { h: 'Accesso al corso e durata', html: p(
+        'L’accesso si apre appena il pagamento è confermato: crei l’account con l’email usata per l’acquisto e cominci. Se dopo un’ora non riesci a entrare, scrivici.',
+        `L’accesso <strong>non ha scadenza</strong>. Ci impegniamo a tenere il corso disponibile per almeno <strong>${GARANZIA_MESI} mesi</strong> dall’acquisto. Se dopo quel periodo decidiamo di chiuderlo, ti avvisiamo per email almeno <strong>${AVVISO_GIORNI} giorni prima</strong>, così puoi finirlo e scaricare Piano e attestato. Se dovessimo chiuderlo prima dei ${GARANZIA_MESI} mesi, ti rimborsiamo la parte di prezzo che corrisponde al periodo mancante.`,
+        'Possono esserci brevi interruzioni per manutenzione o per guasti: facciamo il possibile per ridurle e per non farti perdere i progressi.') },
+      { h: 'Posti per gruppi e codice di attivazione', html: p(
+        `Chi compra più posti, o segna l’acquisto come regalo, riceve un codice. Lo consegna alle persone che ha scelto e ognuna lo usa una volta, con il proprio account, nella pagina <a href="${LINK.attiva}">Attiva il tuo posto</a>.`) + ul(
+        'Ogni posto è di una sola persona e, una volta attivato, non passa a un’altra.',
+        'Progressi, risposte del progetto e attestato appartengono a chi segue il corso: chi ha comprato i posti non li vede.',
+        'Chi compra risponde del codice: chi lo ha può usarlo, finché ci sono posti.') },
+      { h: 'Che cosa puoi fare con il corso, e che cosa no', html: p(
+        'Testi, immagini, mondo 3D, domande e materiali del corso sono nostri o di chi ce li ha concessi. Con l’acquisto ricevi il diritto di usarli per te, per imparare e per lavorare. Il <strong>Piano di progetto</strong> che scrivi con le tue risposte è tuo: puoi usarlo, modificarlo e darlo a chi vuoi.',
+        'Non puoi:') + ul(
+        'condividere l’account, o rivendere e prestare l’accesso;',
+        'copiare, registrare o ripubblicare le lezioni, in tutto o in parte, oltre a brevi citazioni con la fonte;',
+        'usare i contenuti per creare un corso concorrente o per addestrare sistemi di intelligenza artificiale;',
+        'aggirare le protezioni della piattaforma o ottenere l’attestato senza aver seguito il corso.') + p(
+        'Se una di queste regole viene violata in modo grave possiamo sospendere l’accesso, dopo averti scritto e averti dato modo di rispondere.') },
+      { h: `Diritto di recesso: ${RECESSO_GIORNI} giorni`, html: p(
+        `Puoi recedere dal contratto entro <strong>${RECESSO_GIORNI} giorni</strong> dalla sua conclusione, senza spiegare perché e senza costi. Il termine si calcola dal giorno dopo l’acquisto; se cade in un giorno festivo, vale il primo giorno lavorativo successivo. Lo riconosciamo anche a chi compra con partita IVA e anche a chi ha già cominciato il corso: non ti chiediamo di rinunciarci.`,
+        `<strong>Come si fa.</strong> Il modo più semplice è la funzione online <a href="${LINK.recesso}">Recedi dal contratto qui</a>, sempre raggiungibile per tutto il periodo. Indichi il tuo nome, l’ordine e l’email a cui vuoi la conferma, poi premi «Conferma recesso». Ricevi subito un’email con il contenuto della dichiarazione, il giorno e l’ora in cui l’hai inviata (art. 54-bis del Codice del consumo).`,
+        `In alternativa scrivici a ${mail} una qualsiasi dichiarazione chiara, oppure usa questo modulo. Per rispettare il termine basta inviarla prima che scada.`) + `<div class="ac-modulo"><p><strong>Modulo di recesso tipo</strong> (da compilare e inviare solo se vuoi recedere)</p><p>Destinatario: ${VENDITORE.nome}, ${VENDITORE.indirizzo}, ${VENDITORE.email}</p><p>Con la presente comunico il recesso dal mio contratto relativo al seguente servizio: corso online [titolo del corso].</p><p>Ordinato il [data]<br>Numero dell’ordine, se disponibile: [numero]<br>Nome del consumatore: [nome e cognome]<br>Indirizzo del consumatore: [indirizzo]<br>Data: [data]<br>Firma: [solo se il modulo è inviato su carta]</p></div>` + p(
+        `<strong>Che cosa succede dopo.</strong> Ti rimborsiamo tutto quello che hai pagato, senza trattenute, entro ${RECESSO_GIORNI} giorni da quando riceviamo la dichiarazione e con lo stesso metodo di pagamento. L’accesso al corso si chiude e l’attestato, se era già stato rilasciato, viene revocato: la pagina di verifica lo segnala. Se avevi comprato più posti, il recesso vale per l’intero ordine e chiude tutti gli accessi collegati.`) },
+      { h: 'Garanzia: se qualcosa non funziona', html: p(
+        'Il corso deve corrispondere alla descrizione e funzionare. Se sei un consumatore, si applicano gli articoli 135-octies e seguenti del Codice del consumo sui contenuti e sui servizi digitali: per tutto il periodo in cui il corso ti è fornito rispondiamo dei difetti e hai diritto a che siano corretti senza spese e in tempi ragionevoli. Se la correzione è impossibile, non arriva o il problema è grave, puoi avere una riduzione del prezzo o sciogliere il contratto e riavere il rimborso previsto dalla legge.',
+        `Per segnalare un problema scrivi a ${mail} con il dispositivo che usi e, se puoi, una schermata. Di solito si risolve in poco tempo.`) },
+      { h: 'Aggiornamenti e modifiche al corso', html: p(
+        'Possiamo correggere e aggiornare le lezioni: perché cambia una legge, per rimediare a un errore, per migliorare la piattaforma o la sua sicurezza. Gli aggiornamenti non hanno costi.',
+        'Se una modifica dovesse peggiorare in modo non trascurabile l’uso del corso, ti avvisiamo prima per email. In quel caso puoi sciogliere il contratto gratuitamente entro 30 giorni, come prevede l’articolo 135-vicies semel del Codice del consumo.') },
+      { h: 'L’attestato', html: p(
+        'L’attestato si ottiene quando hai completato tutte le tappe del corso e superato tutte le prove. Riporta il nome che indichi, il titolo del corso, la data e un codice. Chi ha il codice può controllare su una pagina pubblica che l’attestato è valido.',
+        '<strong>È</strong> un attestato di completamento, rilasciato da noi. <strong>Non è</strong> un titolo di studio, una qualifica o una certificazione professionale, non abilita a nessuna professione e non sostituisce la formazione obbligatoria per legge.',
+        'Possiamo revocarlo in caso di recesso, di rimborso o se è stato ottenuto in modo scorretto.') },
+      { h: 'Che cosa il corso non è', html: p(
+        'Il corso è formazione. Quando parla di privacy, leggi, contratti o sicurezza dà informazioni generali, aggiornate con cura ma non riferite al tuo caso: <strong>non è consulenza legale, fiscale o tecnica</strong>. Prima di prendere decisioni su dati di persone reali, fatti seguire da un professionista.',
+        'Non promettiamo risultati economici, assunzioni o il successo di un progetto: dipendono da scelte e circostanze che non controlliamo.') },
+      { h: 'Responsabilità', html: p(
+        'Rispondiamo dei danni causati da un nostro inadempimento secondo la legge. Nulla in queste condizioni esclude o limita i diritti dei consumatori né la nostra responsabilità per dolo, colpa grave o danni alla persona.',
+        'Se compri nell’esercizio della tua attività d’impresa o professionale, e sempre salvi il dolo e la colpa grave, la nostra responsabilità complessiva per ogni ordine non supera l’importo che hai pagato per quell’ordine.',
+        'Nelle risposte sul progetto <strong>non inserire dati di clienti o di altre persone reali</strong>: non servono per il corso, e della loro presenza risponde chi li scrive.') },
+      { h: 'Fatture', html: p(
+        `Se compri con partita IVA, inserisci i dati richiesti al momento del pagamento: la fattura elettronica la emette ${VENDITORE.nome} Se sei un privato e vuoi la fattura, chiedila prima di pagare o insieme all’ordine. In ogni caso ricevi per email la conferma del pagamento.`) },
+      { h: 'Dati personali', html: p(
+        'Come usiamo i dati di account, acquisti, progressi e attestati, dove sono conservati e per quanto tempo è spiegato nella <a href="/privacy.html#academy">Privacy Policy</a>.') },
+      { h: 'Reclami e controversie', html: p(
+        `Per un reclamo scrivi a ${mail}: di norma rispondiamo entro 10 giorni lavorativi, e quasi sempre basta questo.`,
+        'Se non troviamo un accordo e sei un consumatore, puoi rivolgerti a un organismo di risoluzione alternativa delle controversie (ADR) tra quelli iscritti nell’elenco del Ministero delle Imprese e del Made in Italy, per esempio il servizio di conciliazione della Camera di commercio. Non abbiamo aderito in anticipo a un organismo specifico: valutiamo la proposta caso per caso. Resta sempre la possibilità di rivolgersi al giudice.') },
+      { h: 'Legge applicabile e foro', html: p(
+        'Il contratto è regolato dalla legge italiana. Se sei un consumatore e vivi in un altro Paese dell’Unione europea, conservi le tutele inderogabili della legge del tuo Paese.',
+        'Per i consumatori è competente il giudice del luogo in cui il consumatore ha la residenza o il domicilio. Per chi compra nell’esercizio della propria attività è competente in via esclusiva il foro di Tempio Pausania.') },
+      { h: 'Modifiche a queste condizioni', html: p(
+        'Possiamo aggiornare queste condizioni per gli acquisti futuri. Al tuo ordine si applica sempre la versione che hai accettato quando hai comprato.') },
+    ],
+  };
+}
