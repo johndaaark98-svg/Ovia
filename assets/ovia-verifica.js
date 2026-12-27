@@ -6,6 +6,7 @@
     var s = v.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^OVIA/, '').slice(0, 8);
     return s ? 'OVIA-' + s.slice(0, 4) + (s.length > 4 ? '-' + s.slice(4) : '') : '';
   };
+  if (/[?&]c=OVIA-ESEMPIO\b/i.test(location.search)) nota.textContent = 'Hai inquadrato l’esempio. Con un certificato vero si apre subito la sua pagina.';
   i.addEventListener('input', function () { if (i.selectionStart === i.value.length && i.value.length > 4) i.value = pulito(i.value); nota.textContent = testo; i.removeAttribute('aria-invalid'); });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
