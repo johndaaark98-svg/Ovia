@@ -1373,11 +1373,18 @@ html.oa-open { overflow: hidden; }
 .tv-l { padding: clamp(28px, 3.4vw, 44px); display: flex; flex-direction: column; }
 .tv-l h3 { color: #fff; font-size: clamp(26px, 2.7vw, 36px); line-height: 1.12; letter-spacing: -.022em; --pt: #fff; max-width: 13ch; }
 .tv-l p { margin-top: 14px; font-size: 16.5px; line-height: 1.55; color: rgba(255, 255, 255, .9); max-width: 34ch; }
-.tv-st { list-style: none; margin-top: auto; padding-top: 32px; display: flex; gap: 10px; align-items: center; }
-.tv-st li { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7); transition: background .3s, transform .4s var(--c-molla); }
-.tv-st li.is-qui { background: #fff; transform: scale(1.35); animation: tv-qui 2.4s ease-out infinite; }
-.tv-st li.is-fatta { background: #fff; border-color: #fff; }
-@keyframes tv-qui { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
+.tv-map { width: 100%; max-width: 384px; height: auto; margin-top: auto; padding-top: 28px; overflow: visible; }
+.tv-via, .tv-fatta { fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 1.6; }
+.tv-fatta { stroke: #fff; stroke-width: 2.2; }
+.tv-nodo { fill: var(--accent); stroke: rgba(255, 255, 255, .7); stroke-width: 1.6; transition: fill .3s; }
+.tv-nodo.is-fatta { fill: #fff; stroke: #fff; }
+.tv-arrivo circle { fill: var(--accent); stroke: rgba(255, 255, 255, .7); stroke-width: 1.6; }
+.tv-arrivo text { fill: rgba(255, 255, 255, .88); font: 500 16px var(--font); transition: fill .3s; }
+.tv-arrivo.is-tua text { fill: #fff; font-weight: 600; }
+.is-arrivata .tv-arrivo:not(.is-tua) text { fill: rgba(255, 255, 255, .72); }
+.tv-pallino { fill: #fff; }
+.tv-eco { fill: none; stroke: #fff; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: tv-eco 2.4s ease-out infinite; }
+@keyframes tv-eco { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.7); opacity: 0; } }
 .tv-r { margin: 8px; padding: clamp(24px, 3vw, 38px); border-radius: 6px; background: #fff; color: var(--body); min-height: 392px; display: flex; flex-direction: column; }
 .tv-n { font-size: 14px; font-weight: 600; color: var(--accent); }
 .tv-r h4 { margin: 6px 0 20px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.018em; outline: 0; }
@@ -1442,7 +1449,7 @@ html.oa-open { overflow: hidden; }
   .tv-l { padding: 26px 22px 18px; }
   .tv-l h3 { max-width: none; }
   .tv-l p { margin-top: 10px; }
-  .tv-st { padding-top: 20px; }
+  .tv-map { padding-top: 18px; max-width: 330px; }
   .tv-r { margin: 6px; padding: 22px 18px; min-height: 408px; }
   .tv-az .ov-btn { width: 100%; }
   .tv-altre ul { flex-direction: column; }

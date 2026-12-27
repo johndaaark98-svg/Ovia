@@ -13,6 +13,16 @@ const SEGNO = {
   costruire: '<path d="M4 5h24v18H4zM36 5h24v18H36zM4 31h24v14H4z"/><path class="md-vuoto" d="M36 31h24v14H36z"/><circle class="md-dot" cx="48" cy="38" r="4.5"/>',
 };
 
+// La mappa della strada: tre domande, tre arrivi. Il pallino avanza a ogni risposta e si ferma sull'arrivo giusto.
+const RAMI = [['impara', 'M10 78H150C196 78 188 20 236 20H252', 20], ['usa', 'M10 78H252', 78], ['costruire', 'M10 78H150C196 78 188 136 236 136H252', 136]];
+const mappa = nomi => `<svg class="tv-map" viewBox="0 0 384 156" aria-hidden="true" data-strada-mappa>
+          ${RAMI.map(([, d]) => `<path class="tv-via" d="${d}"/>`).join('')}
+          ${RAMI.map(([id, d]) => `<path class="tv-fatta" data-ramo="${id}" d="${d}"/>`).join('')}
+          ${[10, 60, 110].map(x => `<circle class="tv-nodo" cx="${x}" cy="78" r="5"/>`).join('')}
+          ${RAMI.map(([id, , y], i) => `<g class="tv-arrivo" data-arrivo="${id}"><circle cx="258" cy="${y}" r="6"/><text x="275" y="${y + 5.5}">${esc(nomi[i])}</text></g>`).join('')}
+          <g class="tv-qui" transform="translate(10 78)"><circle class="tv-eco" r="9"/><circle class="tv-pallino" r="9"/></g>
+        </svg>`;
+
 export function modiHome(lang) {
   const t = MODI[lang], S = t.strada, attr = x => x.it && lang === 'en' ? ' hreflang="it"' : '';
   const card = m => `<li class="md md-${m.id}" data-modo="${m.id}">
@@ -35,7 +45,7 @@ export function modiHome(lang) {
       <div class="tv-l">
         <h3 id="tv-h">${conPallino(S.h)}</h3>
         <p>${esc(S.p)}</p>
-        <ol class="tv-st" aria-hidden="true">${S.q.map(() => '<li></li>').join('')}</ol>
+        ${mappa(t.menu)}
       </div>
       <div class="tv-r" data-strada-box role="group" aria-labelledby="tv-h">
         <p class="tv-n">${esc(S.n.replace('{n}', 1))}</p>

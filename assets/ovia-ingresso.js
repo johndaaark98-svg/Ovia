@@ -14,8 +14,9 @@
 
      OviaIngresso.gioca({
        logo:    elemento,   // il logo di destinazione: un <svg> del marchio, o chi lo contiene
-       arrivo:  elemento,   // il punto (un cerchio) su cui cade il pallino; senza, resta il volo
-                            //   del logo con un'onda leggera dalla testata
+       arrivo:  elemento,   // il punto su cui cade il pallino: un elemento tondo con il suo colore di
+                            //   sfondo, o un <circle>. Senza, resta il volo del logo con un'onda
+                            //   leggera dalla testata
        fondo:   '#ffffff',  // colore del telo (se manca, quello della pagina)
        accendi: [elementi], // facoltativo: si accendono quando ci passa sopra l'onda
        raggio:  264,        // facoltativo: quanto si allarga l'onda, in px (264; 152 sotto i 1024)
@@ -30,7 +31,10 @@
    si vede comunque. Sull'evento `ovia:onda` (document) chi vuole può reagire: detail = {x, y}.
 
    SUL SITO parte da sola alla prima pagina della sessione, se nell'<head> c'è lo
-   spezzone di scripts/lib/ingresso.mjs (classe `oi-attesa` su <html>).
+   spezzone di scripts/lib/ingresso.mjs (classe `oi-attesa` su <html>): è quello che mostra
+   telo e logo dal primissimo istante, prima ancora che arrivi questo file. Altrove (piattaforma,
+   corso) basta chiamare gioca() appena la pagina è pronta; per non far intravedere la pagina
+   prima, si mette lo stesso spezzone. Il punto di arrivo del sito è `h1 .ov-pt i` (ovia-pages.css).
    Nessuna dipendenza. Regola del marchio: mai nero sul blu.
    ===================================================================== */
 (function (w, d) {
@@ -142,7 +146,8 @@
     var P = cerchio ? { cx: +cerchio.getAttribute('cx'), cy: +cerchio.getAttribute('cy'), r: +cerchio.getAttribute('r') } : { cx: vb[0] + vb[2] * .93, cy: vb[1] + vb[3] / 2, r: 140 };
     var tintaPunto = cerchio ? getComputedStyle(cerchio).fill : '#0033ff', tintaLettere = getComputedStyle(svg).color;
     var bersaglio = o.arrivo && o.arrivo.getBoundingClientRect(), cade = !!(bersaglio && visibile(bersaglio));
-    var tintaArrivo = cade ? getComputedStyle(o.arrivo).backgroundColor : tintaPunto;
+    var tintaArrivo = tintaPunto;
+    if (cade) { var st = getComputedStyle(o.arrivo), tb = st.backgroundColor; tintaArrivo = tb && !/transparent|, 0\)$/.test(tb) ? tb : o.arrivo.ownerSVGElement ? st.fill : tintaPunto; }
     var fondo = rgb(o.fondo || coloreFondo());
 
     /* misure, tutte prima di animare (il riquadro è quello vero, senza la barra di scorrimento) */

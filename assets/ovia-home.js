@@ -289,11 +289,38 @@ const ovHome = () => {
      si cerca la risposta più precisa (come+peso+chi), poi quella più generale. */
   const strada = document.querySelector('[data-strada]');
   if (strada && D.strada) {
-    const S = D.strada, box = strada.querySelector('[data-strada-box]'), pallini = [...strada.querySelectorAll('.tv-st li')];
+    const S = D.strada, box = strada.querySelector('[data-strada-box]');
     const cards = Object.fromEntries([...document.querySelectorAll('[data-modo]')].map(c => [c.dataset.modo, c]));
     const scelte = {};
     const etichetta = (q, v) => q.a.find(a => a[0] === v)[1];
-    const segna = n => pallini.forEach((li, i) => { li.classList.toggle('is-qui', i === n); li.classList.toggle('is-fatta', i < n); });
+    // La mappa a sinistra: il pallino sta sulla domanda aperta (0, 50, 100 px dalla partenza) e, trovata la strada, ci arriva.
+    const mappa = (() => {
+      const svg = strada.querySelector('[data-strada-mappa]'); if (!svg) return () => {};
+      const palla = svg.querySelector('.tv-qui'), rami = Object.fromEntries([...svg.querySelectorAll('[data-ramo]')].map(p => [p.dataset.ramo, p]));
+      const lung = Object.fromEntries(Object.entries(rami).map(([k, p]) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [k, L]; }));
+      let ramo = 'usa', qui = 0;
+      const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let raf = 0;
+      const metti = d => { const p = rami[ramo], q = p.getPointAtLength(d); palla.setAttribute('transform', `translate(${q.x} ${q.y})`); p.style.strokeDashoffset = lung[ramo] - d; };
+      metti(0);
+      return (n, modo) => {
+        cancelAnimationFrame(raf);
+        const da = qui;
+        if (modo && modo !== ramo) { rami[ramo].style.strokeDashoffset = lung[ramo]; ramo = modo; }
+        const a = modo ? lung[ramo] + 6 : n * 50;
+        svg.querySelectorAll('.tv-nodo').forEach((c, i) => c.classList.toggle('is-fatta', i < n));
+        svg.querySelectorAll('[data-arrivo]').forEach(g => g.classList.toggle('is-tua', g.dataset.arrivo === modo));
+        svg.classList.toggle('is-arrivata', !!modo);
+        if (RM) { qui = a; metti(Math.min(a, lung[ramo])); return; }
+        const dur = modo ? 720 : 460, t0 = performance.now();
+        const passo = now => {
+          const k = Math.min(1, (now - t0) / dur); qui = da + (a - da) * ease(k); metti(Math.min(qui, lung[ramo]));
+          if (k < 1) raf = requestAnimationFrame(passo);
+          else if (modo) palla.setAttribute('transform', `translate(258 ${rami[ramo].getPointAtLength(lung[ramo]).y})`);
+        };
+        raf = requestAnimationFrame(passo);
+      };
+    })();
     const entra = nodi => {
       box.classList.remove('is-entra'); box.replaceChildren(...nodi);
       void box.offsetWidth; box.classList.add('is-entra');
@@ -309,7 +336,7 @@ const ovHome = () => {
         lista.append(bt);
       });
       if (i) { const back = el('button', 'tv-back', S.cambia); back.type = 'button'; back.addEventListener('click', () => domanda(i - 1, true)); back.textContent = '← ' + etichetta(S.q[i - 1], scelte[S.q[i - 1].id]); back.setAttribute('aria-label', S.cambia + ': ' + etichetta(S.q[i - 1], scelte[S.q[i - 1].id])); nodi.push(back); }
-      segna(i); spegni(); entra(nodi); attiva(i);
+      mappa(i); spegni(); entra(nodi); attiva(i);
       if (fuoco) h.focus({ preventScroll: true });
     };
     const attiva = i => box.querySelectorAll('.tv-a button').forEach(bt => bt.addEventListener('click', () => {
@@ -339,13 +366,13 @@ const ovHome = () => {
         x.append(el('strong', '', S.href[m].nome), document.createTextNode('. ' + S.altro[m]));
         li.append(x); ul.append(li);
       });
-      segna(3); entra([el('p', 'tv-n', `${S.tua}: ${S.href[r.modo].nome}`), h, el('p', 'tv-p', r.p), detto, az, altre]);
+      mappa(3, r.modo); entra([el('p', 'tv-n', `${S.tua}: ${S.href[r.modo].nome}`), h, el('p', 'tv-p', r.p), detto, az, altre]);
       const c = cards[r.modo]; if (c) { c.classList.add('is-tua'); c.querySelector('.md-tua').hidden = false; }
       h.focus({ preventScroll: true });
       const b = box.getBoundingClientRect(), alto = innerWidth <= 760 ? 64 : 72;
       if (b.top < alto || b.bottom > innerHeight) scrollBy({ top: Math.min(b.top - alto - 12, Math.max(0, b.bottom - innerHeight + 16)), behavior: RM ? 'auto' : 'smooth' });
     };
-    segna(0); attiva(0);
+    attiva(0);
   }
 
   /* ---------- 1. Coda di approvazione ---------- */
