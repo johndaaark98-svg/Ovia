@@ -53,10 +53,10 @@ export function manifesto(text, sub = '', label = '') {
 const MARKETING = ['siti-web-ai', 'lead-generation'];
 const AUTOMAZIONE = ['second-brain', 'inbox', 'chiamate', 'documenti', 'crm'];
 const SYS = {
-  it: { mkH: 'Marketing', mkGoal: 'Portare nuovi clienti, in modo misurabile.', auH: 'Automazione', auGoal: 'Togliere il lavoro ripetitivo e riprendere il controllo.', open: 'Scopri',
-    landings: [['/siti-studi-professionali.html', 'Siti per studi professionali', 'Il sito che porta consulenze e prenota al posto tuo.'], ['/siti-attivita-locali.html', 'Siti per attività locali', 'Il sito che porta tavoli, clienti e prenotazioni.']] },
-  en: { mkH: 'Marketing', mkGoal: 'Bring in new clients, measurably.', auH: 'Automation', auGoal: 'Remove repetitive work and take back control.', open: 'Explore',
-    landings: [['/siti-studi-professionali.html', 'Websites for professional firms', 'The website that brings in consultations and books them for you.'], ['/siti-attivita-locali.html', 'Websites for local businesses', 'The website that brings in tables, clients and bookings.']] },
+  it: { mkH: 'Per trovare clienti', mkGoal: 'Farsi trovare, rispondere subito, seguire ogni richiesta.', auH: 'Per lavorare meglio', auGoal: 'Togliere il lavoro ripetitivo, tenendo le decisioni.', open: 'Scopri',
+    landings: [['/siti-studi-professionali.html', 'Siti per studi professionali', 'Il sito che risponde alle domande e fissa la prima consulenza.'], ['/siti-attivita-locali.html', 'Siti per attività locali', 'Il sito che prende le prenotazioni, anche quando sei chiuso.']] },
+  en: { mkH: 'To find clients', mkGoal: 'Be found, reply at once, follow up every enquiry.', auH: 'To work better', auGoal: 'Take away the repetitive work, keep the decisions.', open: 'Explore',
+    landings: [['/siti-studi-professionali.html', 'Websites for professional firms', 'The website that answers questions and books the first consultation.'], ['/siti-attivita-locali.html', 'Websites for local businesses', 'The website that takes bookings, even when you are closed.']] },
 };
 export function sistemi(lang, { exclude = '', landings = true } = {}) {
   const t = SYS[lang], byId = Object.fromEntries(prodottiIn(lang).map(p => [p.id, p]));

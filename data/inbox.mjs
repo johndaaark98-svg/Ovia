@@ -27,12 +27,12 @@ export const INBOX_ICONE = IC;
 
 export const INBOX = {
   it: {
-    eyebrow: 'In evidenza · Ovia Inbox',
+    eyebrow: 'Usa · Ovia Inbox',
     h: 'La posta di tutto lo studio, già ordinata.',
     lead: 'Ovia Inbox legge le email e le PEC di tutte le caselle dello studio, le ordina per tipo, trasforma in compiti con scadenza quelle che chiedono un’azione e prepara le bozze di risposta. Nessuna email parte senza che una persona dello studio la controlli e prema Invia.',
     quick: ['Email e PEC di tutte le caselle in un solo posto', 'Compiti assegnati a chi segue quel cliente', 'Bozze pronte, invio solo con il tuo clic'],
     btn: 'Scopri Ovia Inbox',
-    btn2: 'Prenota una demo',
+    btn2: 'Prenota il Process Check',
     featH: 'Tutto quello che fa Ovia Inbox',
     featP: 'Dodici funzioni, un solo principio: Ovia prepara, le persone dello studio decidono.',
     features: [
@@ -78,12 +78,12 @@ export const INBOX = {
     },
   },
   en: {
-    eyebrow: 'Featured · Ovia Inbox',
+    eyebrow: 'Use · Ovia Inbox',
     h: 'Your whole firm’s email, already sorted.',
     lead: 'Ovia Inbox reads the emails and certified emails (PEC) of every mailbox in the firm, sorts them by type, turns the ones that need action into tasks with a deadline and prepares reply drafts. No email goes out until a person at the firm has checked it and pressed Send.',
     quick: ['Email and PEC from every mailbox in one place', 'Tasks assigned to whoever looks after that client', 'Drafts ready, sent only when you click'],
     btn: 'Discover Ovia Inbox',
-    btn2: 'Book a demo',
+    btn2: 'Book the Process Check',
     featH: 'Everything Ovia Inbox does',
     featP: 'Twelve features, one principle: Ovia prepares, the people at the firm decide.',
     features: [

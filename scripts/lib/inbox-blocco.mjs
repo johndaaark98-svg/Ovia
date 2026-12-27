@@ -21,7 +21,7 @@ function anteprima(t) {
 
 function funzioni(t, hTag = 'h3') {
   return `<div class="ib-feat-head"><${hTag} class="ib-feat-h">${esc(t.featH)}</${hTag}><p>${esc(t.featP)}</p></div>
-    <ul class="ib-feat">${t.features.map(([k, h, p]) => `<li>${icona(k)}<h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ul>
+    <ul class="ib-feat" data-piega>${t.features.map(([k, h, p]) => `<li>${icona(k)}<h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ul>
     <div class="ib-rules"><p class="ib-rules-h">${esc(t.secH)}</p><ul>${t.security.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <p class="ib-fits">${esc(t.fits)}</p>`;
 }

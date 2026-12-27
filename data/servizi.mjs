@@ -83,7 +83,7 @@ export const SERVIZI = {
   'inbox': {
     metaTitle: 'Ovia Inbox — la posta dello studio già ordinata, con compiti e bozze pronte | Ovia',
     metaDesc: 'Email e PEC di tutte le caselle ordinate per tipo, scadenze verificate, compiti assegnati a chi segue il cliente e bozze nel tono dello studio. Niente parte senza il clic di una persona.',
-    claim: 'La posta di tutto lo studio, già ordinata. Tu decidi, il resto è pronto.',
+    claim: 'Tu decidi. Il resto è pronto.',
     sub: 'Ovia Inbox legge le email e le PEC di tutte le caselle dello studio, le ordina per tipo, trasforma in compiti con scadenza quelle che chiedono un’azione, li assegna a chi segue quel cliente e prepara le bozze di risposta. Nessuna email parte senza che una persona dello studio la controlli e prema Invia.',
     stats: [
       { big: '28%', desc: 'della settimana lavorativa viene speso a leggere e gestire email', ref: 'mckinsey' },
@@ -156,7 +156,7 @@ export const SERVIZI = {
   'lead-generation': {
     metaTitle: 'Ovia Lead Generation — risposta ai contatti in minuti, follow-up con metodo | Ovia',
     metaDesc: 'Risposta immediata ai nuovi contatti, qualifica, follow-up dei preventivi e riattivazione dei contatti freddi. Una strategia commerciale che lavora da sola, nel rispetto del GDPR.',
-    claim: 'Ogni contatto riceve risposta in minuti. Ogni preventivo viene seguito fino a una decisione.',
+    claim: 'E ogni preventivo viene seguito fino a una decisione.',
     sub: 'Ovia Lead Generation mette al lavoro la tua strategia commerciale: risponde ai nuovi contatti in pochi minuti, li qualifica, segue i preventivi inviati con una sequenza precisa e riattiva i contatti che si sono fermati. Tu parli solo con chi è pronto.',
     stats: [
       { big: '7×', desc: 'più probabilità di qualificare un contatto se lo si ricontatta entro un’ora invece che dopo', ref: 'hbr' },
@@ -227,7 +227,7 @@ export const SERVIZI = {
   'chiamate': {
     metaTitle: 'Ovia Chiamate — dalla telefonata all’azione, senza passaggi a mano | Ovia',
     metaDesc: 'Chiamate e riunioni trascritte, riassunte e trasformate in attività, scadenze e scheda cliente aggiornata. Con informativa, consenso e dati protetti.',
-    claim: 'Registra la chiamata. Attività, scadenze e riepilogo si preparano da soli.',
+    claim: 'Attività, date e riepilogo si preparano da soli. Tu li confermi.',
     sub: 'Ovia Chiamate trasforma ciò che dici a voce in lavoro organizzato: ogni chiamata o riunione viene trascritta e riassunta, gli impegni diventano attività assegnate, le date diventano scadenze e il cliente riceve un riepilogo pronto per la tua approvazione.',
     stats: [
       { big: '41,3%', desc: 'delle imprese italiane che usano AI la usa già per il riconoscimento vocale', ref: 'istat' },
@@ -275,7 +275,7 @@ export const SERVIZI = {
     audiences: [
       { tab: 'Commercialisti', h: 'Consulenze telefoniche che diventano pratiche', p: 'Ogni consulenza produce documenti da chiedere, scadenze e attività per i collaboratori.', items: ['Richieste documenti generate dalla chiamata', 'Scadenze fiscali promesse tracciate', 'Scheda cliente sempre aggiornata'] },
       { tab: 'Avvocati', h: 'Istruzioni del cliente, messe per iscritto', p: 'Per chi deve poter dimostrare cosa il cliente ha chiesto e quando.', items: ['Verbale sintetico di ogni colloquio', 'Riepilogo di conferma al cliente', 'Collegamento automatico al fascicolo'] },
-      { tab: 'Consulenti', h: 'Riunioni che producono lavoro, non solo parole', p: 'Per chi passa la giornata in call con clienti e team.', items: ['Action item assegnati a fine call', 'Riepilogo pronto per il cliente', 'Storico delle decisioni per progetto'] },
+      { tab: 'Consulenti', h: 'Riunioni che producono lavoro, non solo parole', p: 'Per chi passa la giornata al telefono e in riunione.', items: ['Impegni assegnati appena finita la chiamata', 'Riepilogo pronto per il cliente', 'Storico delle decisioni per progetto'] },
       { tab: 'PMI e imprese', h: 'Commerciali e assistenza senza note perse', p: 'Per chi vende e assiste al telefono.', items: ['CRM aggiornato dopo ogni chiamata', 'Follow-up generati automaticamente', 'Qualità del servizio misurabile'] },
     ],
     timeline: [
@@ -286,7 +286,7 @@ export const SERVIZI = {
     ],
     faq: [
       { q: 'Posso registrare le chiamate con i clienti?', a: 'Sì, a condizioni precise: informare l’interlocutore, avere una finalità legittima, conservare i dati correttamente e limitare gli accessi. Nel progetto impostiamo informativa e procedure prima di attivare qualsiasi registrazione.' },
-      { q: 'Serve un dispositivo particolare?', a: 'No. Funziona con telefonia, videochiamate e registratori dedicati (come Plaud) a seconda di come lavori. Scegliamo la soluzione più semplice per il tuo studio.' },
+      { q: 'Serve un dispositivo particolare?', a: 'No. Funziona con telefonia, videochiamate e registratori dedicati a seconda di come lavori. Scegliamo la soluzione più semplice per il tuo studio.' },
       { q: 'La trascrizione funziona bene in italiano, anche con termini tecnici?', a: 'Sì, i sistemi attuali gestiscono bene l’italiano; per terminologia specifica e nomi dei clienti aggiungiamo un vocabolario dedicato. La sintesi resta comunque sempre rileggibile e correggibile.' },
       { q: 'Dove finiscono le registrazioni?', a: 'Nel sistema dello studio, con accesso limitato per cliente, conservazione a scadenza e nessun uso per addestrare modelli esterni.' },
       { q: 'Il cliente riceve il riepilogo in automatico?', a: 'Solo dopo la tua approvazione. Il sistema lo prepara, tu decidi se e quando inviarlo.' },
@@ -298,7 +298,7 @@ export const SERVIZI = {
   'documenti': {
     metaTitle: 'Ovia Documenti — raccolta documenti e solleciti automatici per studi | Ovia',
     metaDesc: 'Il sistema sa quali documenti servono per ogni cliente e pratica: richiede, controlla, sollecita solo ciò che manca con storico tracciato. Il tuo staff smette di rincorrere i clienti.',
-    claim: 'I documenti arrivano prima. Nessuno deve più rincorrere i clienti.',
+    claim: 'Il sistema sa che cosa manca, e chiede solo quello.',
     sub: 'Ovia Documenti conosce i documenti necessari per ogni cliente e ogni pratica. Invia le richieste, controlla cosa arriva, riconosce cosa manca e sollecita solo quello, con un tono che cresce gradualmente e lo storico di ogni invio. Genera anche i documenti ricorrenti a partire dai tuoi modelli.',
     stats: [
       { big: '70,8%', desc: 'delle imprese italiane che usano AI la usa per estrarre e analizzare testi e documenti: è l’uso più diffuso', ref: 'istat' },
@@ -314,7 +314,7 @@ export const SERVIZI = {
       ],
     },
     pillars: {
-      strategia: 'Per ogni tipo di pratica definiamo checklist documentale, tempistiche, tono dei solleciti e soglie di escalation. È il cuore del valore: il resto esegue.',
+      strategia: 'Per ogni tipo di pratica definiamo checklist documentale, tempistiche, tono dei solleciti e il momento in cui passare la palla a una persona. È il cuore del valore: il resto esegue.',
       sicurezza: 'Documenti d’identità, redditi, dati sanitari: categorie delicate che trattiamo con canali di caricamento protetti, accessi per pratica e conservazione a norma.',
       ai: 'L’AI riconosce il documento arrivato, verifica che sia quello giusto e completo, estrae i dati e compila i modelli ricorrenti.',
     },
@@ -440,7 +440,7 @@ export const SERVIZI = {
   'crm': {
     metaTitle: 'Ovia CRM — il CRM su misura che lavora da solo, per studi e PMI | Ovia',
     metaDesc: 'Dashboard operativa, scadenze ricorrenti, solleciti automatici, email categorizzate e documenti generati. Un CRM costruito sul tuo modo di lavorare, anche on-premise.',
-    claim: 'Clienti, pratiche e scadenze in un’unica dashboard. Che si aggiorna da sola.',
+    claim: 'Si aggiorna con le email, le chiamate e i documenti. Nessuno deve più compilarlo a mano.',
     sub: 'Ovia CRM è il cruscotto operativo del tuo studio o della tua azienda, costruito sul tuo modo di lavorare: clienti, pratiche, scadenze ricorrenti, attività del team, solleciti e documenti. Si alimenta dalle email, dalle chiamate e dai documenti, così nessuno deve “aggiornare il CRM”.',
     stats: [
       { big: '28%', desc: 'del tempo di chi vende va davvero in vendita: il resto in gestione trattative e inserimento dati', ref: 'salesforce' },

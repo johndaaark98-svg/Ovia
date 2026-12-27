@@ -201,6 +201,38 @@
   });
 })();
 
+/* ---------- Elenchi che si piegano sul telefono ----------
+   [data-piega]: sotto i 760 px ogni voce mostra il titolo e si apre al tocco; sul computer si legge tutta.
+   Senza JavaScript resta tutto aperto. */
+document.querySelectorAll('[data-piega]').forEach(function (ul) {
+  var mq = window.matchMedia('(max-width: 760px)'), voci = [].slice.call(ul.children);
+  var piega = function () {
+    ul.classList.toggle('is-piega', mq.matches);
+    voci.forEach(function (li, i) {
+      var h = li.querySelector('h3, h4'), b = h.querySelector('button');
+      if (mq.matches && !b) {
+        b = document.createElement('button'); b.type = 'button'; b.textContent = h.textContent; h.textContent = ''; h.appendChild(b);
+        b.setAttribute('aria-expanded', i === 0); li.classList.toggle('is-aperta', i === 0);
+        b.addEventListener('click', function () { b.setAttribute('aria-expanded', li.classList.toggle('is-aperta')); });
+      } else if (!mq.matches && b) { h.textContent = b.textContent; }
+    });
+  };
+  piega(); mq.addEventListener('change', piega);
+});
+
+/* ---------- Landing: l'invito in fondo allo schermo (telefono) ----------
+   Un invito alla volta: si vede solo quando quelli della pagina sono fuori dallo schermo. */
+(function () {
+  var barra = document.querySelector('.lp-sticky-cta');
+  if (!barra || !('IntersectionObserver' in window)) return;
+  var visti = new Set(), io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) visti.add(e.target); else visti.delete(e.target); });
+    barra.classList.toggle('is-via', visti.size > 0);
+  });
+  barra.classList.add('is-via');
+  document.querySelectorAll('.lp-hero .lp-cta-row, .lp-final-cta, .ov-footer').forEach(function (e) { io.observe(e); });
+})();
+
 /* =====================================================================
    Il pallino "in attesa" — interazioni condivise da tutte le pagine.
    Il pallino blu segna il punto in cui decide una persona.
@@ -390,6 +422,9 @@
   box.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { try { localStorage.setItem(KEY, b.getAttribute('data-v')); } catch (e) {} box.remove(); });
   });
-  // compare quando l'animazione d'ingresso è finita, così non le ruba la scena
-  setTimeout(function () { document.body.appendChild(box); }, document.documentElement.classList.contains('oi-attesa') ? 2200 : 600);
+  // Compare al primo scorrimento, o dopo qualche secondo: prima si vede la pagina.
+  var fatto = false, mostra = function () { if (fatto) return; fatto = true; window.removeEventListener('scroll', giu); document.body.appendChild(box); };
+  var giu = function () { if (window.scrollY > 80) mostra(); };
+  window.addEventListener('scroll', giu, { passive: true });
+  setTimeout(mostra, 7000);
 })();

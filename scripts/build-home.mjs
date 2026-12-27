@@ -36,7 +36,7 @@ const T = {
     title: 'Ovia — Sistemi AI e automazione per studi professionali e imprese',
     desc: 'Sistemi AI che preparano email, documenti e scadenze, poi aspettano il tuo sì. Tre modi per iniziare: impara, usa gli strumenti pronti, fai costruire il tuo.',
     eyebrow: 'Per studi professionali e imprese',
-    h1: 'L’AI prepara il lavoro. Tu decidi.',
+    h1: ['L’AI prepara il\u00a0lavoro.', 'Tu decidi.'],
     lead: 'Ovia progetta sistemi che leggono email, documenti e chiamate, e preparano le risposte. Poi si fermano. Il pallino blu vuol dire questo: in attesa di te.',
     strada: 'Trova la tua strada',
     // coda di approvazione (hero)
@@ -181,7 +181,7 @@ const T = {
     title: 'Ovia — AI systems and automation for professional firms and businesses',
     desc: 'AI systems that prepare emails, documents and deadlines, then wait for your yes. Three ways to start: learn, use the ready-made tools, have your own built.',
     eyebrow: 'For professional firms and businesses',
-    h1: 'AI prepares the work. You decide.',
+    h1: ['AI prepares the\u00a0work.', 'You decide.'],
     lead: 'Ovia designs systems that read emails, documents and calls, and prepare the replies. Then they stop. That is what the blue dot means: waiting for you.',
     strada: 'Find your way in',
     qTitle: 'Ovia has prepared. It waits for you.', qWaiting: 'waiting', qWaitingOne: 'waiting',
@@ -355,7 +355,7 @@ function pagina(lang) {
     <div class="ov-wrap hx-grid">
       <div class="hx-copy">
         <p class="hx-eyebrow">${esc(t.eyebrow)}</p>
-        <h1 id="hx-h1">${conPallino(t.h1)}</h1>
+        <h1 id="hx-h1"><span>${esc(t.h1[0])}</span> <span>${conPallino(t.h1[1])}</span></h1>
         <p class="ov-lead">${esc(t.lead)}</p>
       </div>
       <div class="hm-ctas hx-ctas"><a class="ov-btn" href="#trova-la-tua-strada">${esc(t.strada)}</a>${calBtn(u.cta, 'ov-btn-ghost')}${lang === 'it' ? `<button type="button" class="hx-film" data-film aria-haspopup="dialog"><span class="hx-film-i" aria-hidden="true"></span>Guarda come funziona <span class="hx-film-t">42 s</span></button>` : ''}</div>
@@ -456,7 +456,7 @@ function pagina(lang) {
     <p class="ov-lead">${esc(t.caseP)}</p>
     <ol class="case-flow">${t.caseSteps.map(([h, p], i) => `<li${i === 3 ? ' class="me"' : ''}><span class="case-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
     <h3 class="case-rules-h">${esc(t.caseRulesH)}</h3>
-    <div class="hm-trust case-rules">${t.caseRules.map(([h, p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div>
+    <div class="hm-trust case-rules" data-piega>${t.caseRules.map(([h, p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div>
     <div class="case-foot">
       <p class="case-bridge">${esc(t.caseBridge)}</p>
       <figure class="case-founder">

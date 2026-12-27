@@ -32,7 +32,7 @@ export const MODI = {
     h: 'Tre modi di lavorare con Ovia.',
     p: 'Il principio non cambia mai: il sistema prepara il lavoro, poi si ferma e aspetta te. Scegli tu da dove partire.',
     lista: [
-      { id: 'impara', nome: 'Impara', h: 'Impari a dirigere un progetto AI.',
+      { id: 'impara', nome: 'Impara', h: 'Impari a dirigere un progetto\u00a0AI.',
         p: 'Ovia Academy è un corso pratico, anche per chi non sa programmare: le domande da fare, i dati da proteggere, i punti in cui deve decidere una persona.',
         punti: ['Circa 6 ore, a tappe da 3–5 minuti', 'Alla fine hai in mano il Piano del tuo progetto', 'La prima parte è gratis, senza registrazione'],
         nota: 'Da 29 €, una volta sola', cta: 'Vai a Ovia Academy', href: ACADEMY },
@@ -78,7 +78,7 @@ export const MODI = {
     h: 'Three ways to work with Ovia.',
     p: 'The principle never changes: the system prepares the work, then stops and waits for you. You choose where to start.',
     lista: [
-      { id: 'impara', nome: 'Learn', h: 'Learn to lead an AI project.',
+      { id: 'impara', nome: 'Learn', h: 'Learn to lead an AI\u00a0project.',
         p: 'Ovia Academy is a practical course, even for people who can’t code: the questions to ask, the data to protect, the points where a person must decide. In Italian for now.',
         punti: ['About 6 hours, in 3–5 minute steps', 'You finish with the Plan for your own project', 'The first part is free, no sign-up'],
         nota: 'From €29, one-off payment', cta: 'Go to Ovia Academy', href: ACADEMY, it: true },

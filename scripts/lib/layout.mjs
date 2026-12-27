@@ -81,7 +81,6 @@ export function header(current = '', lang = 'it', alt, { cta } = {}) {
     <a href="${ACADEMY}"${qui('academy')}>${esc(impara)}</a>
     ${tendina(usa, usaV, inUsa)}
     ${tendina(costruire, `${costruireV}<a href="${P('/servizi/')}"><strong>${u.nav.allServices}</strong></a>`, inCostruire)}
-    <a href="${home}#metodo">${u.nav.method}</a>
     <a href="${P('/chi-siamo.html')}"${qui('chi-siamo')}>${u.nav.about}</a>
     <a href="${P('/blog/')}"${qui('blog')}>${u.nav.blog}</a>
     <a href="${P('/faq.html')}"${qui('faq')}>${u.nav.faq}</a>

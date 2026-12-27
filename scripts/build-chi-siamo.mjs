@@ -33,7 +33,7 @@ const T = {
     tappe: [
       ['L’inizio', 'Nasce L3 Innovation, a Olbia, per costruire software dove i processi sono più complessi.'],
       ['Sovraindebitamento', 'Software dedicati alle procedure di sovraindebitamento: oltre 15.000 pratiche gestite.'],
-      ['Ovia', 'Il metodo diventa un’offerta per studi professionali e imprese: nasce Ovia, braccio operativo di L3 Innovation.'],
+      ['Ovia', 'Il metodo si apre a studi professionali e imprese, in tre modi: impararlo, usarlo già pronto, farselo costruire. Nasce Ovia.'],
     ],
     valoriEy: 'Cosa non cambia',
     valoriH: 'Automatizziamo il lavoro, non le persone.',
@@ -81,7 +81,7 @@ const T = {
     tappe: [
       ['The beginning', 'L3 Innovation is founded in Olbia to build software where processes are most complex.'],
       ['Debt relief', 'Dedicated software for debt-relief procedures: more than 15,000 cases handled.'],
-      ['Ovia', 'The method becomes an offer for professional firms and businesses: Ovia is born, the operating arm of L3 Innovation.'],
+      ['Ovia', 'The method opens to professional firms and businesses, in three ways: learn it, use it ready-made, have it built. Ovia is born.'],
     ],
     valoriEy: 'What never changes',
     valoriH: 'We automate the work, not the people.',

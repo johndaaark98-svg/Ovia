@@ -13,7 +13,11 @@ export const FAQ_CATEGORIE_EN = [
 
 export const FAQ_EN = [
   { c: 'ovia', home: true, q: 'What is Ovia, in plain terms?',
-    a: 'Ovia builds tailor-made artificial intelligence systems for professional firms and SMEs in Italy. They handle repetitive work, such as email, documents, calls, deadlines and new enquiries, while you and your team focus on clients. We don’t sell software to install: first we observe how you work, then we build the system around you.' },
+    a: 'Ovia designs systems that use artificial intelligence to prepare repetitive work, such as email, documents, calls and deadlines, and then stop and wait for a person. There are three ways to work with us: you **learn** to lead an AI project with Ovia Academy, you **use** a ready-made tool, or you **have** a system **built** around the way you work.' },
+  { c: 'ovia', home: true, q: 'Learn, Use, Have it built: which one is right for me?',
+    a: '**Learn**, if you want to understand before spending, or do it yourself: [Ovia Academy](/academy/) is a practical course, from €29 as a one-off payment (in Italian for now). **Use**, if you want to take away a repetitive job soon: [Ovia Inbox](/en/services/inbox.html), [Ovia Sonar](/sonar.html) and the [debt-relief suite](/sovraindebitamento.html) are already built. **Have it built**, if the way you work doesn’t fit an off-the-shelf program: it starts with the Process Check. If in doubt, [three questions on the home page](/en/#trova-la-tua-strada) tell you where to start.' },
+  { c: 'ovia', q: 'What does the blue dot mean?',
+    a: '“Waiting”. It is the point where the system stops and waits for a person: a reply to send, a document to sign, a value to confirm. You find it in our logo and in every tool, because it is the rule that never changes: Ovia prepares, you decide.' },
   { c: 'ovia', home: true, q: 'How are you different from companies selling software or a chatbot?',
     a: 'In where we start. Anyone today can buy a subscription to an AI tool. The value lies in deciding **what** to automate, **how** to protect your clients’ data and **how** to measure the result. For us, strategy and security make the money; AI is the tool. That’s why every project starts from an analysis of your workflow, not from a product demo.' },
   { c: 'ovia', q: 'Who is Ovia for?',
@@ -56,11 +60,11 @@ export const FAQ_EN = [
   { c: 'normativa', q: 'If the AI makes a mistake, who is responsible?',
     a: 'Professional responsibility stays with the professional, which is why Ovia systems don’t decide for you. Every output goes through human review and, where possible, cites its source, so checking is quick and documented.' },
 
-  { c: 'servizi', home: true, q: 'What services do you offer?',
+  { c: 'servizi', home: true, q: 'What can you build?',
     a: 'Seven systems that can be combined: [Ovia Second Brain](/en/services/second-brain.html) (the firm’s memory), [Ovia Inbox](/en/services/inbox.html) (email), [Ovia Lead Generation](/en/services/lead-generation.html) (new clients), [Ovia Calls](/en/services/chiamate.html) (from phone call to action), [Ovia Documents](/en/services/documenti.html) (collection and reminders), [Ovia AI-Ready Websites](/en/services/siti-web-ai.html) and [Ovia CRM](/en/services/crm.html).' },
-  { c: 'servizi', q: 'Which service should I start with?',
+  { c: 'servizi', q: 'Which system should I start with?',
     a: 'The one that solves the problem costing you the most. Often it’s email, document collection or the work after phone calls. That’s exactly what the Process Check is for: we start with one area, measure it, and the system only grows if it works.' },
-  { c: 'servizi', q: 'Can I take just one service?',
+  { c: 'servizi', q: 'Can I take just one system?',
     a: 'Yes. Each system works on its own. But they’re designed to feed each other: calls and emails update the CRM, and Second Brain makes everything searchable. Many clients start with one and add others over time.' },
   { c: 'servizi', q: 'Do you build solutions outside these seven services?',
     a: 'Yes. If a specific need emerges in the Process Check, for example a workflow particular to your sector, we assess frankly whether we can build something tailor-made with a measurable result.' },
@@ -77,7 +81,7 @@ export const FAQ_EN = [
     a: 'The data is yours. When the relationship ends we return your information in standard, reusable formats, as set out in the contract.' },
 
   { c: 'costi', home: true, q: 'How much does it cost?',
-    a: 'It depends on what we build, because every system is tailor-made. In general there’s a set-up fee and a monthly fee covering maintenance, updates and human support. We give you precise figures only after the Process Check, when we know what’s really needed and how much time it saves you.' },
+    a: 'It depends on the way in. The [Ovia Academy](/academy/) course costs from €29, one-off. Ready-made tools show their price on their own page, when it is fixed. For a tailor-made system, the price depends on what we build. In general there’s a set-up fee and a monthly fee covering maintenance, updates and human support. We give you precise figures only after the Process Check, when we know what’s really needed and how much time it saves you.' },
   { c: 'costi', q: 'Why is there a monthly fee?',
     a: 'Because an AI system isn’t a file you deliver and forget: it needs maintaining, updating when tools and models change, and improving based on how your team uses it. The fee covers that work and support from a real person.' },
   { c: 'costi', q: 'How do I know the investment pays off?',

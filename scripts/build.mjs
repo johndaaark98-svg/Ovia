@@ -10,6 +10,7 @@ import { buildFaq } from './build-faq.mjs';
 import { buildChiSiamo } from './build-chi-siamo.mjs';
 import { buildHome } from './build-home.mjs';
 import { FAQ } from '../data/faq.mjs';
+import { ACADEMY, SONAR } from '../data/modi.mjs';
 import { A_MANO, conTestata } from './lib/testate.mjs';
 import { mettiIngresso } from './lib/ingresso.mjs';
 
@@ -73,10 +74,10 @@ export async function buildTutto({ log = console.log } = {}) {
   writeFileSync(ROOT + 'en/blog/index.html', renderIndice(en, 'en'));
   writeFileSync(ROOT + 'en/blog/feed.xml', renderFeed(en, 'en'));
 
-  const SOLO_IT = ['/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/radar.html']; // pagine senza versione inglese
+  const SOLO_IT = ['/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html']; // pagine senza versione inglese
   const LEGALI = ['/privacy.html', '/cookie.html', '/termini.html']; // indicizzate anche loro (scelta di Luca, ott 2026)
-  const statiche = ['/', '/servizi/', '/chi-siamo.html', '/faq.html', ...PRODOTTI.map(p => urlOf(p.id)), '/siti-studi-professionali.html', '/siti-attivita-locali.html', '/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/radar.html', '/blog/', ...LEGALI];
-  const PROD = ['/sovraindebitamento.html', '/pacchetti.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/radar.html'];
+  const statiche = ['/', '/servizi/', '/chi-siamo.html', '/faq.html', ...PRODOTTI.map(p => urlOf(p.id)), '/siti-studi-professionali.html', '/siti-attivita-locali.html', '/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html', '/blog/', ...LEGALI];
+  const PROD = ['/sovraindebitamento.html', '/pacchetti.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html'];
   const pr = p => p === '/' ? '1.0' : PROD.includes(p) ? '0.9' : p.startsWith('/servizi') ? '0.9' : LEGALI.includes(p) ? '0.2' : '0.8';
   const cf = p => p === '/blog/' ? 'daily' : LEGALI.includes(p) ? 'yearly' : 'monthly';
   const urls = [
@@ -97,20 +98,25 @@ ${urls.map(u => `  <url><loc>${SITE.url}${u.loc}</loc>${u.lm ? `<lastmod>${u.lm}
   // llms.txt: indice leggibile dai motori AI (proposta llmstxt.org)
   writeFileSync(ROOT + 'llms.txt', `# Ovia
 
-> Ovia (L3 Innovation Srl) costruisce sistemi di automazione e intelligenza artificiale su misura per studi professionali (commercialisti, avvocati, consulenti del lavoro) e PMI italiane. ${SITE.positioning} Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale.
+> Ovia (L3 Innovation Srl) progetta sistemi con l'intelligenza artificiale che preparano il lavoro ripetitivo (email, documenti, chiamate, scadenze) e si fermano ad aspettare una persona prima di ogni passo che conta: è il significato del pallino blu del logo, «in attesa». Per studi professionali (commercialisti, avvocati, consulenti del lavoro) e imprese italiane. ${SITE.positioning}
 
-## Servizi
-${PRODOTTI.map(p => `- [${p.name}](${SITE.url}${urlOf(p.id)}): ${p.pitch}`).join('\n')}
+## Tre modi di lavorare con Ovia
+- Impara: [Ovia Academy](${SITE.url}${ACADEMY}), corso pratico per imparare a dirigere un progetto AI, anche senza saper programmare. Da 29 €, una volta sola.
+- Usa: strumenti già pronti, da configurare sullo studio: [Ovia Inbox](${SITE.url}/servizi/inbox.html), [Ovia Sonar](${SITE.url}${SONAR}), [suite per il sovraindebitamento](${SITE.url}/sovraindebitamento.html).
+- Fai costruire: un [sistema su misura](${SITE.url}/servizi/). Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale, senza impegno.
 
-## Pacchetti pronti (software verticali)
+## Usa: strumenti già pronti
+- [Ovia Inbox](${SITE.url}/servizi/inbox.html): ${PRODOTTI.find(p => p.id === 'inbox').pitch}
+- [Ovia Sonar](${SITE.url}${SONAR}) (prima si chiamava Ovia Radar): per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese; al mattino mostra le imprese appena iscritte nella zona dello studio, in ordine di punteggio, con il motivo per presentarsi; prepara la bozza del primo messaggio e non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
 - [Suite per il sovraindebitamento](${SITE.url}/sovraindebitamento.html): quattro strumenti per OCC, gestori della crisi e consulenti del sovraindebitamento, uno per fase della pratica, con approvazione umana su ogni passaggio.
 - [Ovia Pratiche](${SITE.url}/pacchetti.html): dalla chiamata al numero verde alla pratica pronta per il gestore; documenti richiesti, solleciti, relazione iniziale.
 - [Ovia Circolarizzazione](${SITE.url}/circolarizzazione.html): circolarizzazione dei creditori (enti fiscali e creditori privati) generata dalle regole del Codice della crisi, lettere in Word, termini di 30 giorni, stato passivo.
 - [Ovia Piano](${SITE.url}/piano.html): simulatore del piano di ristrutturazione dei debiti, test di convenienza rispetto alla liquidazione controllata, preventivo compensi OCC ex DM 202/2014.
 - [Ovia Esecuzione](${SITE.url}/esecuzione.html): vigilanza sull'esecuzione del piano omologato: rate, riparti, relazioni periodiche al giudice, inadempimenti, pagina riservata del debitore.
 
-## In lista d'attesa
-- [Ovia Radar](${SITE.url}/radar.html): il radar delle nuove imprese per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese, segnala le imprese appena iscritte nella zona dello studio, le ordina per punteggio, spiega perché presentarsi e prepara la bozza del primo messaggio; non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
+## Fai costruire: sistemi su misura
+${PRODOTTI.filter(p => p.id !== 'inbox').map(p => `- [${p.name}](${SITE.url}${urlOf(p.id)}): ${p.pitch}`).join('\n')}
+- [Siti per studi professionali](${SITE.url}/siti-studi-professionali.html) e [siti per attività locali](${SITE.url}/siti-attivita-locali.html).
 
 ## Chi siamo
 - [Chi siamo](${SITE.url}/chi-siamo.html): Ovia nasce a Olbia come braccio operativo di L3 Innovation Srl. Dai software per il sovraindebitamento (oltre 15.000 pratiche gestite) ai sistemi automatizzati per studi e imprese. Fondatore e CEO: Luca Lorenzo.

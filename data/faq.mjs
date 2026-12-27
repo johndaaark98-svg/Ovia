@@ -9,7 +9,7 @@ export const FAQ_CATEGORIE = [
   { id: 'process-check', label: 'Process Check' },
   { id: 'sicurezza', label: 'Sicurezza e privacy' },
   { id: 'normativa', label: 'AI e normativa' },
-  { id: 'servizi', label: 'Servizi' },
+  { id: 'servizi', label: 'Sistemi e strumenti' },
   { id: 'tecnologia', label: 'Strumenti e integrazioni' },
   { id: 'costi', label: 'Costi e contratto' },
   { id: 'tempi', label: 'Tempi e supporto' },
@@ -19,9 +19,13 @@ export const FAQ_CATEGORIE = [
 export const FAQ = [
   // ---------------- Ovia e il metodo ----------------
   { c: 'ovia', home: true, q: 'Cos’è Ovia, in parole semplici?',
-    a: 'Ovia costruisce sistemi di intelligenza artificiale su misura per studi professionali e PMI italiane. Gestiscono il lavoro ripetitivo, come email, documenti, chiamate, scadenze e nuovi contatti, mentre tu e il tuo team vi occupate dei clienti. Non vendiamo un software da installare: prima osserviamo come lavori, poi costruiamo il sistema intorno a te.' },
+    a: 'Ovia progetta sistemi con l’intelligenza artificiale che preparano il lavoro ripetitivo, come email, documenti, chiamate e scadenze, e poi si fermano ad aspettare una persona. Ci sono tre modi per lavorare con noi: **impari** a dirigere un progetto AI con Ovia Academy, **usi** uno strumento già pronto, oppure ci **fai costruire** un sistema sul tuo modo di lavorare.' },
+  { c: 'ovia', home: true, q: 'Impara, Usa, Fai costruire: qual è quello giusto per me?',
+    a: '**Impara**, se vuoi capire prima di spendere o saperlo fare tu: [Ovia Academy](/academy/) è un corso pratico, da 29 € una volta sola. **Usa**, se vuoi togliere presto un lavoro ripetitivo: [Ovia Inbox](/servizi/inbox.html), [Ovia Sonar](/sonar.html) e la [suite per il sovraindebitamento](/sovraindebitamento.html) sono già costruiti. **Fai costruire**, se il tuo modo di lavorare non sta in un programma già fatto: si parte dal Process Check. Se hai un dubbio, [tre domande in home](/#trova-la-tua-strada) ti dicono da dove partire.' },
+  { c: 'ovia', q: 'Che cosa vuol dire il pallino blu?',
+    a: '«In attesa». È il punto in cui il sistema si ferma e aspetta una persona: una risposta da inviare, un documento da firmare, un dato da confermare. Lo trovi nel nostro logo e in ogni strumento, perché è la regola che non cambia mai: Ovia prepara, tu decidi.' },
   { c: 'ovia', home: true, q: 'In cosa siete diversi da chi vende un software o un chatbot?',
-    a: 'Nel punto di partenza. Chiunque oggi può comprare un abbonamento a uno strumento AI. Il valore sta nel decidere **cosa** automatizzare, **come** proteggere i dati dei tuoi clienti e **come** misurare il risultato. Per noi strategia e sicurezza fanno guadagnare, l’AI è lo strumento. Per questo ogni progetto parte da un’analisi del tuo flusso di lavoro, non da una demo di prodotto.' },
+    a: 'Nel punto di partenza. Chiunque oggi può comprare un abbonamento a uno strumento AI. Il valore sta nel decidere **cosa** automatizzare, **come** proteggere i dati dei tuoi clienti e **come** misurare il risultato. Per noi strategia e sicurezza fanno guadagnare, l’AI è lo strumento. Per questo un progetto parte da un’analisi del tuo lavoro, non da una presentazione di prodotto.' },
   { c: 'ovia', q: 'Per chi è pensato Ovia?',
     a: 'Soprattutto per commercialisti, avvocati, consulenti del lavoro e altri studi professionali, e per le PMI che gestiscono molti clienti, pratiche o richieste. Il profilo tipico è uno studio che perde ore ogni settimana a smistare email, rincorrere documenti o ricostruire cosa si è detto al telefono.' },
   { c: 'ovia', q: 'Devo cambiare il modo in cui lavoro o i programmi che uso?',
@@ -66,13 +70,13 @@ export const FAQ = [
     a: 'La responsabilità professionale resta del professionista, ed è per questo che i sistemi Ovia non decidono al posto tuo. Ogni output passa da una revisione umana e, dove possibile, cita la fonte da cui arriva, così la verifica è rapida e documentabile.' },
 
   // ---------------- Servizi ----------------
-  { c: 'servizi', home: true, q: 'Quali servizi offrite?',
-    a: 'Sette sistemi, combinabili tra loro: [Ovia Second Brain](/servizi/second-brain.html) (la memoria dello studio), [Ovia Inbox](/servizi/inbox.html) (email), [Ovia Lead Generation](/servizi/lead-generation.html) (nuovi clienti), [Ovia Chiamate](/servizi/chiamate.html) (dalla telefonata all’azione), [Ovia Documenti](/servizi/documenti.html) (raccolta e solleciti), [Ovia Siti Web per le AI](/servizi/siti-web-ai.html) e [Ovia CRM](/servizi/crm.html).' },
-  { c: 'servizi', q: 'Da quale servizio conviene partire?',
+  { c: 'servizi', home: true, q: 'Che cosa potete costruire?',
+    a: 'Partiamo da sette sistemi, che si possono combinare: [Ovia Second Brain](/servizi/second-brain.html) (la memoria dello studio), [Ovia Inbox](/servizi/inbox.html) (email), [Ovia Lead Generation](/servizi/lead-generation.html) (nuovi clienti), [Ovia Chiamate](/servizi/chiamate.html) (dalla telefonata all’azione), [Ovia Documenti](/servizi/documenti.html) (raccolta e solleciti), [Ovia Siti Web per le AI](/servizi/siti-web-ai.html) e [Ovia CRM](/servizi/crm.html).' },
+  { c: 'servizi', q: 'Da quale sistema conviene partire?',
     a: 'Da quello che risolve il problema che ti costa di più. Spesso è la posta, la raccolta dei documenti o il lavoro dopo le telefonate. Il Process Check serve proprio a capirlo: partiamo da un’area, la misuriamo, e solo se funziona il sistema cresce.' },
-  { c: 'servizi', q: 'Posso prendere un solo servizio?',
+  { c: 'servizi', q: 'Posso prendere un solo sistema?',
     a: 'Sì. Ogni sistema funziona da solo. Sono però progettati per alimentarsi a vicenda: le chiamate e le email aggiornano il CRM, e il Second Brain rende tutto interrogabile. Molti clienti partono con uno e aggiungono gli altri nel tempo.' },
-  { c: 'servizi', q: 'Fate anche soluzioni fuori da questi sette servizi?',
+  { c: 'servizi', q: 'Fate anche sistemi diversi da questi sette?',
     a: 'Sì. Se nel Process Check emerge un’esigenza specifica, per esempio un flusso particolare del tuo settore, valutiamo con franchezza se possiamo costruire qualcosa su misura con un risultato misurabile.' },
 
   // ---------------- Strumenti e integrazioni ----------------
@@ -89,7 +93,7 @@ export const FAQ = [
 
   // ---------------- Costi e contratto ----------------
   { c: 'costi', home: true, q: 'Quanto costa?',
-    a: 'Dipende da cosa costruiamo, perché ogni sistema è su misura. In generale c’è un costo di attivazione e un canone mensile che include manutenzione, aggiornamenti e supporto umano. Ti diamo numeri precisi solo dopo il Process Check, quando sappiamo cosa serve davvero e quanto tempo ti fa recuperare.' },
+    a: 'Dipende dalla strada. Il corso di [Ovia Academy](/academy/) costa da 29 €, una volta sola. Gli strumenti pronti hanno il prezzo scritto nella loro pagina, quando è fisso. Per un sistema su misura c’è un costo di attivazione e un canone mensile che include manutenzione, aggiornamenti e supporto umano. Ti diamo numeri precisi solo dopo il Process Check, quando sappiamo cosa serve davvero e quanto tempo ti fa recuperare.' },
   { c: 'costi', q: 'Perché c’è un canone mensile?',
     a: 'Perché un sistema AI non è un file che si consegna e si dimentica: va mantenuto, aggiornato quando cambiano strumenti e modelli, e migliorato sulla base di come lo usa il tuo team. Il canone copre questo lavoro e il supporto di una persona reale.' },
   { c: 'costi', q: 'Come faccio a sapere se l’investimento conviene?',

@@ -1,37 +1,42 @@
 # Ovia
 
-> Ovia (L3 Innovation Srl) costruisce sistemi di automazione e intelligenza artificiale su misura per studi professionali (commercialisti, avvocati, consulenti del lavoro) e PMI italiane. La strategia e la sicurezza fanno guadagnare. L’AI è lo strumento. Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale.
+> Ovia (L3 Innovation Srl) progetta sistemi con l'intelligenza artificiale che preparano il lavoro ripetitivo (email, documenti, chiamate, scadenze) e si fermano ad aspettare una persona prima di ogni passo che conta: è il significato del pallino blu del logo, «in attesa». Per studi professionali (commercialisti, avvocati, consulenti del lavoro) e imprese italiane. La strategia e la sicurezza fanno guadagnare. L’AI è lo strumento.
 
-## Servizi
-- [Ovia Second Brain](https://oviaitalia.it/servizi/second-brain.html): Chiamate, decisioni, note e impegni catturati, collegati al cliente giusto e ritrovati con una domanda.
+## Tre modi di lavorare con Ovia
+- Impara: [Ovia Academy](https://oviaitalia.it/academy/), corso pratico per imparare a dirigere un progetto AI, anche senza saper programmare. Da 29 €, una volta sola.
+- Usa: strumenti già pronti, da configurare sullo studio: [Ovia Inbox](https://oviaitalia.it/servizi/inbox.html), [Ovia Sonar](https://oviaitalia.it/sonar.html), [suite per il sovraindebitamento](https://oviaitalia.it/sovraindebitamento.html).
+- Fai costruire: un [sistema su misura](https://oviaitalia.it/servizi/). Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale, senza impegno.
+
+## Usa: strumenti già pronti
 - [Ovia Inbox](https://oviaitalia.it/servizi/inbox.html): Email e PEC di tutte le caselle ordinate per tipo, compiti con scadenza assegnati a chi segue il cliente e bozze di risposta pronte: niente parte senza il clic di una persona.
-- [Ovia Lead Generation](https://oviaitalia.it/servizi/lead-generation.html): Risposta immediata ai nuovi contatti, qualifica, follow-up dei preventivi e riattivazione dei contatti freddi.
-- [Ovia Chiamate](https://oviaitalia.it/servizi/chiamate.html): Trascrizione e sintesi di chiamate e riunioni, trasformate in attività, scadenze e scheda cliente aggiornata.
-- [Ovia Documenti](https://oviaitalia.it/servizi/documenti.html): Richieste, controllo di ciò che arriva, solleciti mirati solo su ciò che manca, con storico di ogni invio.
-- [Ovia Siti Web per le AI](https://oviaitalia.it/servizi/siti-web-ai.html): Siti progettati per essere trovati e citati dai motori AI, con assistente che risponde e prenota.
-- [Ovia CRM](https://oviaitalia.it/servizi/crm.html): CRM operativo su misura: scadenze ricorrenti, solleciti automatici, email categorizzate e documenti generati.
-
-## Pacchetti pronti (software verticali)
+- [Ovia Sonar](https://oviaitalia.it/sonar.html) (prima si chiamava Ovia Radar): per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese; al mattino mostra le imprese appena iscritte nella zona dello studio, in ordine di punteggio, con il motivo per presentarsi; prepara la bozza del primo messaggio e non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
 - [Suite per il sovraindebitamento](https://oviaitalia.it/sovraindebitamento.html): quattro strumenti per OCC, gestori della crisi e consulenti del sovraindebitamento, uno per fase della pratica, con approvazione umana su ogni passaggio.
 - [Ovia Pratiche](https://oviaitalia.it/pacchetti.html): dalla chiamata al numero verde alla pratica pronta per il gestore; documenti richiesti, solleciti, relazione iniziale.
 - [Ovia Circolarizzazione](https://oviaitalia.it/circolarizzazione.html): circolarizzazione dei creditori (enti fiscali e creditori privati) generata dalle regole del Codice della crisi, lettere in Word, termini di 30 giorni, stato passivo.
 - [Ovia Piano](https://oviaitalia.it/piano.html): simulatore del piano di ristrutturazione dei debiti, test di convenienza rispetto alla liquidazione controllata, preventivo compensi OCC ex DM 202/2014.
 - [Ovia Esecuzione](https://oviaitalia.it/esecuzione.html): vigilanza sull'esecuzione del piano omologato: rate, riparti, relazioni periodiche al giudice, inadempimenti, pagina riservata del debitore.
 
-## In lista d'attesa
-- [Ovia Radar](https://oviaitalia.it/radar.html): il radar delle nuove imprese per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese, segnala le imprese appena iscritte nella zona dello studio, le ordina per punteggio, spiega perché presentarsi e prepara la bozza del primo messaggio; non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
+## Fai costruire: sistemi su misura
+- [Ovia Second Brain](https://oviaitalia.it/servizi/second-brain.html): Chiamate, decisioni, note e impegni catturati, collegati al cliente giusto e ritrovati con una domanda.
+- [Ovia Lead Generation](https://oviaitalia.it/servizi/lead-generation.html): Risposta immediata ai nuovi contatti, preventivi seguiti fino a una decisione, contatti fermi ripresi al momento giusto.
+- [Ovia Chiamate](https://oviaitalia.it/servizi/chiamate.html): Trascrizione e sintesi di chiamate e riunioni, trasformate in attività, scadenze e scheda cliente aggiornata.
+- [Ovia Documenti](https://oviaitalia.it/servizi/documenti.html): Richieste, controllo di ciò che arriva, solleciti mirati solo su ciò che manca, con storico di ogni invio.
+- [Ovia Siti Web per le AI](https://oviaitalia.it/servizi/siti-web-ai.html): Siti progettati per essere trovati e citati dai motori AI, con assistente che risponde e prenota.
+- [Ovia CRM](https://oviaitalia.it/servizi/crm.html): Un unico posto per clienti, pratiche e scadenze, costruito sul tuo modo di lavorare: solleciti preparati, email in ordine, documenti già compilati.
+- [Siti per studi professionali](https://oviaitalia.it/siti-studi-professionali.html) e [siti per attività locali](https://oviaitalia.it/siti-attivita-locali.html).
 
 ## Chi siamo
 - [Chi siamo](https://oviaitalia.it/chi-siamo.html): Ovia nasce a Olbia come braccio operativo di L3 Innovation Srl. Dai software per il sovraindebitamento (oltre 15.000 pratiche gestite) ai sistemi automatizzati per studi e imprese. Fondatore e CEO: Luca Lorenzo.
 
 ## Domande frequenti
-- [Tutte le FAQ](https://oviaitalia.it/faq.html): 40 risposte su metodo, sicurezza, normativa, costi e tempi.
+- [Tutte le FAQ](https://oviaitalia.it/faq.html): 42 risposte su metodo, sicurezza, normativa, costi e tempi.
 - Cos’è Ovia, in parole semplici?
+- Impara, Usa, Fai costruire: qual è quello giusto per me?
 - In cosa siete diversi da chi vende un software o un chatbot?
 - Cos’è il Process Check?
 - I dati dei miei clienti vengono usati per addestrare ChatGPT o altri modelli?
 - Posso usare l’AI nel mio studio? Cosa dice la Legge 132/2025?
-- Quali servizi offrite?
+- Che cosa potete costruire?
 - Quanto costa?
 - Quanto tempo serve per vedere i primi risultati?
 

@@ -8,29 +8,30 @@ import { FONTI_EN } from '../data/en/fonti.mjs';
 import { head, header, footer, esc, rich, calBtn, urlIn } from './lib/layout.mjs';
 import { UI, pathFor } from './lib/i18n.mjs';
 import { ctaBand, manifesto, sistemi, pipeline } from './lib/blocchi.mjs';
+import { MODI } from '../data/modi.mjs';
 import { inboxFunzioni } from './lib/inbox-blocco.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
 const T = {
   it: {
-    services: 'Servizi', flagship: '★ ', pillars: [['Strategia', 'Da dove partiamo'], ['Sicurezza', 'Non negoziabile'], ['Intelligenza artificiale', 'Lo strumento, non il fine']],
+    services: 'Sistemi su misura', flagship: '★ ', pillars: [['Strategia', 'Da dove partiamo'], ['Sicurezza', 'Non negoziabile'], ['Intelligenza artificiale', 'Lo strumento, non il fine']],
     how: 'Come funziona', problem: 'Il problema', distinct: 'Cosa ci distingue', distinctH: 'Strategia e sicurezza fanno guadagnare.<br>L’AI è lo strumento.',
     mfText: 'Strategia e sicurezza fanno guadagnare. L’AI è lo strumento. Il pallino {dot} segna dove decidi _tu._',
-    distinctP: 'Chiunque oggi può comprare un abbonamento a un tool AI. Il valore sta nel decidere cosa automatizzare, come proteggere i dati dei tuoi clienti e come misurare il risultato. È da lì che partiamo, sempre.',
-    howEy: 'Come funziona', howP: 'Clicca ogni passaggio per vedere cosa succede. Il sistema propone, tu decidi.', step: (i, n) => `Passo ${i} di ${n}`, steps: 'Passaggi',
+    distinctP: 'Chiunque oggi può comprare un abbonamento a uno strumento AI. Il valore sta nel decidere cosa automatizzare, come proteggere i dati dei tuoi clienti e come misurare il risultato. È da lì che partiamo, sempre.',
+    howEy: 'Come funziona', howP: 'Tocca ogni passaggio per vedere cosa succede. Il sistema propone, tu decidi.', step: (i, n) => `Passo ${i} di ${n}`, steps: 'Passaggi',
     calcEy: 'Calcolatore', calcNote: 'Stima indicativa basata su 220 giorni lavorativi e ipotesi prudenti. Nel Process Check la sostituiamo con i numeri reali del tuo flusso.', calcBtn: 'Verifica i tuoi numeri nel Process Check',
     baEy: 'Prima e dopo', baH: 'La stessa giornata, due modi di viverla.', today: 'Oggi', with: n => `Con ${n}`, compare: 'Confronto',
     secEy: 'Sicurezza', secH: 'Il segreto professionale non è negoziabile.', secP: n => `Le misure che applichiamo a ${n} fin dal primo giorno, non come aggiunta finale.`,
     forEy: 'Per chi è', forH: 'Costruito sul tuo modo di lavorare.', sectors: 'Settori',
-    pathEy: 'Il percorso', pathH: 'Dal Process Check al primo risultato misurabile.', pathP: 'Un’area alla volta, sotto il tuo controllo. Nessuna trasformazione improvvisa.',
+    pathEy: 'Il percorso', pathH: 'Dal Process Check al primo risultato misurabile.', pathP: 'Una parte alla volta, sotto il tuo controllo. Niente rivoluzioni.',
     faqEy: 'Domande frequenti', faqH: 'Le domande che ci fanno davvero.',
     ctaH: 'Trenta minuti sul tuo flusso reale.<br>Poi decidi tu.', ctaP: n => `Ti mostriamo dove va il tempo, cosa si può automatizzare in sicurezza e da dove conviene partire con ${n}. Nessun impegno, nessun gergo tecnico.`, ctaSmall: 'Lavoriamo con pochi clienti alla volta. Rispondiamo entro 24 ore.',
     othersEy: 'Gli altri sistemi Ovia', othersH: 'Ogni sistema ne alimenta un altro.', discover: 'Scopri', discoverN: s => `Scopri ${s}`, sources: 'Fonti',
-    hub: { title: 'Servizi Ovia — sistemi AI su misura, progettati su strategia e sicurezza', desc: 'Second Brain, Inbox, Lead Generation, Chiamate, Documenti, Siti Web per le AI e CRM: sette sistemi su misura per studi professionali e PMI.', ey: 'I servizi Ovia', h1: 'Sette sistemi. Un solo principio.', lead: 'Ogni sistema Ovia nasce da una strategia scritta con te e da regole di sicurezza chiare. Poi, e solo poi, l’intelligenza artificiale lo mette al lavoro.', startEy: 'Da dove partire', startH: 'Non sai quale sistema ti serve? È normale.', startP: 'Il Process Check serve proprio a questo: capire qual è il problema che ti costa di più e se possiamo darti un risultato misurabile.', list: 'Servizi Ovia', mf: 'Ogni sistema prepara il lavoro, poi si ferma sul pallino {dot} e aspetta _te._ È il principio che li tiene tutti insieme.' },
+    hub: { title: 'Sistemi AI su misura per studi e imprese | Ovia', desc: 'Second Brain, Inbox, Lead Generation, Chiamate, Documenti, Siti Web per le AI e CRM: sette sistemi su misura per studi professionali e PMI.', ey: 'Fai costruire', h1: 'Il sistema costruito sul tuo lavoro.', lead: 'Sette sistemi da cui partire, da combinare e adattare al tuo modo di lavorare. Ognuno fa il lavoro ripetitivo, poi si ferma e aspetta una persona. Uno, Ovia Inbox, è già pronto da usare.', startEy: 'Da dove partire', startH: 'Non sai quale sistema ti serve? È normale.', startP: 'Il Process Check serve proprio a questo: capire qual è il problema che ti costa di più e se possiamo darti un risultato misurabile.', list: 'Servizi Ovia', mf: 'Ogni sistema prepara il lavoro, poi si ferma sul pallino {dot} e aspetta _te._ È il principio che li tiene tutti insieme.' },
   },
   en: {
-    services: 'Services', flagship: '★ ', pillars: [['Strategy', 'Where we start'], ['Security', 'Non-negotiable'], ['Artificial intelligence', 'The tool, not the goal']],
+    services: 'Tailor-made systems', flagship: '★ ', pillars: [['Strategy', 'Where we start'], ['Security', 'Non-negotiable'], ['Artificial intelligence', 'The tool, not the goal']],
     how: 'How it works', problem: 'The problem', distinct: 'What sets us apart', distinctH: 'Strategy and security make the money.<br>AI is the tool.',
     mfText: 'Strategy and security make the money. AI is the tool. The dot {dot} marks where _you_ _decide._',
     distinctP: 'Anyone today can buy a subscription to an AI tool. The value lies in deciding what to automate, how to protect your clients’ data and how to measure the result. That’s where we always start.',
@@ -43,7 +44,7 @@ const T = {
     faqEy: 'FAQ', faqH: 'The questions people really ask us.',
     ctaH: 'Thirty minutes on your real workflow.<br>Then you decide.', ctaP: n => `We show you where the time goes, what can be safely automated and where it’s best to start with ${n}. No obligation, no jargon.`, ctaSmall: 'We work with a few clients at a time. We reply within 24 hours.',
     othersEy: 'The other Ovia systems', othersH: 'Each system feeds another.', discover: 'Learn more', discoverN: s => `Discover ${s}`, sources: 'Sources',
-    hub: { title: 'Ovia services — tailor-made AI systems built on strategy and security', desc: 'Second Brain, Inbox, Lead Generation, Calls, Documents, AI-Ready Websites and CRM: seven tailor-made systems for professional firms and SMEs.', ey: 'Ovia services', h1: 'Seven systems. One principle.', lead: 'Every Ovia system starts from a strategy written with you and clear security rules. Then, and only then, artificial intelligence puts it to work.', startEy: 'Where to start', startH: 'Not sure which system you need? That’s normal.', startP: 'That’s exactly what the Process Check is for: finding out which problem costs you most and whether we can deliver a measurable result.', list: 'Ovia services', mf: 'Every system prepares the work, then stops at the dot {dot} and waits for _you._ It is the principle that holds them all together.' },
+    hub: { title: 'Tailor-made AI systems for firms and businesses | Ovia', desc: 'Second Brain, Inbox, Lead Generation, Calls, Documents, AI-Ready Websites and CRM: seven tailor-made systems for professional firms and SMEs.', ey: 'Have it built', h1: 'The system built around your work.', lead: 'Seven systems to start from, to combine and adapt to the way you work. Each one does the repetitive work, then stops and waits for a person. One of them, Ovia Inbox, is ready to use now.', startEy: 'Where to start', startH: 'Not sure which system you need? That’s normal.', startP: 'That’s exactly what the Process Check is for: finding out which problem costs you most and whether we can deliver a measurable result.', list: 'Ovia services', mf: 'Every system prepares the work, then stops at the dot {dot} and waits for _you._ It is the principle that holds them all together.' },
   },
 };
 
@@ -87,11 +88,10 @@ function page(p, s, lang) {
   return head({ title: s.metaTitle, description: s.metaDesc, path: itP, lang, alt, jsonld }) + header(p.id, lang, alt) + `
 <main>
   <div class="ov-wrap">
-    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span><a href="${P('/servizi/')}">${t.services}</a><span>/</span>${esc(p.name)}</nav>
+    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span>${p.id === 'inbox' ? `<a href="${P('/')}#usa">${esc(MODI[lang].menu[1])}</a>` : `<a href="${P('/servizi/')}">${esc(MODI[lang].menu[2])}</a>`}<span>/</span>${esc(p.name)}</nav>
     <section class="sv-hero">
       <div>
-        <p class="ov-eyebrow">${esc(p.kicker)}</p>
-        <h1>${esc(p.name)}</h1>
+        <h1><span class="sv-nome">${esc(p.name)}</span> ${esc(p.tagline)}</h1>
         <p class="claim">${esc(s.claim)}</p>
         <p class="sub">${esc(s.sub)}</p>
         <div class="sv-hero-ctas">${calBtn(u.cta)}<a class="ov-btn-ghost" href="#come-funziona">${t.how}</a></div>
@@ -178,7 +178,7 @@ function hub(lang) {
   <section class="bl-hero">
     <p class="ov-eyebrow">${h.ey}</p>
     <h1>${h.h1}</h1>
-    <p class="ov-lead">${esc(u.positioning)} ${h.lead}</p>
+    <p class="ov-lead">${h.lead}</p>
     <div style="margin-top:28px">${calBtn(u.cta)}</div>
   </section>
 </div>

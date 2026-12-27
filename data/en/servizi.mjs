@@ -75,7 +75,7 @@ export const SERVIZI_EN = {
   'inbox': {
     metaTitle: 'Ovia Inbox — your firm’s email already sorted, with tasks and drafts ready | Ovia',
     metaDesc: 'Email and certified email from every mailbox sorted by type, verified deadlines, tasks assigned to whoever looks after the client and drafts in your firm’s tone. Nothing goes out without a person’s click.',
-    claim: 'Your whole firm’s email, already sorted. You decide, the rest is ready.',
+    claim: 'You decide. The rest is ready.',
     sub: 'Ovia Inbox reads the emails and certified emails (PEC) of every mailbox in the firm, sorts them by type, turns the ones that need action into tasks with a deadline, assigns them to whoever looks after that client and prepares reply drafts. No email goes out until a person at the firm has checked it and pressed Send.',
     stats: [
       { big: '28%', desc: 'of the working week is spent reading and handling email', ref: 'mckinsey' },
@@ -147,7 +147,7 @@ export const SERVIZI_EN = {
   'lead-generation': {
     metaTitle: 'Ovia Lead Generation — answer enquiries in minutes, follow up with method | Ovia',
     metaDesc: 'Instant replies to new enquiries, qualification, follow-up on quotes and reactivation of cold contacts. A sales strategy that runs itself, GDPR-compliant.',
-    claim: 'Every enquiry answered in minutes. Every quote followed up until there’s a decision.',
+    claim: 'And every quote is followed up until there’s a decision.',
     sub: 'Ovia Lead Generation puts your sales strategy to work: it answers new enquiries within minutes, qualifies them, follows up on quotes with a precise sequence and reactivates contacts that have gone quiet. You only talk to people who are ready.',
     stats: [
       { big: '7×', desc: 'more likely to qualify a lead if you contact it within an hour rather than later', ref: 'hbr' },
@@ -217,7 +217,7 @@ export const SERVIZI_EN = {
   'chiamate': {
     metaTitle: 'Ovia Calls — from phone call to action, with no manual steps | Ovia',
     metaDesc: 'Calls and meetings transcribed, summarised and turned into tasks, deadlines and an updated client record. With privacy notices, consent and protected data.',
-    claim: 'Record the call. Tasks, deadlines and a summary prepare themselves.',
+    claim: 'Tasks, dates and a summary prepare themselves. You confirm them.',
     sub: 'Ovia Calls turns what you say into organised work: every call or meeting is transcribed and summarised, commitments become assigned tasks, dates become deadlines, and the client gets a summary ready for your approval.',
     stats: [
       { big: '41.3%', desc: 'of Italian companies using AI already use it for speech recognition', ref: 'istat' },
@@ -276,7 +276,7 @@ export const SERVIZI_EN = {
     ],
     faq: [
       { q: 'Can I record calls with clients?', a: 'Yes, under specific conditions: inform the other party, have a legitimate purpose, retain the data properly and limit access. In the project we set up notices and procedures before enabling any recording.' },
-      { q: 'Do I need special equipment?', a: 'No. It works with phone systems, video calls and dedicated recorders (such as Plaud), depending on how you work. We pick the simplest option for your firm.' },
+      { q: 'Do I need special equipment?', a: 'No. It works with phone systems, video calls and dedicated recorders, depending on how you work. We pick the simplest option for your firm.' },
       { q: 'Does transcription work well, including technical terms?', a: 'Yes, current systems handle Italian and English well; for specialist terminology and client names we add a dedicated vocabulary. The summary can always be reviewed and corrected.' },
       { q: 'Where do the recordings end up?', a: 'In the firm’s system, with per-client access, time-limited retention and no use for training external models.' },
       { q: 'Does the client receive the summary automatically?', a: 'Only after your approval. The system prepares it, you decide whether and when to send it.' },
@@ -287,7 +287,7 @@ export const SERVIZI_EN = {
   'documenti': {
     metaTitle: 'Ovia Documents — automatic document collection and reminders for firms | Ovia',
     metaDesc: 'The system knows which documents each client and case needs: it requests them, checks them and reminds only about what’s missing, with a full log. Your staff stop chasing clients.',
-    claim: 'Documents arrive sooner. Nobody has to chase clients any more.',
+    claim: 'The system knows what is missing, and asks only for that.',
     sub: 'Ovia Documents knows which documents each client and each case needs. It sends the requests, checks what comes in, spots what’s missing and reminds only about that, with a tone that escalates gradually and a record of every message. It also generates recurring documents from your templates.',
     stats: [
       { big: '70.8%', desc: 'of Italian companies using AI use it to extract and analyse text and documents: the most common use', ref: 'istat' },
@@ -427,7 +427,7 @@ export const SERVIZI_EN = {
   'crm': {
     metaTitle: 'Ovia CRM — the tailor-made CRM that runs itself, for firms and SMEs | Ovia',
     metaDesc: 'Operational dashboard, recurring deadlines, automatic reminders, categorised email and generated documents. A CRM built around how you work, on-premise too.',
-    claim: 'Clients, cases and deadlines in one dashboard. That updates itself.',
+    claim: 'It updates from your emails, calls and documents. Nobody has to fill it in by hand.',
     sub: 'Ovia CRM is the operational dashboard of your firm or company, built around how you work: clients, cases, recurring deadlines, team tasks, reminders and documents. It feeds itself from email, calls and documents, so nobody has to “update the CRM”.',
     stats: [
       { big: '28%', desc: 'of salespeople’s time is actually spent selling: the rest goes on deal admin and data entry', ref: 'salesforce' },
