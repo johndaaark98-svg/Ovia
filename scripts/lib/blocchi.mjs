@@ -6,6 +6,7 @@ import { SERVIZI } from '../../data/servizi.mjs';
 import { SERVIZI_EN } from '../../data/en/servizi.mjs';
 import { esc, calBtn, urlIn } from './layout.mjs';
 import { UI, pathFor } from './i18n.mjs';
+import { PUNTO } from './ingresso.mjs';
 
 // Il primo passaggio con "human" nei contenuti del servizio: dove interviene la persona.
 export const humanOf = (lang, id) => {
@@ -22,7 +23,7 @@ export function ctaBand(lang, { h, p, small = '', tag = '', ghost = true, id = '
     <div class="hx-cta-side"><button type="button" class="hx-cta-dot" data-hx-cta aria-label="${esc(u.cta)}"></button><p>${esc(u.ctaHold)}</p></div>
     <div>
       <p class="hx-cta-tag">${esc(tag || u.ctaTag)}</p>
-      <h2>${h}</h2>
+      <h2>${h.replace(/\.$/, PUNTO)}</h2>
       <p>${p}</p>
       <div class="hm-ctas">${calBtn(u.cta)}${ghost ? `<button type="button" class="ov-btn-ghost js-concierge">${esc(u.talk)}</button>` : ''}</div>
       ${small ? `<p class="small">${small}</p>` : ''}

@@ -2,9 +2,9 @@
 // Testi e regole in data/modi.mjs, stile in assets/ovia-pages.css (sezione TRE MODI), gesti in assets/ovia-home.js.
 import { MODI, STRUMENTI } from '../../data/modi.mjs';
 import { esc, calBtn } from './layout.mjs';
+import { PUNTO } from './ingresso.mjs';
 
-export const PALLINO = '<span class="ov-pt">.<i aria-hidden="true"></i></span>';
-export const conPallino = t => esc(t).replace(/\.$/, PALLINO);
+export const conPallino = t => esc(t).replace(/\.$/, PUNTO);
 
 // Un segno per ogni modo, sempre con il pallino: la salita (impari), l'interruttore (accendi), il pezzo che manca (costruiamo).
 const SEGNO = {

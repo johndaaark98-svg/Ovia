@@ -201,6 +201,23 @@
   });
 })();
 
+/* ---------- Il pallino che chiude un titolo ----------
+   Quando il titolo entra nello schermo il pallino cade e si schiaccia appena: è lo stesso gesto dell'ingresso
+   (assets/ovia-ingresso.js), con le stesse curve. Quello dell'h1 lo muove l'ingresso. */
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var p = e.target, h = parseFloat(getComputedStyle(p.parentNode).fontSize) * 1.15;
+      p.animate([{ opacity: 0, transform: 'translateY(' + -h + 'px)', easing: 'cubic-bezier(.33,0,.67,.33)' }, { opacity: 1, transform: 'translateY(' + -h + 'px)', offset: .01, easing: 'cubic-bezier(.33,0,.67,.33)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 180, fill: 'backwards' })
+        .finished.then(function () { p.animate([{ transform: 'scale(1.3,.7)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }, function () {});
+    });
+  }, { rootMargin: '0px 0px -18% 0px' });
+  document.querySelectorAll('h2 .ov-pt i, h3 .ov-pt i').forEach(function (p) { io.observe(p); });
+})();
+
 /* ---------- Elenchi che si piegano sul telefono ----------
    [data-piega]: sotto i 760 px ogni voce mostra il titolo e si apre al tocco; sul computer si legge tutta.
    Senza JavaScript resta tutto aperto. */

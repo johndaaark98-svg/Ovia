@@ -192,10 +192,20 @@
   .lp-cta-row .lp-btn { width: 100%; }
   .lp-footer { flex-direction: column; align-items: flex-start; }
   .demo-form .row { grid-template-columns: 1fr; gap: 0; }
-  body { padding-bottom: 76px; }
   .legal-table th, .legal-table td { padding: 10px 8px 10px 0; font-size: 14.5px; overflow-wrap: anywhere; }
 }
 .stat-card .fonte { display: block; margin-top: 5px; font-size: 13px; color: var(--faint); }
 .stat-card .fonte a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .lp-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .lp-link:hover { color: var(--ink); }
+
+/* Pagine della suite: la richiesta è una fascia a tutta larghezza, testo a sinistra e modulo a destra */
+section.lp-final-cta { display: block; margin-top: clamp(24px, 4vw, 56px); padding-left: 0; padding-right: 0; border-radius: 0; border-width: 1px 0; }
+section.lp-final-cta > .lp-wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 6vw, 80px); align-items: start; }
+section.lp-final-cta > .lp-wrap > h2, section.lp-final-cta > .lp-wrap > p { grid-column: 1; }
+section.lp-final-cta > .lp-wrap > .demo-form, section.lp-final-cta > .lp-wrap > .demo-success { grid-column: 2; grid-row: 1 / span 2; }
+section.lp-final-cta + .ov-footer, section.lp-final-cta + * > .ov-footer { margin-top: 0; }
+@media (max-width: 900px) {
+  section.lp-final-cta > .lp-wrap { grid-template-columns: 1fr; }
+  section.lp-final-cta > .lp-wrap > .demo-form, section.lp-final-cta > .lp-wrap > .demo-success { grid-column: 1; grid-row: auto; }
+}

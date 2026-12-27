@@ -28,7 +28,7 @@ const avvio = src => `(function(d,w){var h=d.documentElement,n=navigator.connect
 const stile = () => `.oi-attesa::before,.oi-attesa::after{content:"";position:fixed;z-index:2147483000;transition:opacity .26s}.oi-attesa::before{inset:0;background:#fff}.oi-attesa::after{left:50%;top:50%;width:141.44px;height:33.92px;margin:-16.96px 0 0 -70.72px;background:url("${logoFermo()}") 0 0/100% 100% no-repeat}@media (min-width:1024px){.oi-attesa::after{width:212.16px;height:50.88px;margin:-25.44px 0 0 -106.08px}}.oi-via::before,.oi-via::after{opacity:0;pointer-events:none}`;
 
 const BLOCCO = /[ \t]*<!-- INGRESSO:INIZIO -->[\s\S]*?<!-- INGRESSO:FINE -->\n?/g;
-const PUNTO = '<span class="ov-pt">.<i aria-hidden="true"></i></span>';
+export const PUNTO = '<span class="ov-pt">.<i aria-hidden="true"></i></span>';
 
 /** Toglie quello che mette questo file: serve a chi riparte dalla pagina italiana (versioni inglesi). */
 export const togliIngresso = html => html.replace(BLOCCO, '').split(PUNTO).join('.');
