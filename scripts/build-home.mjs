@@ -1,7 +1,8 @@
 // Genera la homepage: /index.html e /en/index.html, dalla stessa struttura.
 // I testi sono in T.it / T.en qui sotto; i servizi arrivano da data/prodotti.mjs,
 // il "punto di controllo umano" di ogni servizio da data/servizi.mjs (campo human).
-// L'interattività (coda di approvazione, manifesto, simulatore) è in assets/ovia-home.js:
+// Il riquadro dell'apertura (è arrivato, Ovia ha preparato, decidi tu) è in scripts/lib/apertura.mjs.
+// L'interattività (apertura, manifesto, simulatore) è in assets/ovia-home.js:
 // i suoi contenuti arrivano dal JSON #hx-data generato qui, così il JS non ha testi.
 // Modifica qui e rilancia `npm run sito`.
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -14,6 +15,10 @@ import { inboxHome } from './lib/inbox-blocco.mjs';
 import { modiHome, modoTag, conPallino } from './lib/modi-blocco.mjs';
 import { MODI, SONAR } from '../data/modi.mjs';
 import { academyHome, academyCss } from './lib/academy-blocco.mjs';
+import { apertura, aperturaCss, aperturaDati } from './lib/apertura.mjs';
+
+// Il video «Guarda come funziona» mostra la home di prima: quando è rifatto, rimettere true.
+const FILM = false;
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ALT = { it: '/', en: '/en/' };
@@ -38,26 +43,24 @@ const T = {
     desc: 'Sistemi AI che preparano email, documenti e scadenze, poi aspettano il tuo sì. Tre modi per iniziare: impara, usa gli strumenti pronti, fai costruire il tuo.',
     eyebrow: 'Per studi professionali e imprese',
     h1: ['L’AI prepara il\u00a0lavoro.', 'Tu decidi.'],
-    lead: 'Ovia progetta sistemi che leggono email, documenti e chiamate, e preparano le risposte. Poi si fermano. Il pallino blu vuol dire questo: in attesa di te.',
+    lead: 'Ovia legge email, documenti e chiamate e prepara le risposte. Poi si ferma e aspetta il tuo sì.',
     strada: 'Trova la tua strada',
-    // coda di approvazione (hero)
-    qTitle: 'Ovia ha preparato. Aspetta te.', qWaiting: 'in attesa', qWaitingOne: 'in attesa',
-    qPending: 'In attesa', qOk: 'Approvata', qNo: 'Rimandata',
-    hint: 'Tieni premuto il pallino per approvare',
-    hintKey: 'oppure tieni premuto Invio',
-    approveSr: 'Approva la proposta in attesa',
-    no: 'Non va bene? Rimandala indietro', noMsg: 'Rimandata indietro. Non è partito niente.',
-    okMsg: '{esito} Senza il tuo sì restava qui.', idle: 'Prova: è una coda di esempio, con nomi inventati.',
-    empty: 'Niente in attesa. Arriva qualcosa di nuovo…',
-    pool: [
-      ['Email', 'Risposta a Giulia Fadda', '«Ci manca solo il certificato del mutuo…»', 'Risposta inviata a Giulia.'],
-      ['Chiamata', 'Scheda di Paolo Murgia', 'Un dato da confermare: 20 o 24 ore?', 'Scheda salvata nella pratica.'],
-      ['PEC', 'Sollecito ai Fratelli Deiana', 'Manca la busta paga di febbraio', 'Sollecito inviato.'],
-      ['Documento', 'Preventivo per Anna Sanna', 'Due pagine, da firmare', 'Preventivo inviato ad Anna.'],
-      ['Dal sito', 'Risposta a un nuovo contatto', 'Propone martedì alle 10', 'Risposta inviata.'],
-      ['Scadenza', 'Promemoria a Marco Serra', 'Il contratto si rinnova tra 30 giorni', 'Promemoria inviato.'],
-      ['Doppione', 'Marco Serra e Marco Sera', 'Stesso numero di telefono: sono uno?', 'Schede unite.'],
-    ],
+    // apertura: è arrivato, Ovia ha preparato, decidi tu. Nomi inventati; ogni bozza sta in due righe.
+    ap: {
+      scegli: 'Scegli un esempio', nota: 'Esempio con nomi inventati',
+      arriva: 'È arrivato', prepara: 'Ovia prepara', pronto: 'Ovia ha preparato', decidi: 'Decidi tu',
+      tocca: 'Tocca a te: tieni premuto', tasto: 'oppure tieni premuto Invio', no: 'Rimandala indietro',
+      fatto: 'Hai deciso tu', indietro: 'Rimandata. Non è partito niente.', voce: '{nome}, {da}. Ovia ha preparato, tocca a te.',
+      poi: 'È quello che fa Ovia ogni giorno: prepara, si ferma, decidi tu.',
+      casi: [
+        { nome: 'Email', ora: '8:40', da: 'Giulia Fadda', arrivo: '«Quali documenti mancano per il mutuo?»', legge: 'Ovia legge la pratica…',
+          bozza: '«Buongiorno Giulia, manca solo il certificato di residenza. Può inviarlo qui.»', fonte: 'Dalla pratica del 12/12', esito: 'Inviata a Giulia, 8:41', azione: 'Approva e invia la risposta a Giulia' },
+        { nome: 'Documento', ora: '9:15', da: 'Anna Sanna', arrivo: 'Contratto d’affitto, 6 pagine', legge: 'Ovia legge il contratto…',
+          bozza: 'Scadenza trovata: disdetta entro il 31 marzo. Promemoria il 1° marzo.', fonte: 'Dall’articolo 4, pagina 2', esito: 'In agenda, con promemoria', azione: 'Approva e metti la scadenza in agenda' },
+        { nome: 'Chiamata', ora: '10:05', da: 'Paolo Murgia', arrivo: '«Mi mandi il preventivo, ci vediamo martedì.»', legge: 'Ovia ascolta la chiamata…',
+          bozza: 'Riassunto e due compiti: preventivo entro venerdì, incontro martedì alle 10.', fonte: 'Dalla chiamata di 12 minuti', esito: 'Compiti in agenda, 10:06', azione: 'Approva il riassunto e i due compiti' },
+      ],
+    },
     // manifesto
     manifesto: 'Il pallino {dot} del nostro logo significa _in_ _attesa._ Ogni sistema Ovia fa il lavoro ripetitivo, poi si ferma e aspetta una persona prima di ogni passo che conta.',
     manifestoSub: 'Così l’automazione lavora per te, e non al posto tuo.',
@@ -183,25 +186,23 @@ const T = {
     desc: 'AI systems that prepare emails, documents and deadlines, then wait for your yes. Three ways to start: learn, use the ready-made tools, have your own built.',
     eyebrow: 'For professional firms and businesses',
     h1: ['AI prepares the\u00a0work.', 'You decide.'],
-    lead: 'Ovia designs systems that read emails, documents and calls, and prepare the replies. Then they stop. That is what the blue dot means: waiting for you.',
+    lead: 'Ovia reads emails, documents and calls and prepares the replies. Then it stops and waits for your yes.',
     strada: 'Find your way in',
-    qTitle: 'Ovia has prepared. It waits for you.', qWaiting: 'waiting', qWaitingOne: 'waiting',
-    qPending: 'Waiting', qOk: 'Approved', qNo: 'Sent back',
-    hint: 'Press and hold the dot to approve',
-    hintKey: 'or hold Enter',
-    approveSr: 'Approve the waiting proposal',
-    no: 'Not right? Send it back', noMsg: 'Sent back. Nothing went out.',
-    okMsg: '{esito} Without your yes it stayed here.', idle: 'Try it: a sample queue, with made-up names.',
-    empty: 'Nothing waiting. Something new is coming in…',
-    pool: [
-      ['Email', 'Reply to Giulia Fadda', '“We only need the mortgage statement…”', 'Reply sent to Giulia.'],
-      ['Call', 'Paolo Murgia’s record', 'One value to confirm: 20 or 24 hours?', 'Record saved in the case.'],
-      ['Email', 'Reminder to Deiana Brothers', 'February payslip still missing', 'Reminder sent.'],
-      ['Document', 'Quote for Anna Sanna', 'Two pages, to sign', 'Quote sent to Anna.'],
-      ['Website', 'Reply to a new enquiry', 'Suggests Tuesday at 10', 'Reply sent.'],
-      ['Deadline', 'Reminder to Marco Serra', 'The contract renews in 30 days', 'Reminder sent.'],
-      ['Duplicate', 'Marco Serra and Marco Sera', 'Same phone number: one person?', 'Records merged.'],
-    ],
+    ap: {
+      scegli: 'Pick an example', nota: 'Example with made-up names',
+      arriva: 'Just arrived', prepara: 'Ovia is preparing', pronto: 'Ovia has prepared', decidi: 'You decide',
+      tocca: 'Your turn: press and hold', tasto: 'or hold Enter', no: 'Send it back',
+      fatto: 'You decided', indietro: 'Sent back. Nothing went out.', voce: '{nome}, {da}. Ovia has prepared, your turn.',
+      poi: 'This is what Ovia does every day: it prepares, it stops, you decide.',
+      casi: [
+        { nome: 'Email', ora: '8:40', da: 'Giulia Fadda', arrivo: '“What is still missing for the mortgage?”', legge: 'Ovia is reading the case file…',
+          bozza: '“Good morning Giulia, only the residence certificate is missing. Just reply with it.”', fonte: 'From the case file of 12 December', esito: 'Sent to Giulia, 8:41', azione: 'Approve and send the reply to Giulia' },
+        { nome: 'Document', ora: '9:15', da: 'Anna Sanna', arrivo: 'Rental contract, 6 pages', legge: 'Ovia is reading the contract…',
+          bozza: 'Deadline found: give notice by 31 March. Reminder on 1 March.', fonte: 'From clause 4, page 2', esito: 'In the calendar, with a reminder', azione: 'Approve and put the deadline in the calendar' },
+        { nome: 'Call', ora: '10:05', da: 'Paolo Murgia', arrivo: '“Send me the quote, let’s meet on Tuesday.”', legge: 'Ovia is listening to the call…',
+          bozza: 'Summary and two tasks: quote by Friday, meeting on Tuesday at 10.', fonte: 'From the 12-minute call', esito: 'Tasks in the calendar, 10:06', azione: 'Approve the summary and the two tasks' },
+      ],
+    },
     manifesto: 'The dot {dot} in our logo means _waiting._ Every Ovia system does the repetitive work, then stops and waits for a person before every step that matters.',
     manifestoSub: 'That is how automation works for you, not instead of you.',
     tale: {
@@ -338,16 +339,14 @@ function pagina(lang) {
 
   // Dati per ovia-home.js (testi e scenari): nessun testo cablato nel JS.
   const data = {
-    q: { pending: t.qPending, ok: t.qOk, no: t.qNo, noMsg: t.noMsg, okMsg: t.okMsg, empty: t.empty, pool: t.pool },
+    ap: aperturaDati(t.ap),
     strada: { ...MODI[lang].strada, cal: calBtn(u.cta), href: Object.fromEntries(MODI[lang].lista.map(m => [m.id, { nome: m.nome, cta: m.cta, href: m.href }])) },
     story: t.tale,
     kit: { ...t.kit, cal: calBtn(u.cta), studios: t.kit.studios.map(st => ({ ...st, svcHref: urlIn(lang, st.svc), svcName: byId[st.svc].name })) },
   };
 
-  const card = ([k, title, m], i) => `<li class="hx-card${i === 0 ? ' is-top' : ''}" style="--i:${i}"${i ? ' aria-hidden="true"' : ''}><span class="k">${esc(k)}</span><strong>${esc(title)}</strong><span class="m">${esc(m)}</span><em class="st">${esc(t.qPending)}</em></li>`;
-
   const extra = `<meta name="twitter:title" content="${esc(t.title)}">
-<meta name="twitter:description" content="${esc(t.desc)}">${academyCss(lang)}`;
+<meta name="twitter:description" content="${esc(t.desc)}">${academyCss(lang)}${aperturaCss()}`, film = FILM && lang === 'it';
 
   return head({ title: t.title, description: t.desc, path: '/', lang, alt: ALT, jsonld, extra }) + header('home', lang, ALT) + `
 <main class="hx-home">
@@ -359,20 +358,8 @@ function pagina(lang) {
         <h1 id="hx-h1"><span>${esc(t.h1[0])}</span> <span>${conPallino(t.h1[1])}</span></h1>
         <p class="ov-lead">${esc(t.lead)}</p>
       </div>
-      <div class="hm-ctas hx-ctas"><a class="ov-btn" href="#trova-la-tua-strada">${esc(t.strada)}</a>${calBtn(u.cta, 'ov-btn-ghost')}${lang === 'it' ? `<button type="button" class="hx-film" data-film aria-haspopup="dialog"><span class="hx-film-i" aria-hidden="true"></span>Guarda come funziona <span class="hx-film-t">42 s</span></button>` : ''}</div>
-      <div class="hx-stage" data-hx-stage data-oi-onda>
-        <div class="hx-bar"><span>${esc(t.qTitle)}</span><span class="hx-n"><b data-hx-n>3</b> ${esc(t.qWaiting)}</span></div>
-        <ol class="hx-queue" data-hx-queue>${t.pool.slice(0, 3).map(card).join('')}</ol>
-        <div class="hx-press">
-          <button type="button" class="hx-dot" data-hx-dot aria-describedby="hx-hint">
-            <svg class="hx-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57"/></svg>
-            <span class="ov-sr">${esc(t.approveSr)}</span>
-          </button>
-        </div>
-        <p class="hx-hint" id="hx-hint">${esc(t.hint)}<span> · ${esc(t.hintKey)}</span></p>
-        <p class="hx-count" data-hx-count aria-live="polite">${esc(t.idle)}</p>
-        <button type="button" class="hx-no" data-hx-no>${esc(t.no)}</button>
-      </div>
+      <div class="hm-ctas hx-ctas"><a class="ov-btn" href="#trova-la-tua-strada">${esc(t.strada)}</a>${calBtn(u.cta, 'ov-btn-ghost')}${film ? `<button type="button" class="hx-film" data-film aria-haspopup="dialog"><span class="hx-film-i" aria-hidden="true"></span>Guarda come funziona <span class="hx-film-t">42 s</span></button>` : ''}</div>
+      ${apertura(t.ap, t.strada)}
     </div>
   </section>
 
@@ -486,7 +473,7 @@ function pagina(lang) {
   ${bloccoHome(lang)}
 
   <section class="ov-wrap" id="prossimo-passo">${ctaBand(lang, { h: esc(t.ctaH), p: esc(t.ctaP), small: esc(t.ctaS), tag: t.ctaTag })}</section>
-${lang === 'it' ? `<dialog class="ov-film" id="ov-film" aria-label="Video: come funziona il sito Ovia">
+${film ? `<dialog class="ov-film" id="ov-film" aria-label="Video: come funziona il sito Ovia">
   <button type="button" class="ov-film-x" data-film-close aria-label="Chiudi il video">Chiudi</button>
   <video preload="none" poster="/assets/video/ovia-sito-poster.webp?v=5" controls playsinline muted width="1440" height="810">
     <source src="/assets/video/ovia-sito.mp4?v=5" type="video/mp4">
