@@ -2,6 +2,7 @@
    OVIA — Homepage interattiva.
    Il pallino blu del logo significa "in attesa": ogni sistema Ovia prepara
    il lavoro e poi si ferma finché una persona non approva.
+   0. Trova la tua strada: tre domande che portano a Impara, Usa o Fai costruire.
    1. Coda di approvazione (hero): tieni premuto il pallino per approvare.
    2. Monta il tuo sistema: il flusso reale in cinque pezzi, il pallino indica cosa fare.
    Pallino di chiusura e manifesto sono in ovia-pages.js (condivisi).
@@ -57,15 +58,14 @@ const ovHome = () => {
       ctx.clearRect(0, 0, W, H);
       mI += (mTarget - mI) * 0.08;
       const live = [];
-      for (const w of waves) { const rr = (now - w.t0) / 1000 * SPEED; if (rr < maxR) live.push([rr, w.a * (1 - rr / maxR), w.blue]); }
+      for (const w of waves) { const rr = (now - w.t0) / 1000 * SPEED; if (rr < maxR) live.push([rr, w.a * (1 - rr / maxR), w.blue, w.x ?? ox, w.y ?? oy]); }
       waves = waves.filter(w => (now - w.t0) / 1000 * SPEED < maxR);
       const s2 = 2 * SIGMA * SIGMA, h2 = 2 * HALO * HALO;
       for (let i = 0; i < pts.length; i += 2) {
         const x = pts[i], y = pts[i + 1];
-        const d = Math.hypot(x - ox, y - oy);
         let I = 0, B = 0;
         for (let k = 0; k < live.length; k++) {
-          const dd = d - live[k][0];
+          const dd = Math.hypot(x - live[k][3], y - live[k][4]) - live[k][0];
           if (dd > 3 * SIGMA || dd < -3 * SIGMA) continue;
           const g = Math.exp(-dd * dd / s2) * live[k][1];
           I += g; if (live[k][2]) B += g;
@@ -107,6 +107,11 @@ const ovHome = () => {
       }, { timeout: 1500 });
       draw(performance.now());
     }
+    // L'animazione d'ingresso lascia cadere il pallino in fondo al titolo: l'onda blu parte da lì.
+    document.addEventListener('ovia:onda', e => {
+      const r = sec.getBoundingClientRect();
+      waves.push({ t0: performance.now(), a: 1, blue: true, x: e.detail.x - r.left, y: e.detail.y - r.top }); lastAmbient = performance.now(); start();
+    });
     return { pulse() { if (RM) return; waves.push({ t0: performance.now(), a: 1, blue: true }); start(); } };
   })();
 
@@ -279,6 +284,70 @@ const ovHome = () => {
     else { on = true; start(); }
   })();
 
+  /* ---------- 0. Trova la tua strada ----------
+     Tre domande, un pallino in attesa della risposta. Le regole e i testi sono in data/modi.mjs:
+     si cerca la risposta più precisa (come+peso+chi), poi quella più generale. */
+  const strada = document.querySelector('[data-strada]');
+  if (strada && D.strada) {
+    const S = D.strada, box = strada.querySelector('[data-strada-box]'), pallini = [...strada.querySelectorAll('.tv-st li')];
+    const cards = Object.fromEntries([...document.querySelectorAll('[data-modo]')].map(c => [c.dataset.modo, c]));
+    const scelte = {};
+    const etichetta = (q, v) => q.a.find(a => a[0] === v)[1];
+    const segna = n => pallini.forEach((li, i) => { li.classList.toggle('is-qui', i === n); li.classList.toggle('is-fatta', i < n); });
+    const entra = nodi => {
+      box.classList.remove('is-entra'); box.replaceChildren(...nodi);
+      void box.offsetWidth; box.classList.add('is-entra');
+    };
+    const spegni = () => Object.values(cards).forEach(c => { c.classList.remove('is-tua'); c.querySelector('.md-tua').hidden = true; });
+
+    const domanda = (i, fuoco) => {
+      const q = S.q[i], h = el('h4', '', q.h), lista = el('div', 'tv-a'), nodi = [el('p', 'tv-n', S.n.replace('{n}', i + 1)), h, lista];
+      h.tabIndex = -1;
+      q.a.forEach(([v, a, b]) => {
+        const bt = el('button'); bt.type = 'button'; bt.dataset.v = v;
+        bt.append(el('strong', '', a)); if (b) bt.append(el('span', '', b));
+        lista.append(bt);
+      });
+      if (i) { const back = el('button', 'tv-back', S.cambia); back.type = 'button'; back.addEventListener('click', () => domanda(i - 1, true)); back.textContent = '← ' + etichetta(S.q[i - 1], scelte[S.q[i - 1].id]); back.setAttribute('aria-label', S.cambia + ': ' + etichetta(S.q[i - 1], scelte[S.q[i - 1].id])); nodi.push(back); }
+      segna(i); spegni(); entra(nodi); attiva(i);
+      if (fuoco) h.focus({ preventScroll: true });
+    };
+    const attiva = i => box.querySelectorAll('.tv-a button').forEach(bt => bt.addEventListener('click', () => {
+      if (box.querySelector('.is-si')) return;
+      bt.classList.add('is-si'); scelte[S.q[i].id] = bt.dataset.v;
+      setTimeout(() => (i < 2 ? domanda(i + 1, true) : risposta()), RM ? 0 : 260);
+    }));
+
+    const vai = (modo, r, cls) => { // il pulsante giusto: la prenotazione, una pagina o una sezione qui sotto
+      if (r && r.href) { const a = el('a', cls, r.cta); a.href = r.href; return a; }
+      const m = S.href[modo];
+      if (m.href) { const a = el('a', cls, m.cta); a.href = m.href; return a; }
+      const t = document.createElement('template'); t.innerHTML = S.cal; return t.content.firstElementChild;
+    };
+    const risposta = () => {
+      const { chi, peso, come } = scelte, R = S.r, r = R[`${come}+${peso}+${chi}`] || R[`${come}+${peso}`] || R[come];
+      const h = el('h4', 'tv-h', r.h); h.tabIndex = -1;
+      const detto = el('ul', 'tv-detto'); detto.setAttribute('aria-label', S.detto);
+      S.q.forEach(q => detto.append(el('li', '', etichetta(q, scelte[q.id]))));
+      const az = el('div', 'tv-az'), rifai = el('button', 'tv-back', S.rifai); rifai.type = 'button';
+      rifai.addEventListener('click', () => domanda(0, true));
+      az.append(vai(r.modo, r, 'ov-btn'), rifai);
+      const altre = el('div', 'tv-altre'), ul = el('ul');
+      altre.append(el('p', '', S.altre), ul);
+      Object.keys(S.href).filter(m => m !== r.modo).forEach(m => {
+        const li = el('li'), x = vai(m, null, ''); x.className = ''; x.textContent = '';
+        x.append(el('strong', '', S.href[m].nome), document.createTextNode('. ' + S.altro[m]));
+        li.append(x); ul.append(li);
+      });
+      segna(3); entra([el('p', 'tv-n', `${S.tua}: ${S.href[r.modo].nome}`), h, el('p', 'tv-p', r.p), detto, az, altre]);
+      const c = cards[r.modo]; if (c) { c.classList.add('is-tua'); c.querySelector('.md-tua').hidden = false; }
+      h.focus({ preventScroll: true });
+      const b = box.getBoundingClientRect(), alto = innerWidth <= 760 ? 64 : 72;
+      if (b.top < alto || b.bottom > innerHeight) scrollBy({ top: Math.min(b.top - alto - 12, Math.max(0, b.bottom - innerHeight + 16)), behavior: RM ? 'auto' : 'smooth' });
+    };
+    segna(0); attiva(0);
+  }
+
   /* ---------- 1. Coda di approvazione ---------- */
   const stage = document.querySelector('[data-hx-stage]');
   if (stage) {
@@ -290,7 +359,8 @@ const ovHome = () => {
     const nEl = stage.querySelector('[data-hx-n]');
     const cEl = stage.querySelector('[data-hx-count]');
     const C = 2 * Math.PI * 57;
-    let next = 3, approved = 0, refill = 0;
+    const no = stage.querySelector('[data-hx-no]');
+    let next = 3, refill = 0;
 
     ring.style.strokeDasharray = C;
     ring.style.strokeDashoffset = C;
@@ -308,11 +378,13 @@ const ovHome = () => {
       stage.classList.toggle('is-empty', cs.length === 0);
       dot.setAttribute('aria-disabled', cs.length ? 'false' : 'true');
     };
-    const card = ([k, t, m]) => {
+    const card = ([k, t, m, esito]) => {
       const li = el('li', 'hx-card is-in');
-      li.append(el('span', 'k', `${Q.by} · ${k}`), el('strong', '', t), el('span', 'm', m), el('em', 'st', Q.pending));
+      li.append(el('span', 'k', k), el('strong', '', t), el('span', 'm', m), el('em', 'st', Q.pending));
+      li.dataset.esito = esito;
       return li;
     };
+    live().forEach((c, i) => { c.dataset.esito = Q.pool[i][3]; });
     const add = () => {
       refill = 0;
       if (live().length >= 3) return;
@@ -329,27 +401,46 @@ const ovHome = () => {
       setTimeout(() => b.remove(), 1000);
     };
 
+    // Una proposta esce dalla coda: approvata (va a destra, l'onda blu parte) o rimandata indietro (torna a sinistra).
+    const esci = ok => {
+      const top = live()[0];
+      if (!top) return;
+      top.classList.add('is-done', ok ? 'is-ok' : 'is-no');
+      top.querySelector('.st').textContent = ok ? Q.ok : Q.no;
+      nEl.textContent = live().length;
+      setTimeout(() => { top.classList.add('is-out'); top.setAttribute('aria-hidden', 'true'); setTimeout(layout, RM ? 0 : 220); }, RM ? 0 : 480);
+      setTimeout(() => top.remove(), RM ? 50 : 1100);
+      if (ok) {
+        burst(); field.pulse();
+        dot.classList.remove('is-go'); void dot.offsetWidth; dot.classList.add('is-go');
+      }
+      cEl.textContent = ok ? Q.okMsg.replace('{esito}', top.dataset.esito) : Q.noMsg;
+      if (!refill) refill = setTimeout(add, live().length ? 2200 : 1400);
+    };
+
     layout();
     holdToApprove(dot, {
       ms: 850,
-      onProgress: p => { ring.style.strokeDashoffset = C * (1 - p); },
-      onDone: () => {
-        const top = live()[0];
-        ring.style.strokeDashoffset = C;
-        if (!top) return;
-        top.classList.add('is-done', 'is-ok');
-        top.querySelector('.st').textContent = Q.ok;
-        nEl.textContent = live().length;
-        setTimeout(() => { top.classList.add('is-out'); top.setAttribute('aria-hidden', 'true'); setTimeout(layout, RM ? 0 : 220); }, RM ? 0 : 480);
-        setTimeout(() => top.remove(), RM ? 50 : 1100);
-        burst();
-        field.pulse();
-        dot.classList.remove('is-go'); void dot.offsetWidth; dot.classList.add('is-go');
-        approved++;
-        cEl.textContent = approved === 1 ? Q.count1 : Q.countN.replace('{n}', approved);
-        if (!refill) refill = setTimeout(add, live().length ? 2200 : 1400);
-      },
+      onProgress: p => { ring.style.strokeDashoffset = C * (1 - p); toccato = true; },
+      onDone: () => { ring.style.strokeDashoffset = C; esci(true); },
     });
+    if (no) no.addEventListener('click', () => { toccato = true; esci(false); });
+
+    // Un invito solo: poco dopo l'ingresso l'anello si riempie appena e torna indietro, per far vedere il gesto.
+    let toccato = false;
+    const invito = () => {
+      if (RM || toccato || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => {
+          if (toccato) return;
+          ring.animate([{ strokeDashoffset: C }, { strokeDashoffset: C * .62, offset: .45 }, { strokeDashoffset: C }], { duration: 1500, easing: 'cubic-bezier(.6,0,.1,1)' });
+        }, 1300);
+      }, { threshold: .6 });
+      io.observe(press);
+    };
+    invito();
 
     // Il pallino segue appena il puntatore (solo mouse).
     if (!RM && matchMedia('(hover: hover)').matches) {

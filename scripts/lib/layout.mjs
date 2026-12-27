@@ -4,6 +4,7 @@
 import { SITE, prodottiIn, urlOf } from '../../data/prodotti.mjs';
 import { UI, pathFor, enPath } from './i18n.mjs';
 import { LOGO_SVG } from './logo.mjs';
+import { MODI, STRUMENTI, SUITE, ACADEMY } from '../../data/modi.mjs';
 
 export const esc = s => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -60,31 +61,39 @@ export function langSwitch(lang, alt) {
   return `<div class="ov-lang" role="group" aria-label="${UI[lang].switchLabel}"><a href="${itHref}" hreflang="it" lang="it"${lang === 'it' ? ' aria-current="true"' : ''}>IT</a><a href="${enHref}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a></div>`;
 }
 
-export function header(current = '', lang = 'it', alt) {
-  const u = UI[lang], P = p => pathFor(lang, p);
-  const items = prodottiIn(lang).map(p => `<a href="${urlIn(lang, p.id)}"${current === p.id ? ' aria-current="page"' : ''}>${esc(p.name)}<small>${esc(p.tagline)}</small></a>`).join('');
-  const home = P('/');
+// Menu: i tre modi di lavorare con Ovia (Impara, Usa, Fai costruire), poi chi siamo. cta: l'invito della pagina,
+// { label, href } quando non è il Process Check (per esempio la lista d'attesa di Ovia Sonar).
+export function header(current = '', lang = 'it', alt, { cta } = {}) {
+  const u = UI[lang], P = p => pathFor(lang, p), [impara, usa, costruire] = MODI[lang].menu;
+  const qui = id => current === id ? ' aria-current="page"' : '';
+  const voce = (href, nome, frase, id) => `<a href="${href}"${qui(id)}>${esc(nome)}<small>${esc(frase)}</small></a>`;
+  const usaV = STRUMENTI[lang].map(x => voce(x.href, x.nome, x.frase, x.id)).join('');
+  const costruireV = prodottiIn(lang).filter(p => p.id !== 'inbox').map(p => voce(urlIn(lang, p.id), p.name, p.tagline, p.id)).join('');
+  const tendina = (nome, voci, on) => `<div class="ov-dd${on ? ' is-qui' : ''}"><button type="button" aria-expanded="false" aria-haspopup="true">${esc(nome)}<i aria-hidden="true"></i></button><div class="ov-dd-menu">${voci}</div></div>`;
+  const home = P('/'), inUsa = ['inbox', 'sonar', 'suite', 'pacchetti'].includes(current), inCostruire = prodottiIn(lang).some(p => p.id === current && p.id !== 'inbox');
   return `<header class="ov-header">
   <div class="ov-brand"><a href="${home}" class="ov-logo" aria-label="Ovia, ${u.home}">${LOGO_SVG}</a><span class="ov-sign">${esc(u.sign)}</span></div>
   <div class="ov-header-right">
   ${langSwitch(lang, alt)}
-  <button class="ov-burger" aria-label="${u.nav.menu}" aria-expanded="false">Menu</button>
+  <button type="button" class="ov-burger" aria-label="${u.nav.menu}" aria-expanded="false">Menu</button>
   </div>
   <nav class="ov-nav" aria-label="${u.nav.main}">
-    <div class="ov-dd"><button aria-expanded="false" aria-haspopup="true">${u.nav.services} ▾</button><div class="ov-dd-menu">${items}<a href="${P('/servizi/')}"><strong>${u.nav.allServices}</strong></a></div></div>
-    <a href="/pacchetti.html"${current === 'pacchetti' ? ' aria-current="page"' : ''}>${u.nav.packages}</a>
+    <a href="${ACADEMY}"${qui('academy')}>${esc(impara)}</a>
+    ${tendina(usa, usaV, inUsa)}
+    ${tendina(costruire, `${costruireV}<a href="${P('/servizi/')}"><strong>${u.nav.allServices}</strong></a>`, inCostruire)}
     <a href="${home}#metodo">${u.nav.method}</a>
-    <a href="${P('/chi-siamo.html')}"${current === 'chi-siamo' ? ' aria-current="page"' : ''}>${u.nav.about}</a>
-    <a href="${P('/blog/')}"${current === 'blog' ? ' aria-current="page"' : ''}>${u.nav.blog}</a>
-    <a href="${P('/faq.html')}"${current === 'faq' ? ' aria-current="page"' : ''}>${u.nav.faq}</a>
-    ${calBtn(u.cta, '', true)}
+    <a href="${P('/chi-siamo.html')}"${qui('chi-siamo')}>${u.nav.about}</a>
+    <a href="${P('/blog/')}"${qui('blog')}>${u.nav.blog}</a>
+    <a href="${P('/faq.html')}"${qui('faq')}>${u.nav.faq}</a>
+    ${cta ? `<a class="ov-btn sm" href="${cta.href}">${esc(cta.label)}</a>` : calBtn(u.cta, '', true)}
   </nav>
 </header>`;
 }
 
-export function footer(lang = 'it') {
-  const u = UI[lang], f = u.footer, P = p => pathFor(lang, p), home = P('/');
-  const svc = prodottiIn(lang).map(p => `<a href="${urlIn(lang, p.id)}">${esc(p.name)}</a>`).join('');
+// Piè di pagina: la stessa mappa del menu, per esteso.
+export function piede(lang = 'it') {
+  const u = UI[lang], f = u.footer, P = p => pathFor(lang, p), home = P('/'), [impara, usa, costruire] = MODI[lang].menu;
+  const a = (href, t) => `<a href="${href}">${esc(t)}</a>`;
   return `<footer class="ov-footer">
   <div class="ov-wrap">
     <div class="cols">
@@ -94,13 +103,17 @@ export function footer(lang = 'it') {
         <p style="margin-top:12px">${esc(u.positioning)} ${esc(f.about)}</p>
         <p style="margin-top:14px"><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://www.linkedin.com/company/oviaitalia" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
-      <div><p class="ft-h">${f.services}</p>${svc}</div>
-      <div><p class="ft-h">${f.ovia}</p><a href="${P('/chi-siamo.html')}">${f.aboutUs}</a><a href="${home}#metodo">${f.method}</a><a href="${home}#sicurezza">${f.security}</a><a href="${P('/blog/')}">${f.blog}</a><a href="${P('/faq.html')}">${f.faq}</a><a href="${P('/servizi/')}">${f.all}</a><a href="/pacchetti.html">${f.packages}</a><a href="/sovraindebitamento.html">${f.suite}</a><a href="/circolarizzazione.html">${f.circ}</a><a href="/piano.html">${f.piano}</a><a href="/esecuzione.html">${f.esec}</a><a href="/radar.html">${f.radar}</a><a href="${P('/blog/feed.xml')}">${f.rss}</a></div>
-      <div><p class="ft-h">${f.legal}</p><a href="${P('/privacy.html')}">${f.privacy}</a><a href="${P('/cookie.html')}">${f.cookie}</a><a href="${P('/termini.html')}">${f.terms}</a></div>
+      <div><p class="ft-h">${esc(impara)}</p>${a(ACADEMY, 'Ovia Academy')}<p class="ft-h ft-2">${esc(usa)}</p>${STRUMENTI[lang].map(x => a(x.href, x.nome)).join('')}${SUITE.map(([n, h]) => a(h, n)).join('')}</div>
+      <div><p class="ft-h">${esc(costruire)}</p>${a(P('/servizi/'), f.all)}${prodottiIn(lang).filter(p => p.id !== 'inbox').map(p => a(urlIn(lang, p.id), p.name)).join('')}${a(P('/siti-studi-professionali.html'), f.sitiStudi)}${a(P('/siti-attivita-locali.html'), f.sitiLocali)}</div>
+      <div><p class="ft-h">${f.ovia}</p>${a(P('/chi-siamo.html'), f.aboutUs)}${a(home + '#metodo', f.method)}${a(home + '#sicurezza', f.security)}${a(P('/blog/'), f.blog)}${a(P('/faq.html'), f.faq)}${a(P('/blog/feed.xml'), f.rss)}<p class="ft-h ft-2">${f.legal}</p>${a(P('/privacy.html'), f.privacy)}${a(P('/cookie.html'), f.cookie)}${a(P('/termini.html'), f.terms)}</div>
     </div>
     <p class="legal">${esc(SITE.legal)} · © Ovia ${new Date().getFullYear()}</p>
   </div>
-</footer>
+</footer>`;
+}
+
+export function footer(lang = 'it') {
+  return `${piede(lang)}
 </div>
 <script src="/assets/ovia-pages.js" defer></script>
 <script src="/assets/ovia-agent.js" defer></script>

@@ -11,6 +11,8 @@ import { ctaBand, sistemi } from './lib/blocchi.mjs';
 import { UI, pathFor } from './lib/i18n.mjs';
 import { bloccoHome } from './build-faq.mjs';
 import { inboxHome } from './lib/inbox-blocco.mjs';
+import { modiHome, modoTag, conPallino } from './lib/modi-blocco.mjs';
+import { MODI, SONAR } from '../data/modi.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ALT = { it: '/', en: '/en/' };
@@ -31,29 +33,29 @@ const LOGHI = [
 
 const T = {
   it: {
-    title: 'Ovia — Sistemi di marketing e automazione per studi professionali',
-    desc: 'Ovia progetta sistemi di marketing e automazione per studi professionali: commercialisti, avvocati e consulenti del lavoro. Il sistema prepara email, documenti e scadenze, una persona dello studio approva ogni passo che conta.',
-    eyebrow: 'Per commercialisti, avvocati e consulenti del lavoro',
-    h1: 'Sistemi di marketing e automazione per studi professionali.',
-    lead: 'Nuovi clienti per lo studio, e meno ore perse tra email, documenti e scadenze. Ovia prepara il lavoro, poi si ferma: ogni passo che conta lo approvi tu.',
-    talk: 'Parla con l’assistente',
+    title: 'Ovia — Sistemi AI e automazione per studi professionali e imprese',
+    desc: 'Sistemi AI che preparano email, documenti e scadenze, poi aspettano il tuo sì. Tre modi per iniziare: impara, usa gli strumenti pronti, fai costruire il tuo.',
+    eyebrow: 'Per studi professionali e imprese',
+    h1: 'L’AI prepara il lavoro. Tu decidi.',
+    lead: 'Ovia progetta sistemi che leggono email, documenti e chiamate, e preparano le risposte. Poi si fermano. Il pallino blu vuol dire questo: in attesa di te.',
+    strada: 'Trova la tua strada',
     // coda di approvazione (hero)
-    qTitle: 'Coda di approvazione', qWaiting: 'in attesa', qWaitingOne: 'in attesa',
-    qBy: 'Preparato da Ovia', qPending: 'In attesa', qOk: 'Approvato', qSent: 'Fatto',
+    qTitle: 'Ovia ha preparato. Aspetta te.', qWaiting: 'in attesa', qWaitingOne: 'in attesa',
+    qPending: 'In attesa', qOk: 'Approvata', qNo: 'Rimandata',
     hint: 'Tieni premuto il pallino per approvare',
     hintKey: 'oppure tieni premuto Invio',
-    approveSr: 'Approva l’azione in attesa',
-    count1: 'Hai approvato 1 azione. Il resto l’ha fatto il sistema.',
-    countN: 'Hai approvato {n} azioni. Il resto l’ha fatto il sistema.',
-    empty: 'Coda vuota. Arriva qualcosa di nuovo…',
+    approveSr: 'Approva la proposta in attesa',
+    no: 'Non va bene? Rimandala indietro', noMsg: 'Rimandata indietro. Non è partito niente.',
+    okMsg: '{esito} Senza il tuo sì restava qui.', idle: 'Prova: è una coda di esempio, con nomi inventati.',
+    empty: 'Niente in attesa. Arriva qualcosa di nuovo…',
     pool: [
-      ['Analisi della chiamata', 'Dichiarazione 2026', 'Giulia Fadda · 1 dato da confermare'],
-      ['Documenti pronti', 'Mandato e preventivo', 'Paolo Murgia · da firmare'],
-      ['Dato discordante', 'Ore settimanali: 20 o 24?', 'Fratelli Deiana Srl'],
-      ['Richiesta documento', 'Busta paga di febbraio', 'Pratica 214'],
-      ['Possibile doppione', 'Marco Serra e Marco Sera', 'Stesso numero di telefono'],
-      ['Nota vocale', 'Aggiornamento della pratica', 'Prossima azione: venerdì'],
-      ['Promemoria al cliente', 'Rinnovo del contratto', 'Scade tra 30 giorni'],
+      ['Email', 'Risposta a Giulia Fadda', '«Ci manca solo il certificato del mutuo…»', 'Risposta inviata a Giulia.'],
+      ['Chiamata', 'Scheda di Paolo Murgia', 'Un dato da confermare: 20 o 24 ore?', 'Scheda salvata nella pratica.'],
+      ['PEC', 'Sollecito ai Fratelli Deiana', 'Manca la busta paga di febbraio', 'Sollecito inviato.'],
+      ['Documento', 'Preventivo per Anna Sanna', 'Due pagine, da firmare', 'Preventivo inviato ad Anna.'],
+      ['Dal sito', 'Risposta a un nuovo contatto', 'Propone martedì alle 10', 'Risposta inviata.'],
+      ['Scadenza', 'Promemoria a Marco Serra', 'Il contratto si rinnova tra 30 giorni', 'Promemoria inviato.'],
+      ['Doppione', 'Marco Serra e Marco Sera', 'Stesso numero di telefono: sono uno?', 'Schede unite.'],
     ],
     // manifesto
     manifesto: 'Il pallino {dot} del nostro logo significa _in_ _attesa._ Ogni sistema Ovia fa il lavoro ripetitivo, poi si ferma e aspetta una persona prima di ogni passo che conta.',
@@ -70,7 +72,7 @@ const T = {
       legend: [['email', 'Email'], ['doc', 'Documenti'], ['call', 'Chiamate'], ['pec', 'PEC']],
       clients: ['Giulia Fadda', 'Fratelli Deiana Srl', 'Pratica 214', 'Nuovo contatto'],
       cards: ['Analisi della chiamata', 'Documenti da firmare', 'Sollecito busta paga', 'Risposta al preventivo'],
-      wait: 'In attesa', ok: 'Approvato', count: '{n} di 4 approvate da te', next: 'Provalo qui sotto',
+      wait: 'In attesa', ok: 'Approvato', count: '{n} di 4 approvate da te', next: 'Prova a montarne uno',
       hint: 'Scorri: il lavoro si mette in ordine da solo',
     },
     // Monta il tuo sistema: il flusso reale di Ovia (nato sulle pratiche di sovraindebitamento),
@@ -127,15 +129,15 @@ const T = {
     },
     facts: [['15.000+', 'pratiche gestite con i software che abbiamo costruito'], ['30 minuti', 'per il Process Check, senza impegno'], ['Olbia', 'sede, braccio operativo di L3 Innovation Srl']],
     clients: 'Hanno scelto Ovia',
-    sysH: 'Due sistemi che lavorano insieme.',
-    sysP: 'Il marketing porta nuovi clienti allo studio, l’automazione toglie il lavoro ripetitivo a chi ci lavora. In ogni servizio il pallino indica dove decide una persona dello studio.',
+    sysH: 'Che cosa possiamo costruire per te.',
+    sysP: 'Sistemi per portare nuovi clienti e sistemi per togliere il lavoro ripetitivo. In ognuno il pallino indica dove decide una persona.',
     methodH: 'Un metodo, quattro passaggi.',
-    methodP: 'Nessuna trasformazione improvvisa: partiamo dal problema che ti costa di più e lo risolviamo con un risultato che si può misurare.',
+    methodP: 'Niente rivoluzioni: partiamo dal problema che ti costa di più e lo risolviamo con un risultato che si può misurare.',
     steps: [
       ['Process Check', 'Trenta minuti sul tuo flusso di lavoro reale: dove si perde tempo, dove si perdono clienti.'],
-      ['Progetto', 'Ti proponiamo cosa costruire per primo, con costi, tempi e risultato atteso nero su bianco.'],
-      ['Costruzione', 'Costruiamo il sistema sugli strumenti che usi già. Il tuo team lo prova prima che diventi operativo.'],
-      ['Misura e cura', 'Misuriamo ore recuperate e clienti acquisiti, e miglioriamo il sistema mese dopo mese.'],
+      ['Analisi e progetto', 'Ti proponiamo cosa costruire per primo, con costi, tempi e risultato atteso nero su bianco.'],
+      ['Costruzione', 'Costruiamo il sistema sugli strumenti che usi già. Le tue persone lo provano prima che diventi operativo.'],
+      ['Formazione e cura', 'Formiamo le persone che lo useranno. Poi misuriamo i risultati e miglioriamo il sistema mese dopo mese.'],
     ],
     // Caso reale: dove nasce Ovia (pre-istruttoria del sovraindebitamento, Rialziamoci Italia).
     caseTag: 'Caso reale · Rialziamoci Italia',
@@ -157,8 +159,8 @@ const T = {
       ['Ogni passaggio tracciato', 'Modifiche, chiamate, approvazioni: chi ha fatto cosa e quando, sempre consultabile.'],
     ],
     caseBridge: 'Lo stesso metodo, costruito sul processo del tuo studio.',
-    pkTag: 'Per OCC, gestori della crisi e consulenti del sovraindebitamento', pkH: 'Una suite che segue la pratica dall\'apertura all\'esdebitazione.', pkP: 'Quattro strumenti pronti, ognuno vendibile da solo, con una persona che approva ogni passaggio. Attivi in dieci giorni, configurati dallo studio senza un tecnico.', pkBtn: 'Scopri la suite', pkDemo: 'Prova la demo', pkList: [['Ovia Pratiche', 'Dalla chiamata alla pratica pronta, con documenti e solleciti.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Enti fiscali e creditori privati: lettere, PEC, scadenze, stato passivo.', '/circolarizzazione.html'], ['Ovia Piano', 'Simulatore del piano, test di convenienza, preventivo compensi OCC.', '/piano.html'], ['Ovia Esecuzione', 'Rate, riparti e relazioni al giudice per tutti gli anni del piano.', '/esecuzione.html']],
-    raTag: 'Lista d\'attesa aperta · per commercialisti e consulenti del lavoro', raH: 'Ovia Radar: arriva per primo dalle nuove imprese della tua zona.', raP: 'Il radar delle nuove imprese per lo studio professionale. Ogni notte legge il Registro Imprese; al mattino ti mostra quelle appena nate vicino a te, con il motivo per presentarti; la bozza del primo messaggio la prepara quando la chiedi. Non invia niente da solo. I primi 30 professionisti entrano a 29 € al mese invece di 49.', raBtn: 'Entra in lista d\'attesa',
+    pkTag: 'Per OCC, gestori della crisi e consulenti del sovraindebitamento', pkH: 'Una suite che segue la pratica dall\'apertura all\'esdebitazione.', pkP: 'Quattro strumenti pronti, uno per ogni fase della pratica: puoi attivarne anche uno solo. Una persona approva ogni passaggio. Attivi in dieci giorni, li configura lo studio senza un tecnico.', pkBtn: 'Scopri la suite', pkDemo: 'Prova la demo', pkList: [['Ovia Pratiche', 'Dalla chiamata alla pratica pronta, con documenti e solleciti.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Enti fiscali e creditori privati: lettere, PEC, scadenze, stato passivo.', '/circolarizzazione.html'], ['Ovia Piano', 'Simulatore del piano, test di convenienza, preventivo compensi OCC.', '/piano.html'], ['Ovia Esecuzione', 'Rate, riparti e relazioni al giudice per tutti gli anni del piano.', '/esecuzione.html']],
+    raTag: 'Lista d\'attesa aperta · per commercialisti e consulenti del lavoro', raH: 'Ovia Sonar: arriva per primo dalle nuove imprese della tua zona.', raP: 'Ogni notte legge il Registro Imprese. Al mattino ti mostra le imprese appena nate vicino a te, con il motivo per presentarti. La bozza del primo messaggio la prepara quando la chiedi, e non invia niente da solo. I primi 30 professionisti entrano a 29 € al mese invece di 49.', raBtn: 'Entra in lista d\'attesa',
     founder: 'Luca Lorenzo', founderRole: 'Fondatore e CEO', story: 'La nostra storia',
     founderAlt: 'Luca Lorenzo, fondatore e CEO di Ovia',
     trustH: 'La responsabilità resta alle persone.',
@@ -176,28 +178,28 @@ const T = {
     ctaS: 'Senza impegno. Lavoriamo con pochi clienti alla volta.',
   },
   en: {
-    title: 'Ovia — Marketing & automation systems for professional firms',
-    desc: 'Ovia designs marketing and automation systems for professional firms: accountants, lawyers and payroll consultants. The system prepares emails, documents and deadlines; a person at the firm approves every step that matters.',
-    eyebrow: 'For accountants, lawyers and payroll consultants',
-    h1: 'Marketing and automation systems for professional firms.',
-    lead: 'New clients for the firm, and fewer hours lost to emails, documents and deadlines. Ovia prepares the work, then stops: every step that matters is yours to approve.',
-    talk: 'Talk to the assistant',
-    qTitle: 'Approval queue', qWaiting: 'waiting', qWaitingOne: 'waiting',
-    qBy: 'Prepared by Ovia', qPending: 'Waiting', qOk: 'Approved', qSent: 'Done',
+    title: 'Ovia — AI systems and automation for professional firms and businesses',
+    desc: 'AI systems that prepare emails, documents and deadlines, then wait for your yes. Three ways to start: learn, use the ready-made tools, have your own built.',
+    eyebrow: 'For professional firms and businesses',
+    h1: 'AI prepares the work. You decide.',
+    lead: 'Ovia designs systems that read emails, documents and calls, and prepare the replies. Then they stop. That is what the blue dot means: waiting for you.',
+    strada: 'Find your way in',
+    qTitle: 'Ovia has prepared. It waits for you.', qWaiting: 'waiting', qWaitingOne: 'waiting',
+    qPending: 'Waiting', qOk: 'Approved', qNo: 'Sent back',
     hint: 'Press and hold the dot to approve',
     hintKey: 'or hold Enter',
-    approveSr: 'Approve the waiting action',
-    count1: 'You approved 1 action. The system did the rest.',
-    countN: 'You approved {n} actions. The system did the rest.',
-    empty: 'Queue empty. Something new is coming in…',
+    approveSr: 'Approve the waiting proposal',
+    no: 'Not right? Send it back', noMsg: 'Sent back. Nothing went out.',
+    okMsg: '{esito} Without your yes it stayed here.', idle: 'Try it: a sample queue, with made-up names.',
+    empty: 'Nothing waiting. Something new is coming in…',
     pool: [
-      ['Call analysis', '2026 tax return', 'Giulia Fadda · 1 value to confirm'],
-      ['Documents ready', 'Engagement letter and quote', 'Paolo Murgia · to sign'],
-      ['Conflicting value', 'Weekly hours: 20 or 24?', 'Deiana Brothers Ltd'],
-      ['Document request', 'February payslip', 'Case 214'],
-      ['Possible duplicate', 'Marco Serra and Marco Sera', 'Same phone number'],
-      ['Voice note', 'Case update', 'Next action: Friday'],
-      ['Client reminder', 'Contract renewal', 'Due in 30 days'],
+      ['Email', 'Reply to Giulia Fadda', '“We only need the mortgage statement…”', 'Reply sent to Giulia.'],
+      ['Call', 'Paolo Murgia’s record', 'One value to confirm: 20 or 24 hours?', 'Record saved in the case.'],
+      ['Email', 'Reminder to Deiana Brothers', 'February payslip still missing', 'Reminder sent.'],
+      ['Document', 'Quote for Anna Sanna', 'Two pages, to sign', 'Quote sent to Anna.'],
+      ['Website', 'Reply to a new enquiry', 'Suggests Tuesday at 10', 'Reply sent.'],
+      ['Deadline', 'Reminder to Marco Serra', 'The contract renews in 30 days', 'Reminder sent.'],
+      ['Duplicate', 'Marco Serra and Marco Sera', 'Same phone number: one person?', 'Records merged.'],
     ],
     manifesto: 'The dot {dot} in our logo means _waiting._ Every Ovia system does the repetitive work, then stops and waits for a person before every step that matters.',
     manifestoSub: 'That is how automation works for you, not instead of you.',
@@ -213,7 +215,7 @@ const T = {
       legend: [['email', 'Emails'], ['doc', 'Documents'], ['call', 'Calls'], ['pec', 'Certified mail']],
       clients: ['Giulia Fadda', 'Deiana Brothers Ltd', 'Case 214', 'New enquiry'],
       cards: ['Call analysis', 'Documents to sign', 'Payslip reminder', 'Reply to the quote request'],
-      wait: 'Waiting', ok: 'Approved', count: '{n} of 4 approved by you', next: 'Try it below',
+      wait: 'Waiting', ok: 'Approved', count: '{n} of 4 approved by you', next: 'Try building one',
       hint: 'Scroll: the work sorts itself out',
     },
     kit: {
@@ -268,15 +270,15 @@ const T = {
     },
     facts: [['15,000+', 'cases handled with the software we built'], ['30 minutes', 'for the Process Check, no obligation'], ['Olbia, Italy', 'home base, operating arm of L3 Innovation Srl']],
     clients: 'They chose Ovia',
-    sysH: 'Two systems working together.',
-    sysP: 'Marketing brings new clients to the firm, automation takes repetitive work off your people. In every service the dot marks where someone at the firm decides.',
+    sysH: 'What we can build for you.',
+    sysP: 'Systems that bring in new clients and systems that take away repetitive work. In each one the dot marks where a person decides.',
     methodH: 'One method, four steps.',
-    methodP: 'No sudden transformation: we start from the problem that costs you most and solve it with a result you can measure.',
+    methodP: 'No revolutions: we start from the problem that costs you most and solve it with a result you can measure.',
     steps: [
       ['Process Check', 'Thirty minutes on your real workflow: where time is lost, where clients are lost.'],
-      ['Plan', 'We propose what to build first, with costs, timing and the expected result in writing.'],
-      ['Build', 'We build the system on the tools you already use. Your team tests it before it goes live.'],
-      ['Measure and improve', 'We measure hours saved and clients won, and improve the system month after month.'],
+      ['Analysis and plan', 'We propose what to build first, with costs, timing and the expected result in writing.'],
+      ['Build', 'We build the system on the tools you already use. Your people test it before it goes live.'],
+      ['Training and care', 'We train the people who will use it. Then we measure the results and improve the system month after month.'],
     ],
     caseTag: 'Real case · Rialziamoci Italia',
     caseH: 'Ovia was born where a mistake costs the most.',
@@ -297,8 +299,8 @@ const T = {
       ['Every step logged', 'Edits, calls, approvals: who did what and when, always available.'],
     ],
     caseBridge: 'The same method, built on your firm’s own process.',
-    pkTag: 'For debt-restructuring bodies, crisis managers and consultants', pkH: 'A suite that follows the case from opening to discharge.', pkP: 'Four ready tools, each sold on its own, with a person approving every step. Live in ten days, configured by the firm without a developer. Italian only for now.', pkBtn: 'Discover the suite', pkDemo: 'Try the demo', pkList: [['Ovia Pratiche', 'From the call to a ready case, with documents and reminders.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Tax bodies and private creditors: letters, PEC, deadlines, liabilities statement.', '/circolarizzazione.html'], ['Ovia Piano', 'Plan simulator, convenience test, OCC fee estimate.', '/piano.html'], ['Ovia Esecuzione', 'Instalments, distributions and reports to the judge for every year of the plan.', '/esecuzione.html']],
-    raTag: 'Waiting list open · for accountants and employment consultants', raH: 'Ovia Radar: be the first to reach the new companies in your area.', raP: 'The new-company radar for professional firms. It reads the Italian Business Register every night; in the morning it shows you the companies just set up near you, with a reason to introduce yourself; it drafts the first message when you ask. It never sends anything on its own. The first 30 professionals join at €29 a month instead of €49. Italian only for now.', raBtn: 'Join the waiting list',
+    pkTag: 'For debt-restructuring bodies, crisis managers and consultants', pkH: 'A suite that follows the case from opening to discharge.', pkP: 'Four ready-made tools, one for each stage of the case: you can switch on just one. A person approves every step. Live in ten days, configured by the firm without a developer. Italian only for now.', pkBtn: 'Discover the suite', pkDemo: 'Try the demo', pkList: [['Ovia Pratiche', 'From the call to a ready case, with documents and reminders.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Tax bodies and private creditors: letters, PEC, deadlines, liabilities statement.', '/circolarizzazione.html'], ['Ovia Piano', 'Plan simulator, convenience test, OCC fee estimate.', '/piano.html'], ['Ovia Esecuzione', 'Instalments, distributions and reports to the judge for every year of the plan.', '/esecuzione.html']],
+    raTag: 'Waiting list open · for accountants and employment consultants', raH: 'Ovia Sonar: be the first to reach the new companies in your area.', raP: 'It reads the Italian Business Register every night. In the morning it shows you the companies just set up near you, with a reason to introduce yourself. It drafts the first message when you ask, and never sends anything on its own. The first 30 professionals join at €29 a month instead of €49. Italian only for now.', raBtn: 'Join the waiting list',
     founder: 'Luca Lorenzo', founderRole: 'Founder and CEO', story: 'Our story',
     founderAlt: 'Luca Lorenzo, founder and CEO of Ovia',
     trustH: 'Responsibility stays with people.',
@@ -335,12 +337,13 @@ function pagina(lang) {
 
   // Dati per ovia-home.js (testi e scenari): nessun testo cablato nel JS.
   const data = {
-    q: { by: t.qBy, pending: t.qPending, ok: t.qOk, sent: t.qSent, waiting: t.qWaiting, count1: t.count1, countN: t.countN, empty: t.empty, pool: t.pool },
+    q: { pending: t.qPending, ok: t.qOk, no: t.qNo, noMsg: t.noMsg, okMsg: t.okMsg, empty: t.empty, pool: t.pool },
+    strada: { ...MODI[lang].strada, cal: calBtn(u.cta), href: Object.fromEntries(MODI[lang].lista.map(m => [m.id, { nome: m.nome, cta: m.cta, href: m.href }])) },
     story: t.tale,
     kit: { ...t.kit, cal: calBtn(u.cta), studios: t.kit.studios.map(st => ({ ...st, svcHref: urlIn(lang, st.svc), svcName: byId[st.svc].name })) },
   };
 
-  const card = ([k, title, m], i) => `<li class="hx-card${i === 0 ? ' is-top' : ''}" style="--i:${i}"${i ? ' aria-hidden="true"' : ''}><span class="k">${esc(t.qBy)} · ${esc(k)}</span><strong>${esc(title)}</strong><span class="m">${esc(m)}</span><em class="st">${esc(t.qPending)}</em></li>`;
+  const card = ([k, title, m], i) => `<li class="hx-card${i === 0 ? ' is-top' : ''}" style="--i:${i}"${i ? ' aria-hidden="true"' : ''}><span class="k">${esc(k)}</span><strong>${esc(title)}</strong><span class="m">${esc(m)}</span><em class="st">${esc(t.qPending)}</em></li>`;
 
   const extra = `<meta name="twitter:title" content="${esc(t.title)}">
 <meta name="twitter:description" content="${esc(t.desc)}">`;
@@ -352,11 +355,11 @@ function pagina(lang) {
     <div class="ov-wrap hx-grid">
       <div class="hx-copy">
         <p class="hx-eyebrow">${esc(t.eyebrow)}</p>
-        <h1 id="hx-h1">${esc(t.h1)}</h1>
+        <h1 id="hx-h1">${conPallino(t.h1)}</h1>
         <p class="ov-lead">${esc(t.lead)}</p>
       </div>
-      <div class="hm-ctas hx-ctas">${calBtn(u.cta)}<button type="button" class="ov-btn-ghost js-concierge">${esc(t.talk)}</button>${lang === 'it' ? `<button type="button" class="hx-film" data-film aria-haspopup="dialog"><span class="hx-film-i" aria-hidden="true"></span>Guarda come funziona <span class="hx-film-t">42 s</span></button>` : ''}</div>
-      <div class="hx-stage" data-hx-stage>
+      <div class="hm-ctas hx-ctas"><a class="ov-btn" href="#trova-la-tua-strada">${esc(t.strada)}</a>${calBtn(u.cta, 'ov-btn-ghost')}${lang === 'it' ? `<button type="button" class="hx-film" data-film aria-haspopup="dialog"><span class="hx-film-i" aria-hidden="true"></span>Guarda come funziona <span class="hx-film-t">42 s</span></button>` : ''}</div>
+      <div class="hx-stage" data-hx-stage data-oi-onda>
         <div class="hx-bar"><span>${esc(t.qTitle)}</span><span class="hx-n"><b data-hx-n>3</b> ${esc(t.qWaiting)}</span></div>
         <ol class="hx-queue" data-hx-queue>${t.pool.slice(0, 3).map(card).join('')}</ol>
         <div class="hx-press">
@@ -366,10 +369,13 @@ function pagina(lang) {
           </button>
         </div>
         <p class="hx-hint" id="hx-hint">${esc(t.hint)}<span> · ${esc(t.hintKey)}</span></p>
-        <p class="hx-count" data-hx-count aria-live="polite"></p>
+        <p class="hx-count" data-hx-count aria-live="polite">${esc(t.idle)}</p>
+        <button type="button" class="hx-no" data-hx-no>${esc(t.no)}</button>
       </div>
     </div>
   </section>
+
+  ${modiHome(lang)}
 
   <section class="st-sec" data-story aria-labelledby="st-h">
     <div class="st-pin">
@@ -386,41 +392,8 @@ function pagina(lang) {
     </div>
   </section>
 
+  <div id="usa">
   ${inboxHome(lang)}
-
-  <section class="ov-section kit-sec" id="sistema"><div class="ov-wrap">
-    <h2 class="ov-h2">${esc(t.kit.h)}</h2>
-    <p class="ov-lead">${esc(t.kit.p)}</p>
-    <div class="kit" data-kit>
-      <ol class="kit-parts" aria-label="${esc(t.kit.label)}">${t.kit.parts.map((n, i) => `<li${i === 4 ? ' class="me"' : ''}><span class="kit-slot"><svg viewBox="0 0 22 22" aria-hidden="true">${KIT_GLYPH[i]}</svg></span><span class="kit-lab">${esc(n)}</span></li>`).join('')}<li class="kit-line" aria-hidden="true"></li></ol>
-      <div class="kit-body">
-        <div class="kit-guide">
-          <p class="kit-n" data-kit-n>${esc(t.kit.piece.replace('{n}', 1))}</p>
-          <h3 class="kit-h" data-kit-h aria-live="polite">${esc(t.kit.s0.h)}</h3>
-          <p class="kit-p" data-kit-p>${esc(t.kit.s0.p)}</p>
-          <button type="button" class="kit-reset" data-kit-reset hidden>${esc(t.kit.restart)}</button>
-        </div>
-        <div class="kit-bench" data-kit-bench><div class="kit-stage"><div class="kit-choices">${t.kit.studios.map(st => `<button type="button" class="kit-choice"><strong>${esc(st.name)}</strong><span>${esc(st.sub)}</span></button>`).join('')}</div></div></div>
-      </div>
-    </div>
-    <p class="sx-note">${esc(t.kit.note)}</p>
-  </div></section>
-
-  <section class="ov-section hm-case" id="caso" aria-labelledby="caso-h"><div class="ov-wrap">
-    <p class="case-tag"><img src="/loghi/rialziamoci.svg" alt="" width="111" height="34" loading="lazy" decoding="async">${esc(t.caseTag)}</p>
-    <h2 class="ov-h2" id="caso-h">${esc(t.caseH)}</h2>
-    <p class="ov-lead">${esc(t.caseP)}</p>
-    <ol class="case-flow">${t.caseSteps.map(([h, p], i) => `<li${i === 3 ? ' class="me"' : ''}><span class="case-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
-    <h3 class="case-rules-h">${esc(t.caseRulesH)}</h3>
-    <div class="hm-trust case-rules">${t.caseRules.map(([h, p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div>
-    <div class="case-foot">
-      <p class="case-bridge">${esc(t.caseBridge)}</p>
-      <figure class="case-founder">
-        <img src="/assets/luca-lorenzo-busto-260.webp" srcset="/assets/luca-lorenzo-busto-260.webp 260w, /assets/luca-lorenzo-busto-520.webp 520w" sizes="(max-width: 600px) 190px, 260px" alt="${esc(t.founderAlt)}" width="260" height="304" loading="lazy" decoding="async">
-        <figcaption><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span><a class="hm-link" href="${P('/chi-siamo.html')}">${esc(t.story)}</a></figcaption>
-      </figure>
-    </div>
-  </div></section>
 
   <section class="ov-wrap hm-pk" id="pacchetti" aria-labelledby="pk-h">
     <div class="hm-pk-grid">
@@ -439,15 +412,30 @@ function pagina(lang) {
           <h2 class="ov-h2">${esc(t.raH)}</h2>
           <p class="ov-lead">${esc(t.raP)}</p>
         </div>
-        <div class="hm-pk-cta"><a class="ov-btn" href="/radar.html">${esc(t.raBtn)}</a></div>
+        <div class="hm-pk-cta"><a class="ov-btn" href="${SONAR}">${esc(t.raBtn)}</a></div>
       </div>
     </div>
   </section>
+  </div>
 
-  <section class="hm-clients" aria-label="${esc(t.clients)}"><div class="ov-wrap">
-    <dl class="hm-facts">${t.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="hm-cl"><p>${esc(t.clients)}</p>
-    <ul class="hm-logos">${LOGHI.map(l => `<li><img src="${l.src}" alt="${esc(l.alt)}"${l.mono ? ' class="mono"' : ''} width="${l.w}" height="${l.h}" style="height:${l.h}px" loading="lazy" decoding="async"></li>`).join('')}</ul></div>
+  <div id="costruire">
+  <section class="ov-section kit-sec" id="sistema"><div class="ov-wrap">
+    ${modoTag(lang, 'costruire')}
+    <h2 class="ov-h2">${esc(t.kit.h)}</h2>
+    <p class="ov-lead">${esc(t.kit.p)}</p>
+    <div class="kit" data-kit>
+      <ol class="kit-parts" aria-label="${esc(t.kit.label)}">${t.kit.parts.map((n, i) => `<li${i === 4 ? ' class="me"' : ''}><span class="kit-slot"><svg viewBox="0 0 22 22" aria-hidden="true">${KIT_GLYPH[i]}</svg></span><span class="kit-lab">${esc(n)}</span></li>`).join('')}<li class="kit-line" aria-hidden="true"></li></ol>
+      <div class="kit-body">
+        <div class="kit-guide">
+          <p class="kit-n" data-kit-n>${esc(t.kit.piece.replace('{n}', 1))}</p>
+          <h3 class="kit-h" data-kit-h aria-live="polite">${esc(t.kit.s0.h)}</h3>
+          <p class="kit-p" data-kit-p>${esc(t.kit.s0.p)}</p>
+          <button type="button" class="kit-reset" data-kit-reset hidden>${esc(t.kit.restart)}</button>
+        </div>
+        <div class="kit-bench" data-kit-bench><div class="kit-stage"><div class="kit-choices">${t.kit.studios.map(st => `<button type="button" class="kit-choice"><strong>${esc(st.name)}</strong><span>${esc(st.sub)}</span></button>`).join('')}</div></div></div>
+      </div>
+    </div>
+    <p class="sx-note">${esc(t.kit.note)}</p>
   </div></section>
 
   <section class="ov-section" id="soluzioni"><div class="ov-wrap">
@@ -456,10 +444,33 @@ function pagina(lang) {
     ${sistemi(lang)}
   </div></section>
 
-  <section class="ov-section" id="metodo" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="metodo"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(t.methodH)}</h2>
     <p class="ov-lead">${esc(t.methodP)}</p>
     <ol class="hm-steps">${t.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+  </div></section>
+
+  <section class="ov-section hm-case" id="caso" aria-labelledby="caso-h"><div class="ov-wrap">
+    <p class="case-tag"><img src="/loghi/rialziamoci.svg" alt="" width="111" height="34" loading="lazy" decoding="async">${esc(t.caseTag)}</p>
+    <h2 class="ov-h2" id="caso-h">${esc(t.caseH)}</h2>
+    <p class="ov-lead">${esc(t.caseP)}</p>
+    <ol class="case-flow">${t.caseSteps.map(([h, p], i) => `<li${i === 3 ? ' class="me"' : ''}><span class="case-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+    <h3 class="case-rules-h">${esc(t.caseRulesH)}</h3>
+    <div class="hm-trust case-rules">${t.caseRules.map(([h, p]) => `<div><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div>
+    <div class="case-foot">
+      <p class="case-bridge">${esc(t.caseBridge)}</p>
+      <figure class="case-founder">
+        <img src="/assets/luca-lorenzo-busto-260.webp" srcset="/assets/luca-lorenzo-busto-260.webp 260w, /assets/luca-lorenzo-busto-520.webp 520w" sizes="(max-width: 600px) 190px, 260px" alt="${esc(t.founderAlt)}" width="260" height="304" loading="lazy" decoding="async">
+        <figcaption><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span><a class="hm-link" href="${P('/chi-siamo.html')}">${esc(t.story)}</a></figcaption>
+      </figure>
+    </div>
+  </div></section>
+  </div>
+
+  <section class="hm-clients" aria-label="${esc(t.clients)}"><div class="ov-wrap">
+    <dl class="hm-facts">${t.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <div class="hm-cl"><p>${esc(t.clients)}</p>
+    <ul class="hm-logos">${LOGHI.map(l => `<li><img src="${l.src}" alt="${esc(l.alt)}"${l.mono ? ' class="mono"' : ''} width="${l.w}" height="${l.h}" style="height:${l.h}px" loading="lazy" decoding="async"></li>`).join('')}</ul></div>
   </div></section>
 
   <section class="ov-section" id="sicurezza"><div class="ov-wrap">

@@ -9,6 +9,8 @@ import { SITI_STUDI, SITI_LOCALI, PRIVACY, COOKIE, TERMINI } from '../data/en/pa
 import { enPath } from './lib/i18n.mjs';
 import { pulisci, noFrecce } from './lib/testo.mjs';
 import { bloccoHome } from './build-faq.mjs';
+import { togliIngresso } from './lib/ingresso.mjs';
+import { conTestata } from './lib/testate.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = 'https://oviaitalia.it';
@@ -136,11 +138,12 @@ export async function buildEnStatic({ log = console.log } = {}) {
     if (pg.ld) it = conJsonLd(it, 'it', pg.itP, pg.ld);
     writeFileSync(src, it);
 
-    let en = it;
+    let en = togliIngresso(it); // il titolo torna testo semplice, così il dizionario lo trova
     if (pg.kind === 'home') en = en.replace(/<!-- FAQ:INIZIO[\s\S]*?<!-- FAQ:FINE -->/, () => bloccoHome('en'));
     const { out, mancanti } = traduci(en, pg.dict);
     en = out;
     en = sistemaPercorsi(en);
+    en = conTestata(en, pg.file, 'en'); // menu e piè di pagina in inglese
     en = conSelettore(en, pg.kind, 'en', pg.itP);
     const enP = enPath(pg.itP);
     en = en.replace('<html lang="it">', '<html lang="en">')

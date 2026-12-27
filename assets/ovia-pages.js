@@ -6,9 +6,21 @@
   /* ---------- Menu mobile + dropdown ---------- */
   var burger = document.querySelector('.ov-burger'), nav = document.querySelector('.ov-nav');
   if (burger && nav) burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-  document.querySelectorAll('.ov-dd > button').forEach(function (b) {
-    b.addEventListener('click', function () { var o = b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  var tendine = [].slice.call(document.querySelectorAll('.ov-dd'));
+  tendine.forEach(function (dd) {
+    var b = dd.querySelector('button');
+    b.addEventListener('click', function () {
+      var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o);
+      tendine.forEach(function (x) { if (x !== dd) { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', false); } });
+    });
   });
+  var chiudiMenu = function () {
+    tendine.forEach(function (x) { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', false); });
+    if (nav && nav.classList.contains('open')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
+  };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var dentro = nav && nav.contains(document.activeElement); chiudiMenu(); if (dentro && burger && burger.offsetWidth) burger.focus(); else if (dentro) document.activeElement.blur(); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.ov-header')) chiudiMenu(); });
+  if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) chiudiMenu(); });
 
   /* ---------- Reveal on scroll ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -372,11 +384,12 @@
   var box = document.createElement('div');
   box.className = 'ov-cookie'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', EN ? 'Cookie preferences' : 'Preferenze cookie');
   box.innerHTML = '<p>' + (EN
-    ? 'We use technical cookies needed for the site to work. With your consent we may use statistical cookies in the future. Read the <a href="' + P + 'cookie.html">Cookie Policy</a> and the <a href="' + P + 'privacy.html">Privacy Policy</a>.'
-    : 'Utilizziamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso potremmo usare in futuro cookie statistici. Consulta la <a href="/cookie.html">Cookie Policy</a> e la <a href="/privacy.html">Privacy Policy</a>.') +
+    ? 'We only use technical cookies, needed for the site to work. If we ever use statistical cookies, it will be with your consent. <a href="' + P + 'cookie.html">Cookie Policy</a> · <a href="' + P + 'privacy.html">Privacy Policy</a>'
+    : 'Usiamo solo cookie tecnici, necessari al funzionamento del sito. Se un giorno useremo cookie statistici, sarà con il tuo consenso. <a href="/cookie.html">Cookie Policy</a> · <a href="/privacy.html">Privacy Policy</a>') +
     '</p><div><button type="button" data-v="accepted">' + (EN ? 'Accept' : 'Accetta') + '</button><button type="button" data-v="rejected">' + (EN ? 'Reject non-essential' : 'Rifiuta non necessari') + '</button></div>';
   box.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { try { localStorage.setItem(KEY, b.getAttribute('data-v')); } catch (e) {} box.remove(); });
   });
-  document.body.appendChild(box);
+  // compare quando l'animazione d'ingresso è finita, così non le ruba la scena
+  setTimeout(function () { document.body.appendChild(box); }, document.documentElement.classList.contains('oi-attesa') ? 2200 : 600);
 })();

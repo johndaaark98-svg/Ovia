@@ -10,17 +10,17 @@ import { buildFaq } from './build-faq.mjs';
 import { buildChiSiamo } from './build-chi-siamo.mjs';
 import { buildHome } from './build-home.mjs';
 import { FAQ } from '../data/faq.mjs';
-import { LOGO_SVG } from './lib/logo.mjs';
+import { A_MANO, conTestata } from './lib/testate.mjs';
+import { mettiIngresso } from './lib/ingresso.mjs';
 
-// Le pagine scritte a mano (landing e legali) ricevono sempre il logo attuale da scripts/lib/logo.mjs.
-function allineaLogo() {
-  for (const f of ['siti-studi-professionali.html', 'siti-attivita-locali.html', 'privacy.html', 'cookie.html', 'termini.html']) {
-    const p = ROOT_LOGO + f, s = readFileSync(p, 'utf8');
-    const t = s.replace(/<svg class="ov-mark"[\s\S]*?<\/svg>/g, LOGO_SVG);
-    if (t !== s) writeFileSync(p, t);
+// Le pagine scritte a mano (landing, suite, legali) ricevono la stessa testata e lo stesso piè di pagina
+// del resto del sito: menu, logo e invito della pagina stanno in scripts/lib/testate.mjs.
+function mettiTestate() {
+  for (const f of Object.keys(A_MANO)) {
+    const s = readFileSync(ROOT + f, 'utf8'), t = conTestata(s, f);
+    if (t !== s) writeFileSync(ROOT + f, t);
   }
 }
-const ROOT_LOGO = new URL('..', import.meta.url).pathname;
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIR = ROOT + 'content/blog/';
@@ -59,7 +59,7 @@ export async function buildTutto({ log = console.log } = {}) {
   buildFaq();
   buildChiSiamo();
   buildHome();
-  allineaLogo();
+  mettiTestate();
   await buildEnStatic(); // homepage, landing e pagine legali in inglese (da index.html & co.)
   const articoli = caricaArticoli();
   const it = articoli.map(a => loc(a, 'it'));
@@ -133,6 +133,7 @@ ${en.slice(0, 20).map(a => `- [${a.title}](${SITE.url}/en/blog/${a._en}.html): $
 - Email: ${SITE.email}
 - Sito: ${SITE.url}
 `);
+  mettiIngresso(ROOT); // l'animazione d'ingresso e il pallino che chiude i titoli
   versionaRisorse();
   log(`✓ Blog: ${articoli.length} articoli · sitemap ${urls.length} URL · feed · llms.txt`);
   return articoli;
