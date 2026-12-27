@@ -23,6 +23,13 @@ Dopo ogni modifica: `npm run sito`. I file generati non si toccano a mano.
 - **Ovia Sonar**: `sonar.html`. `radar.html` resta solo per i vecchi link. Il modulo invia ancora «Ovia Radar»: è il valore che `api/lead.js` riconosce.
 - **Versioni inglesi delle pagine scritte a mano**: dizionario in `data/en/pagine-statiche.mjs` (se cambi una frase in italiano, aggiorna la coppia: il build avvisa se ne manca una).
 
+## Ovia Academy (corsi)
+- `data/academy.mjs` — unica fonte: indirizzo della piattaforma, prezzi, numeri, programma, domande frequenti, testi
+- `scripts/build-academy.mjs` — genera `academy/index.html`, la pagina del corso e le condizioni di vendita (testo in `scripts/lib/academy-condizioni.mjs`)
+- `scripts/lib/academy-blocco.mjs` — il blocco in homepage · `assets/ovia-academy.css` e `.js` — stile e interazioni · `assets/academy/` — immagini
+- `academy/prova/` — il primo mondo giocabile: è un'applicazione già costruita, non passa dal build. L'indirizzo della piattaforma lì è in `dati.js`
+- Per cambiare il prezzo: `PREZZI` in `data/academy.mjs`, poi `npm run sito`. Il prezzo che si paga davvero lo decide la piattaforma: vanno cambiati insieme.
+
 ## Blog automatico — attivazione (una volta sola)
 1. GitHub → repo → Settings → Secrets and variables → Actions → **New repository secret**
    Nome `ANTHROPIC_API_KEY`, valore: una chiave API Anthropic **dedicata al blog** (non quella del maggiordomo).

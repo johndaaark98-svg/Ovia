@@ -1,0 +1,357 @@
+// =====================================================================
+// OVIA ACADEMY — UNICA fonte di verità per le pagine del sito.
+// La usano: scripts/build-academy.mjs (hub, pagina corso, condizioni),
+// scripts/lib/academy-blocco.mjs (blocco in homepage), sitemap e llms.txt.
+// Qui si cambiano prezzi, numeri, programma, domande frequenti e l'indirizzo
+// della piattaforma. Poi si rilancia `npm run sito`.
+// =====================================================================
+
+// Indirizzo della piattaforma (accesso, acquisto, corsi, recesso, attestati).
+// È scritto SOLO qui: si cambia questa riga, si rilancia `npm run sito` e tutto il
+// sito lo segue. Definitivo: https://academy.oviaitalia.it (appena il DNS è attivo).
+// La prova giocabile ha la stessa variabile in academy/prova/dati.js.
+export const PIATTAFORMA = 'https://ovia-academy.base44.app';
+
+export const VENDITORE = {
+  nome: 'L3 Innovation S.r.l.',
+  indirizzo: 'Via Bonn 22, 07026 Olbia',
+  piva: '02882330901',
+  email: 'oviaitalia@gmail.com',
+};
+
+// Fasce di prezzo per posto, IVA inclusa. Oltre `max` si scrive a Ovia.
+export const PREZZI = { fasce: [{ da: 1, euro: 29 }, { da: 5, euro: 24 }, { da: 10, euro: 19 }], max: 50 };
+export const prezzoPosto = n => PREZZI.fasce.filter(f => n >= f.da).at(-1).euro;
+
+export const RECESSO_GIORNI = 14;
+export const GARANZIA_MESI = 24;
+export const AVVISO_GIORNI = 90;
+
+export const CORSO = {
+  slug: 'dirigere-un-progetto-ai',
+  titolo: 'Dirigere un progetto AI',
+  attestato: 'Dirigere un progetto AI. Project management di sistemi AI su dati riservati',
+  path: '/academy/dirigere-un-progetto-ai.html',
+  prova: '/academy/prova/',
+  // numeri veri del corso: usare solo questi
+  numeri: { mondi: 11, lezioni: 62, laboratori: 11, prove: 11, domandeProve: 55, progetto: 22, verifica: 54, bloccanti: 17, pm: 20, glossario: 160, ore: 6 },
+};
+
+export const LINK = {
+  accedi: PIATTAFORMA + '/login',
+  corsi: PIATTAFORMA + '/corsi',
+  attiva: PIATTAFORMA + '/attiva',
+  recesso: PIATTAFORMA + '/recesso',
+  acquista: (posti = 1) => `${PIATTAFORMA}/acquista/${CORSO.slug}${posti > 1 ? `?posti=${posti}` : ''}`,
+  regalo: `${PIATTAFORMA}/acquista/${CORSO.slug}?regalo=1`,
+};
+
+export const HUB = '/academy/';
+export const CONDIZIONI = '/academy/condizioni.html';
+export const CONDIZIONI_VERSIONE = '1.0';
+export const CONDIZIONI_DATA = '27 dicembre 2026';
+
+// ---------------------------------------------------------------------
+// PROGRAMMA: undici mondi, nell'ordine in cui si attraversano.
+// ---------------------------------------------------------------------
+export const MONDI = [
+  {
+    nome: 'Il Campo Base', sotto: 'Com’è fatto un software', gratis: true,
+    impari: ['Riconoscere interfaccia, server e database in qualsiasi prodotto', 'Spiegare con parole tue che cosa sono API, webhook e hosting', 'Capire che cosa deleghi quando scegli una piattaforma già pronta'],
+    lezioni: ['Cos’è un software, e di cosa è fatto', 'Client e server: chi chiede e chi risponde', 'Le API: come si parlano i sistemi', 'Dove vive il software, e come ci arriva', 'Codice su misura, vibe coding, no-code: tre modi di costruire'],
+    lab: ['Il viaggio di un clic', 'Metti in ordine tutto ciò che succede quando qualcuno preme un pulsante.'],
+    guardiano: ['Capo Bullone', 'Fermo lì. Nessuno sale senza sapere com’è fatto ciò che usa.'],
+  },
+  {
+    nome: 'La Città dei Dati', sotto: 'Il database e il modello dati',
+    impari: ['Leggere uno schema: tabelle, campi, relazioni', 'Sapere dove vanno i documenti e dove i dati che li descrivono', 'Decidere quanto a lungo vive un dato'],
+    lezioni: ['Tabelle, record, campi', 'Le relazioni: come si collegano le cose', 'Dati strutturati e documenti', 'Lo schema è un contratto', 'Il ciclo di vita del dato'],
+    lab: ['Ogni dato a casa sua', 'Assegna ogni informazione alla tabella giusta, una volta sola.'],
+    guardiano: ['Zia Righella', 'Nella mia città ogni cosa ha il suo posto. Vediamo se sai dove abitano i dati.'],
+  },
+  {
+    nome: 'Il Tavolo da Disegno', sotto: 'Progettare lo schema, passo per passo',
+    impari: ['Disegnare uno schema in nove passi, partendo dal lavoro delle persone', 'Scrivere campi, regole e collegamenti senza doppioni', 'Dare un proprietario a ogni dato, e all’AI un posto preciso'],
+    lezioni: ['Il metodo: nove passi, tutti su carta', 'Passo 1: capire il lavoro', 'Passo 2: trovare le entità', 'Passo 3: i campi e i loro tipi', 'Passo 3, seconda parte: le regole dei campi', 'Passo 4: disegnare le relazioni', 'Passo 5: togliere i doppioni', 'Passo 6: aggiungere il tempo', 'Passo 7: aggiungere i proprietari', 'Passo 8: dare un posto all’AI', 'Passo 9: collaudare su carta e consegnare'],
+    lab: ['Collauda lo schema', 'Un’AI ha proposto quattordici scelte: trova quelle sbagliate.'],
+    guardiano: ['Mastro Compasso', 'Prima si disegna, poi si costruisce. Siediti al tavolo e fammi vedere la mano.'],
+  },
+  {
+    nome: 'La Fabbrica del CRM', sotto: 'Cosa deve avere un gestionale serio',
+    impari: ['Elencare i blocchi minimi di un gestionale', 'Distinguere che cosa fa un sistema da quanto regge', 'Scegliere tra comprare, configurare e costruire'],
+    lezioni: ['Cos’è davvero un CRM', 'Pipeline e stati: la pratica come percorso', 'Omnicanale: tutto nella stessa scheda', 'Requisiti funzionali e non funzionali', 'MVP: comprare, configurare o costruire'],
+    lab: ['Il minimo indispensabile', 'Hai tempo per otto cose: scegli quelle senza cui non si parte.'],
+    guardiano: ['Signora Catena', 'La linea parte adesso, e da qui non esce niente di difettoso.'],
+  },
+  {
+    nome: 'Il Laboratorio dell’AI', sotto: 'Come lavora un modello linguistico',
+    impari: ['Spiegare perché l’AI scrive bene anche quando sbaglia', 'Capire come arriva a usare i tuoi documenti', 'Distinguere chat, API e agenti'],
+    lezioni: ['Cos’è un LLM, senza magia', 'Token, contesto, prompt', 'Allucinazioni e controllo umano', 'RAG: dare al modello i documenti giusti al momento giusto', 'Chat, API, agenti e LLM Wiki'],
+    lab: ['Il simulatore di RAG', 'Spegni i permessi e guarda che cosa l’AI racconta a chi non dovrebbe.'],
+    guardiano: ['Professor Forse', 'Io so tutto. Quasi tutto. Be’, lo dico molto bene. Sai riconoscere quando invento?'],
+  },
+  {
+    nome: 'Il Fiume dei Dati', sotto: 'Dove vanno i dati quando usi l’AI',
+    impari: ['Disegnare la mappa di dove passa ogni dato', 'Fare a ogni fornitore le quattro domande giuste', 'Scegliere tra AI in cloud e AI in casa'],
+    lezioni: ['Ogni strumento è una tappa del fiume', 'Chat personale e API con contratto non sono la stessa cosa', 'Residenza dei dati e trasferimenti fuori dall’UE', 'AI in cloud o AI in casa: cosa cambia davvero', 'Come stare al sicuro in cloud'],
+    lab: ['Mappa la catena', 'Segui un dato, tappa per tappa, dalla telefonata al documento inviato.'],
+    guardiano: ['Capitan Corrente', 'Ti porto sull’altra riva. Prima dimmi dove va a finire quest’acqua, goccia per goccia.'],
+  },
+  {
+    nome: 'La Fortezza', sotto: 'Mettere in sicurezza un sistema',
+    impari: ['Usare le parole della sicurezza con chi sviluppa', 'Riconoscere le falle più comuni nei sistemi costruiti in fretta', 'Sapere che cosa fare nei primi dieci minuti di un incidente'],
+    lezioni: ['Riservatezza, integrità, disponibilità', 'Autenticazione: dimostrare chi sei', 'Autorizzazione: cosa puoi vedere', 'Cifratura, segreti e chiavi', 'Backup, registri e incidenti'],
+    lab: ['Ispezione di sicurezza', 'Ti chiedono un parere su un gestionale: trova le porte aperte.'],
+    guardiano: ['Sentinella Chiavistello', 'Alto là! La parola d’ordine non dirmela: è un trucco.'],
+  },
+  {
+    nome: 'Il Tribunale', sotto: 'GDPR e leggi sull’AI',
+    impari: ['Sapere chi risponde di che cosa: titolare, responsabile, interessato', 'Elencare i documenti che devono esistere', 'Distinguere obblighi, buone pratiche e leggende'],
+    lezioni: ['Chi è chi: titolare, responsabile, interessato', 'Perché puoi trattare un dato: basi giuridiche e principi', 'I dati che scottano, e la valutazione d’impatto', 'I documenti che devono esistere', 'Le leggi sull’AI: la legge italiana e l’AI Act', 'Di chi è il sistema: SaaS, licenza o cessione'],
+    lab: ['Obbligo, buona pratica o leggenda?', 'Quattordici frasi che si sentono spesso: mettile al loro posto.'],
+    guardiano: ['Giudice Comma', 'Silenzio in aula! Tu no, tu devi rispondere.'],
+  },
+  {
+    nome: 'L’Archivio Vivente', sotto: 'Come si costruisce la memoria di un’azienda',
+    impari: ['Organizzare il sapere dell’azienda perché persone e AI lo trovino', 'Decidere che cosa ci entra e che cosa no', 'Scrivere le regole che lo tengono in ordine'],
+    lezioni: ['Cos’è un company brain, e cosa non è', 'Il metodo LLM Wiki', 'Obsidian, markdown e collegamenti', 'La struttura: cartelle, note atomiche, hub e indici', 'Tenerlo vivo: inserire, interrogare, controllare'],
+    lab: ['Dove lo metto?', 'Memoria comune o fascicolo protetto? Decidi per ogni elemento.'],
+    guardiano: ['Edera la Bibliotecaria', 'Qui i libri crescono da soli, se qualcuno se ne prende cura. Tu sai farlo?'],
+  },
+  {
+    nome: 'Il Cantiere', sotto: 'Il metodo applicato a un caso completo',
+    impari: ['Seguire i dieci passi nell’ordine giusto', 'Disegnare l’architettura a strati', 'Far lavorare l’AI su una pratica mandando il minimo'],
+    lezioni: ['Passi 1 e 2: inventario e ruoli', 'Passi 3 e 4: valutazione d’impatto e architettura', 'Passi 5 e 6: struttura del brain e modello dei fascicoli', 'Passi 7 e 8: permessi e catena dell’AI', 'Passi 9 e 10: tenuta nel tempo e pilota'],
+    lab: ['La macchina dei segnaposto', 'Guarda che cosa vede il fornitore dell’AI, prima e dopo.'],
+    guardiano: ['Capomastro Betta', 'Casco in testa. Qui si costruisce per davvero, un passo alla volta.'],
+  },
+  {
+    nome: 'La Vetta', sotto: 'Il mestiere del project manager',
+    impari: ['Guidare un progetto con le domande giuste', 'Decidere nelle zone grigie in modo difendibile', 'Stabilire quando un sistema è pronto per i dati veri'],
+    lezioni: ['Il project manager fa le domande', 'Zone grigie e rischio accettato', '«Sicuro abbastanza»: il modello delle minacce', 'La squadra e i costi che non si vedono', 'Il rilascio e la vita dopo'],
+    lab: ['Sei situazioni da decidere', 'Tocca a te: decidi come farebbe chi guida il progetto.'],
+    guardiano: ['L’Eco della Vetta', 'Quassù rispondo sempre con una domanda. E tu, che cosa chiederesti?'],
+  },
+];
+
+// ---------------------------------------------------------------------
+// TESTI della pagina del corso
+// ---------------------------------------------------------------------
+export const T = {
+  seo: {
+    title: 'Corso: dirigere un progetto AI senza programmare | Ovia Academy',
+    desc: `Impara a dirigere un progetto AI anche se non sai programmare: 11 mondi in 3D, il piano del tuo progetto in PDF, attestato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
+  },
+  hero: {
+    et: 'Corso online · circa 6 ore, quando vuoi',
+    h1: ['Impara a dirigere un progetto AI.', 'Anche se non sai programmare.'],
+    lead: 'Undici mondi in 3D, 62 lezioni da pochi minuti e un risultato da portare via: il piano del tuo progetto, pronto da dare a chi lo costruirà.',
+    nota: 'IVA inclusa, un pagamento solo. Hai 14 giorni per ripensarci.',
+    gioca: 'Gioca gratis il primo mondo',
+    qui: 'Gioca qui',
+    quiNota: 'il primo mondo è gratis, senza registrazione',
+  },
+  fatti: [
+    ['11', 'mondi in 3D da attraversare'],
+    ['62', 'lezioni da 3\u2060–\u20605 minuti'],
+    ['11', 'laboratori in cui provi tu'],
+    ['22', 'domande che diventano il tuo Piano'],
+    ['6 ore', 'circa, quando e dove vuoi'],
+  ],
+  perChi: {
+    h: 'Per chi deve decidere, non per chi deve programmare.',
+    p: 'L’AI prepara il lavoro. Che cosa farle fare, con quali dati e chi controlla lo decide una persona. Questo corso è per quella persona.',
+    si: [
+      ['Titolari di studio, associazione o impresa', 'Hai dati riservati e ogni settimana qualcuno ti propone un sistema con l’AI. Vuoi capire quale serve e che cosa chiedere prima di firmare.'],
+      ['Chi si è ritrovato il progetto AI in azienda', 'Non sei un tecnico, ma tocca a te parlare con i fornitori, scegliere e rispondere del risultato.'],
+      ['Chi costruisce con l’AI o con strumenti pronti', 'Metti insieme un’app in un pomeriggio. Vuoi imparare a consegnarne una che regga dati veri.'],
+      ['Studenti e chi sta cambiando lavoro', 'Vuoi imparare la parte del lavoro che resta alle persone: decidere che cosa far fare all’AI, e controllarla.'],
+    ],
+    noH: 'Non fa per te se',
+    no: [
+      'vuoi imparare a scrivere codice: qui impari a guidare chi lo scrive;',
+      'cerchi trucchi per fare domande migliori a una chat: qui si parla di sistemi interi;',
+      'ti serve un titolo riconosciuto o un parere legale sul tuo caso: qui trovi un metodo e un attestato di completamento.',
+    ],
+  },
+  saprai: {
+    h: 'Che cosa saprai fare, già dal giorno dopo.',
+    voci: [
+      ['Leggere un preventivo', 'e vedere che cosa manca: accessi, copie, registri, tempi, costi dopo il lancio.'],
+      ['Disegnare i dati su carta', 'in nove passi, e consegnare a chi costruisce uno schema che si può usare.'],
+      ['Seguire ogni dato', 'dalla prima telefonata al documento inviato: dove sta, chi lo vede, con quale contratto.'],
+      ['Dividere i compiti', 'tra l’AI, che prepara, e le persone, che decidono. E scriverlo.'],
+      ['Fermare un sistema non pronto', 'con 54 domande di sicurezza. Diciassette sono bloccanti: se manca una di quelle, non si parte.'],
+      ['Parlare con chi sviluppa', 'e con chi segue la privacy: oltre 160 parole spiegate e le 20 domande da fare sempre.'],
+    ],
+  },
+  come: {
+    h: 'Come funziona',
+    p: 'Quattro cose, sempre nello stesso ordine. Le tappe sono corte: si fanno anche in pausa.',
+    passi: [
+      ['Giochi', 'Muovi Pallino nel mondo 3D, con la tastiera o con il dito. Ogni tappa è una lezione breve, con un disegno e un esempio. Se preferisci, la ascolti.'],
+      ['Fai il tuo progetto', 'Lungo la strada trovi 22 domande sul tuo lavoro. Rispondi con parole tue: le risposte restano salvate.'],
+      ['Superi i guardiani', 'Alla fine di ogni mondo un guardiano ti fa cinque domande. Ogni risposta giusta rompe uno scudo. Se sbagli trovi il perché, e riprovi.'],
+      ['Porti a casa due cose', 'Il Piano del tuo progetto in PDF e un attestato con il tuo nome e un codice che chiunque può controllare.'],
+    ],
+  },
+  scene: {
+    invito: ['Lezione 2', 'Client e server: chi chiede e chi risponde'],
+    domanda: { n: 6, q: 'Quali ruoli esistono, e che cosa può vedere e fare ognuno?', r: 'Gli operatori vedono le pratiche della loro sede. Marta vede tutto e assegna' },
+    guardiano: { n: 3, chi: 'Capo Bullone', q: 'Scegli la regione «Europa» per l’hosting. Che cosa hai deciso?' },
+  },
+  guardiani: { h: 'Undici guardiani. Nessuno passa senza rispondere.' },
+  programma: {
+    h: 'Il programma: undici mondi, in fila.',
+    p: 'Si parte da com’è fatto un software e si arriva a dire «è pronto», oppure «non ancora», con le ragioni scritte. Apri un mondo per vedere che cosa c’è dentro.',
+  },
+  piano: {
+    h: 'Esci con il piano del tuo progetto.',
+    p: [
+      'Un corso finisce. Un piano si usa il giorno dopo.',
+      'Le 22 risposte che dai lungo la strada diventano un documento ordinato: che cosa deve fare il sistema, su quali dati, chi lo usa, dove si ferma l’AI, quali controlli servono prima di partire.',
+      'Lo scarichi in PDF e lo dai a chi lo costruirà: il tuo sviluppatore, un’agenzia, un fornitore. Anche a noi, se vuoi: è il miglior punto di partenza per un Process Check.',
+    ],
+    nota: 'Nell’esempio vedi Terraferma, un’associazione inventata per il corso: aiuta famiglie e piccole imprese sommerse dai debiti. Ti accompagna in ogni domanda, così non parti mai dal foglio bianco.',
+    doc: {
+      et: 'Piano di progetto', nome: 'Terraferma', sotto: 'Associazione inventata · sedi di Verona e Bari · 12 persone', tag: 'Esempio',
+      righe: [
+        ['L’idea in una frase', 'Per sapere a che punto è una pratica bisogna chiedere a tre colleghi. Vogliamo che chi la segue lo sappia in trenta secondi.'],
+        ['Chi vede che cosa', 'Gli operatori vedono le pratiche della loro sede. Marta, la coordinatrice, vede tutto e assegna. La segreteria vede le scadenze, non i dati sulla salute.'],
+        ['Che cosa fa l’AI', 'Riassume le telefonate, ricava i dati dai documenti e scrive le bozze delle lettere.'],
+        ['Dove si ferma', 'Non invia, non cancella e non firma nulla. Ogni bozza la corregge e la approva una persona.', 'me'],
+        ['Chi tocca i dati', 'Cinque fornitori, ognuno con il suo accordo scritto. Finché ne manca uno, non si parte.'],
+        ['La prima prova', 'Solo la sede di Verona, otto pratiche, quattro settimane. Se una delle tre misure non passa, Bari aspetta.'],
+      ],
+    },
+  },
+  compreso: {
+    h: 'Che cosa è compreso',
+    voci: [
+      ['62 lezioni in 11 mondi', 'Brevi, illustrate, con un esempio concreto ciascuna.'],
+      ['«Ascolta»', 'Ogni lezione si può ascoltare, con la voce del tuo dispositivo.'],
+      ['11 laboratori', 'Ordini, scegli, ispezioni, smisti. Si impara provando.'],
+      ['11 prove dei guardiani', '55 domande in tutto, con la spiegazione di ogni risposta.'],
+      ['Il tuo progetto', '22 domande che diventano il Piano di progetto in PDF.'],
+      ['Verifica di sicurezza', '54 domande per capire se un sistema regge, 17 bloccanti.'],
+      ['Le 20 domande del project manager', 'Da tenere davanti a ogni riunione.'],
+      ['Glossario', 'Oltre 160 termini spiegati con parole normali, a un clic da ogni lezione.'],
+      ['Attestato di completamento', 'Con il tuo nome, un codice e una pagina pubblica di verifica.'],
+      ['Accesso senza scadenza', 'Computer, tablet e telefono. Riprendi sempre da dove eri.'],
+    ],
+  },
+  docente: {
+    h: 'Chi lo insegna',
+    nome: 'Luca Lorenzo', ruolo: 'Fondatore e CEO di Ovia',
+    p: [
+      'Luca ha fondato L3 Innovation, a Olbia, e ha seguito da vicino lo sviluppo dei software per il sovraindebitamento, che hanno gestito oltre 15.000 pratiche. Pratiche lunghe, dati delicatissimi e, dall’altra parte, persone in un momento difficile: lì un errore costa caro.',
+      'Oggi guida Ovia con un’idea semplice: partire dal lavoro reale delle persone, mettere la sicurezza dei dati al primo posto e usare l’AI solo dove produce un risultato. È lo stesso ordine in cui è costruito il corso.',
+    ],
+    cit: 'Non vendiamo intelligenza artificiale. Togliamo dal lavoro delle persone tutto ciò che non richiede una persona.',
+    link: 'La storia di Ovia',
+  },
+  prezzo: {
+    h: 'Quanto costa',
+    p: 'Poco, di proposito: vogliamo che lo facciano in tanti. Il prezzo è uno, è scritto qui e vale per tutti.',
+    uno: {
+      h: 'Per te', sotto: 'IVA inclusa, una volta sola',
+      voci: ['Tutto il corso, senza livelli a pagamento', 'Il Piano del tuo progetto in PDF', 'L’attestato con il codice di verifica', 'Computer, tablet e telefono, con i progressi salvati', `Accesso senza scadenza, garantito per almeno ${GARANZIA_MESI} mesi`, `Rimborso completo entro ${RECESSO_GIORNI} giorni`],
+      cta: 'Iscriviti',
+    },
+    team: {
+      h: 'Per il tuo gruppo', sotto: 'Studio, azienda, associazione, classe',
+      p: 'Compri i posti una volta e ricevi un codice. Ognuno crea il suo account, attiva il suo posto e ha progressi, Piano e attestato suoi.',
+      etichetta: 'Quante persone?', cta: 'Acquista i posti',
+      oltre: 'Più di 50 persone? Scrivici.',
+    },
+  },
+  recesso: {
+    h: 'Quattordici giorni per cambiare idea.',
+    p: 'Se il corso non fa per te, entro 14 giorni dall’acquisto riavrai tutto quello che hai pagato. Non chiediamo spiegazioni e vale anche se hai già cominciato. Si fa da soli, in un minuto, senza scrivere a nessuno.',
+    btn: 'Recedi dal contratto qui',
+  },
+  attestato: {
+    h: 'L’attestato, detto com’è.',
+    p: 'Lo ricevi quando hai completato tutte le tappe e superato gli undici guardiani.',
+    si: ['Dice che hai completato il corso, con nome, data e codice', 'Chi lo riceve controlla il codice su una pagina pubblica', 'Puoi metterlo nel curriculum o su LinkedIn'],
+    no: ['Non è un titolo di studio', 'Non è una certificazione professionale né un’abilitazione'],
+  },
+  fine: {
+    h: 'Il primo mondo è gratis. Comincia da lì.',
+    p: 'Cinque lezioni, un laboratorio, un guardiano. Se ti piace come si impara qui dentro, gli altri dieci mondi costano ' + `${PREZZI.fasce[0].euro} €. Se non ti piace, non hai speso niente.`,
+  },
+};
+
+// Domande frequenti: **grassetto** e [testo](/percorso) come nel resto del sito.
+export const FAQ_CORSO = [
+  ['Serve saper programmare?', 'No. Nel corso non si scrive una riga di codice. Impari come è fatto un sistema, che cosa chiedere a chi lo costruisce e come controllare il risultato. Ogni parola tecnica è spiegata la prima volta che compare e resta nel glossario.'],
+  ['Quanto dura?', 'Circa 6 ore in tutto, a tappe da 3–5 minuti. Non ci sono orari né scadenze: puoi farne una al giorno o finirlo in un fine settimana. I progressi si salvano da soli.'],
+  ['Funziona dal telefono?', 'Sì: telefono, tablet e computer. Sul telefono muovi Pallino con il dito, al computer con la tastiera. Inizi su un dispositivo e riprendi su un altro. Se il tuo non regge il 3D, c’è la versione a mappa con le stesse lezioni.'],
+  ['Posso provarlo prima di pagare?', 'Sì. Il primo mondo, «Il Campo Base», è gratis e senza registrazione: 5 lezioni, un laboratorio e il primo guardiano. [Giocalo adesso](/academy/prova/).'],
+  ['Devo avere già un progetto in mente?', 'No. Se ce l’hai, esci con il suo Piano. Se non ce l’hai, segui il caso guida: Terraferma, un’associazione inventata con problemi molto reali. Potrai tornare e rispondere quando il progetto arriva.'],
+  ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato. Non devi spiegare perché. Con il recesso si chiudono l’accesso e l’eventuale attestato.'],
+  ['Quando scade l’accesso?', 'Non scade. Lo garantiamo per almeno 24 mesi dall’acquisto. Se un giorno dovessimo chiudere il corso, ti avvisiamo 90 giorni prima, così hai il tempo di finirlo e di scaricare Piano e attestato.'],
+  ['Posso comprarlo per i miei collaboratori, o regalarlo?', 'Sì. Quando acquisti più posti ricevi un codice da girare a chi vuoi: ognuno crea il proprio account e attiva il suo posto. ' + `Da ${PREZZI.fasce[1].da} posti costa ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Per regalarne uno solo, quando acquisti spunta «È un regalo»: ricevi un codice da consegnare a chi vuoi tu.`],
+  ['Ricevo la fattura?', 'Se acquisti con partita IVA inserisci i dati al momento del pagamento e la ricevi da L3 Innovation S.r.l., la società che gestisce Ovia. In ogni caso ti arriva per email la conferma dell’ordine.'],
+  ['Come si paga?', 'Online, su una pagina protetta di Stripe: i metodi disponibili li vedi lì. I dati della tua carta non passano da noi. È un pagamento unico: nessun abbonamento, nessun rinnovo.'],
+  ['L’attestato vale come titolo?', 'No, ed è giusto dirlo prima. È un attestato di completamento: dice che hai fatto tutto il percorso e superato le prove, e chiunque può controllarlo con il codice. Non è un titolo di studio, non è una certificazione professionale e non abilita a nessuna professione.'],
+  ['È una consulenza legale?', 'No. Il corso spiega in parole semplici le regole su dati e AI e ti insegna quali domande portare a chi se ne occupa. Per decidere sul tuo caso serve un avvocato o chi segue la privacy per te.'],
+  ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, attestato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Ti chiediamo solo di non scriverci dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
+  ['Se cambia una legge, il corso si aggiorna?', 'Quando correggiamo una lezione la trovi aggiornata nel tuo corso, senza pagare altro. Le fonti ufficiali sono elencate nel corso, con il link: puoi controllare da te.'],
+];
+
+// ---------------------------------------------------------------------
+// TESTI dell'hub /academy/
+// ---------------------------------------------------------------------
+export const T_HUB = {
+  seo: {
+    title: 'Ovia Academy: i corsi per chi dirige l’AI | Ovia',
+    desc: 'Ovia Academy: corsi online per chi deve decidere che cosa far fare all’AI, e risponderne. Si giocano e si fanno sul proprio progetto. Il primo mondo è gratis.',
+  },
+  hero: {
+    et: 'Ovia Academy',
+    h1: ['L’AI è lo strumento.', 'Qui impari a dirigerla.'],
+    lead: 'La scuola di Ovia per chi deve decidere che cosa far fare all’AI, e risponderne. Si gioca, si lavora sul proprio progetto, si finisce con qualcosa in mano. Senza scrivere codice.',
+  },
+  corso: {
+    et: 'Il primo corso',
+    p: 'Impara a dirigere un progetto AI. Anche se non sai programmare. Undici mondi in 3D, un guardiano alla fine di ognuno e il piano del tuo progetto in PDF.',
+    cta: 'Scopri il corso',
+  },
+  come: {
+    h: 'Come sono fatti i corsi di Ovia',
+    voci: [
+      ['Si giocano', 'Ogni argomento è un mondo da attraversare. Una tappa dura dai 3 ai 5 minuti: si fa anche in pausa.'],
+      ['Si fanno sul tuo lavoro', 'Mentre impari rispondi a domande sul tuo progetto. Alla fine hai un documento da usare, non solo appunti.'],
+      ['Si controllano', 'Prove alla fine di ogni mondo e un attestato con un codice che chiunque può verificare.'],
+      ['Restano tuoi', 'Paghi una volta. L’accesso non scade e riprendi da dove eri, da qualsiasi dispositivo.'],
+    ],
+  },
+  team: {
+    h: 'Per lo studio, l’azienda, la classe.',
+    p: 'Un progetto AI funziona se chi lo usa sa che cosa sta usando. Compri i posti una volta, ricevi un codice e lo giri a chi vuoi: ognuno ha i suoi progressi, il suo Piano e il suo attestato.',
+    cta: 'Calcola il prezzo per il tuo gruppo',
+  },
+  prossimi: {
+    h: 'Altri corsi sono in preparazione.',
+    p: 'Li decidiamo ascoltando chi ha fatto il primo. C’è un argomento che ti servirebbe? Scrivici due righe: leggiamo tutto.',
+    cta: 'Dicci che corso vorresti',
+  },
+  dopo: {
+    h: 'E dopo il corso?',
+    p: 'Chi impara sa che cosa chiedere. Da lì hai due strade, e puoi anche fermarti qui.',
+    voci: [
+      ['Usi uno strumento pronto', 'I sistemi Ovia già costruiti, da configurare sul tuo studio.', '/servizi/', 'Vedi gli strumenti'],
+      ['Te lo fai costruire', 'Porti il Piano di progetto al Process Check e si parte da lì.', '/#prossimo-passo', 'Prenota il Process Check'],
+    ],
+  },
+};
+
+// Blocco in homepage (solo italiano)
+export const T_HOME = {
+  et: 'Ovia Academy',
+  h: 'Prima di farti costruire un sistema, impara a dirigerlo.',
+  p: 'Il corso di Ovia per chi deve dirigere un progetto AI senza saper programmare. Si gioca: undici mondi in 3D, e alla fine hai in mano il piano del tuo progetto.',
+  cta: 'Scopri il corso',
+  prova: 'Gioca gratis',
+};

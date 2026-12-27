@@ -5,6 +5,7 @@ import { SITE, prodottiIn, urlOf } from '../../data/prodotti.mjs';
 import { UI, pathFor, enPath } from './i18n.mjs';
 import { LOGO_SVG } from './logo.mjs';
 import { MODI, STRUMENTI, SUITE, ACADEMY } from '../../data/modi.mjs';
+import { CORSO } from '../../data/academy.mjs';
 
 export const esc = s => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -82,7 +83,7 @@ export function header(current = '', lang = 'it', alt, { cta } = {}) {
   <button type="button" class="ov-burger" aria-label="${u.nav.menu}" aria-expanded="false">Menu</button>
   </div>
   <nav class="ov-nav" aria-label="${u.nav.main}">
-    <a href="${ACADEMY}"${qui('academy')}>${esc(impara)}</a>
+    <a href="${ACADEMY}"${qui('academy')}>Academy</a>
     ${tendina(usa, usaV, inUsa)}
     ${tendina(costruire, `${costruireV}<a class="tutti" href="${P('/servizi/')}">${u.nav.allServices}</a>`, inCostruire)}
     <a href="${P('/chi-siamo.html')}"${qui('chi-siamo')}>${u.nav.about}</a>
@@ -106,9 +107,9 @@ export function piede(lang = 'it') {
         <p style="margin-top:12px">${esc(u.positioning)} ${esc(f.about)}</p>
         <p style="margin-top:14px"><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://www.linkedin.com/company/oviaitalia" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
-      <div><p class="ft-h">${esc(impara)}</p>${a(ACADEMY, 'Ovia Academy')}<p class="ft-h ft-2">${esc(usa)}</p>${STRUMENTI[lang].map(x => a(x.href, x.nome)).join('')}${SUITE.map(([n, h]) => a(h, n)).join('')}</div>
+      <div><p class="ft-h">${esc(impara)}</p>${a(ACADEMY, 'Ovia Academy')}${a(CORSO.path, CORSO.titolo)}${a(CORSO.prova, f.freeWorld)}<p class="ft-h ft-2">${esc(usa)}</p>${STRUMENTI[lang].map(x => a(x.href, x.nome)).join('')}${SUITE.map(([n, h]) => a(h, n)).join('')}</div>
       <div><p class="ft-h">${esc(costruire)}</p>${a(P('/servizi/'), f.all)}${prodottiIn(lang).filter(p => p.id !== 'inbox').map(p => a(urlIn(lang, p.id), p.name)).join('')}${a(P('/siti-studi-professionali.html'), f.sitiStudi)}${a(P('/siti-attivita-locali.html'), f.sitiLocali)}</div>
-      <div><p class="ft-h">${f.ovia}</p>${a(P('/chi-siamo.html'), f.aboutUs)}${a(home + '#metodo', f.method)}${a(home + '#sicurezza', f.security)}${a(P('/blog/'), f.blog)}${a(P('/faq.html'), f.faq)}${a(P('/blog/feed.xml'), f.rss)}<p class="ft-h ft-2">${f.legal}</p>${a(P('/privacy.html'), f.privacy)}${a(P('/cookie.html'), f.cookie)}${a(P('/termini.html'), f.terms)}</div>
+      <div><p class="ft-h">${f.ovia}</p>${a(P('/chi-siamo.html'), f.aboutUs)}${a(home + '#metodo', f.method)}${a(home + '#sicurezza', f.security)}${a(P('/blog/'), f.blog)}${a(P('/faq.html'), f.faq)}${a(P('/blog/feed.xml'), f.rss)}<p class="ft-h ft-2">${f.legal}</p>${a(P('/privacy.html'), f.privacy)}${a(P('/cookie.html'), f.cookie)}${a(P('/termini.html'), f.terms)}${a(ACADEMY + 'condizioni.html', f.courseTerms)}</div>
     </div>
     <p class="legal">${esc(SITE.legal)} · © Ovia ${new Date().getFullYear()}</p>
   </div>

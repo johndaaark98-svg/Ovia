@@ -7,6 +7,7 @@
 // the build prints a warning for every Italian sentence left untranslated.
 // =====================================================================
 
+import { PRIVACY_ACADEMY, TERMINI_ACADEMY } from './academy-legali.mjs';
 const COMUNI = [
   ['Fai costruire', 'Have it built'],
   ['Siti per studi professionali', 'Websites for professional firms'],
@@ -375,7 +376,7 @@ const LEGALE_COMUNE = [
 export const PRIVACY = {
   note: 'English translation provided for convenience. In case of discrepancy, the Italian version prevails.',
   text: [
-    ...COMUNI, ...LEGALE_COMUNE,
+    ...COMUNI, ...LEGALE_COMUNE, ...PRIVACY_ACADEMY,
     ['Informativa sulla privacy di Ovia (L3 Innovation Srl): come trattiamo i dati raccolti tramite il sito, il modulo di richiesta demo e l\'assistente virtuale.', 'Ovia (L3 Innovation Srl) privacy policy: how we process data collected through the website, the demo request form and the virtual assistant.'],
     ['La presente informativa descrive le modalità di trattamento dei dati personali degli utenti che consultano il sito', 'This policy describes how we process the personal data of users who visit the website'],
     ['(di seguito, il "Sito") e che utilizzano i servizi in esso disponibili, in conformità al Regolamento (UE) 2016/679 ("GDPR") e alla normativa italiana applicabile.', '(the “Site”) and use the services available on it, in accordance with Regulation (EU) 2016/679 (“GDPR”) and applicable Italian law.'],
@@ -479,7 +480,7 @@ export const COOKIE = {
 export const TERMINI = {
   note: PRIVACY.note,
   text: [
-    ...COMUNI, ...LEGALE_COMUNE,
+    ...COMUNI, ...LEGALE_COMUNE, ...TERMINI_ACADEMY,
     ['Termini di Servizio | Ovia', 'Terms of Service | Ovia'],
     ['Termini di Servizio', 'Terms of Service'],
     ['Termini e condizioni d\'uso del sito oviaitalia.it di Ovia (L3 Innovation Srl).', 'Terms and conditions of use of oviaitalia.it by Ovia (L3 Innovation Srl).'],

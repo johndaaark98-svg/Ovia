@@ -9,6 +9,7 @@ import { buildEnStatic } from './build-en-static.mjs';
 import { buildFaq } from './build-faq.mjs';
 import { buildChiSiamo } from './build-chi-siamo.mjs';
 import { buildHome } from './build-home.mjs';
+import { buildAcademy, ACADEMY_PAGINE, academyLlms } from './build-academy.mjs';
 import { FAQ } from '../data/faq.mjs';
 import { ACADEMY, SONAR } from '../data/modi.mjs';
 import { A_MANO, conTestata } from './lib/testate.mjs';
@@ -60,6 +61,7 @@ export async function buildTutto({ log = console.log } = {}) {
   buildFaq();
   buildChiSiamo();
   buildHome();
+  buildAcademy({ log });
   mettiTestate();
   await buildEnStatic(); // homepage, landing e pagine legali in inglese (da index.html & co.)
   const articoli = caricaArticoli();
@@ -74,11 +76,11 @@ export async function buildTutto({ log = console.log } = {}) {
   writeFileSync(ROOT + 'en/blog/index.html', renderIndice(en, 'en'));
   writeFileSync(ROOT + 'en/blog/feed.xml', renderFeed(en, 'en'));
 
-  const SOLO_IT = ['/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html']; // pagine senza versione inglese
+  const SOLO_IT = ['/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html', ...ACADEMY_PAGINE]; // pagine senza versione inglese
   const LEGALI = ['/privacy.html', '/cookie.html', '/termini.html']; // indicizzate anche loro (scelta di Luca, ott 2026)
-  const statiche = ['/', '/servizi/', '/chi-siamo.html', '/faq.html', ...PRODOTTI.map(p => urlOf(p.id)), '/siti-studi-professionali.html', '/siti-attivita-locali.html', '/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html', '/blog/', ...LEGALI];
+  const statiche = ['/', '/servizi/', '/chi-siamo.html', '/faq.html', ...PRODOTTI.map(p => urlOf(p.id)), '/siti-studi-professionali.html', '/siti-attivita-locali.html', '/pacchetti.html', '/sovraindebitamento.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html', ...ACADEMY_PAGINE, '/blog/', ...LEGALI];
   const PROD = ['/sovraindebitamento.html', '/pacchetti.html', '/circolarizzazione.html', '/piano.html', '/esecuzione.html', '/sonar.html'];
-  const pr = p => p === '/' ? '1.0' : PROD.includes(p) ? '0.9' : p.startsWith('/servizi') ? '0.9' : LEGALI.includes(p) ? '0.2' : '0.8';
+  const pr = p => p === '/' ? '1.0' : p.endsWith('/condizioni.html') ? '0.2' : ACADEMY_PAGINE.includes(p) ? '0.9' : PROD.includes(p) ? '0.9' : p.startsWith('/servizi') ? '0.9' : LEGALI.includes(p) ? '0.2' : '0.8';
   const cf = p => p === '/blog/' ? 'daily' : LEGALI.includes(p) ? 'yearly' : 'monthly';
   const urls = [
     ...statiche.flatMap(p => SOLO_IT.includes(p) ? [{ loc: p, pr: pr(p), cf: cf(p), alt: null }] : [
@@ -101,9 +103,11 @@ ${urls.map(u => `  <url><loc>${SITE.url}${u.loc}</loc>${u.lm ? `<lastmod>${u.lm}
 > Ovia (L3 Innovation Srl) progetta sistemi con l'intelligenza artificiale che preparano il lavoro ripetitivo (email, documenti, chiamate, scadenze) e si fermano ad aspettare una persona prima di ogni passo che conta: è il significato del pallino blu del logo, «in attesa». Per studi professionali (commercialisti, avvocati, consulenti del lavoro) e imprese italiane. ${SITE.positioning}
 
 ## Tre modi di lavorare con Ovia
-- Impara: [Ovia Academy](${SITE.url}${ACADEMY}), corso pratico per imparare a dirigere un progetto AI, anche senza saper programmare. Da 29 €, una volta sola.
+- Impara: [Ovia Academy](${SITE.url}${ACADEMY}), corso pratico per imparare a dirigere un progetto AI, anche senza saper programmare. 29 €, una volta sola.
 - Usa: strumenti già pronti, da configurare sullo studio: [Ovia Inbox](${SITE.url}/servizi/inbox.html), [Ovia Sonar](${SITE.url}${SONAR}), [suite per il sovraindebitamento](${SITE.url}/sovraindebitamento.html).
 - Fai costruire: un [sistema su misura](${SITE.url}/servizi/). Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale, senza impegno.
+
+${academyLlms()}
 
 ## Usa: strumenti già pronti
 - [Ovia Inbox](${SITE.url}/servizi/inbox.html): ${PRODOTTI.find(p => p.id === 'inbox').pitch}

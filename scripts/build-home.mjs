@@ -13,6 +13,7 @@ import { bloccoHome } from './build-faq.mjs';
 import { inboxHome } from './lib/inbox-blocco.mjs';
 import { modiHome, modoTag, conPallino } from './lib/modi-blocco.mjs';
 import { MODI, SONAR } from '../data/modi.mjs';
+import { academyHome, academyCss } from './lib/academy-blocco.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ALT = { it: '/', en: '/en/' };
@@ -346,7 +347,7 @@ function pagina(lang) {
   const card = ([k, title, m], i) => `<li class="hx-card${i === 0 ? ' is-top' : ''}" style="--i:${i}"${i ? ' aria-hidden="true"' : ''}><span class="k">${esc(k)}</span><strong>${esc(title)}</strong><span class="m">${esc(m)}</span><em class="st">${esc(t.qPending)}</em></li>`;
 
   const extra = `<meta name="twitter:title" content="${esc(t.title)}">
-<meta name="twitter:description" content="${esc(t.desc)}">`;
+<meta name="twitter:description" content="${esc(t.desc)}">${academyCss(lang)}`;
 
   return head({ title: t.title, description: t.desc, path: '/', lang, alt: ALT, jsonld, extra }) + header('home', lang, ALT) + `
 <main class="hx-home">
@@ -391,6 +392,8 @@ function pagina(lang) {
       </div>
     </div>
   </section>
+
+  ${academyHome(lang)}
 
   <div id="usa">
   ${inboxHome(lang)}
