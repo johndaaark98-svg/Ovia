@@ -172,7 +172,7 @@ function pagina(lang) {
   return head({ title: t.title, description: t.desc, path: '/chi-siamo.html', lang, alt: ALT, type: 'website', jsonld, extra: CSS }) + header('chi-siamo', lang, ALT) + `
 <main>
   <div class="ov-wrap">
-    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span>${t.crumb}</nav>
+    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span aria-hidden="true">/</span>${t.crumb}</nav>
     <div class="cs-hero">
       <section class="bl-hero">
         <p class="ov-eyebrow">${t.ey}</p>

@@ -8,6 +8,9 @@
 // =====================================================================
 
 const COMUNI = [
+  ['Fai costruire', 'Have it built'],
+  ['Siti per studi professionali', 'Websites for professional firms'],
+  ['Siti per attività locali', 'Websites for local businesses'],
   ['Qui decidi tu', 'This is where you decide'],
   ['In attesa della tua richiesta', 'Waiting for your request'],
   ['Hanno gia scelto Ovia', 'They already chose Ovia'],
@@ -221,7 +224,7 @@ export const SITI_STUDI = {
     ['10 link blu da scorrere', '10 blue links to scroll through'],
     ['L\'utente confronta per giorni', 'Users compare for days'],
     ['Vince chi e primo o chi paga piu ads', 'Whoever ranks first or pays for more ads wins'],
-    ['Oggi &middot; AI search', 'Today &middot; AI search'],
+    ['Oggi &middot; Risposta dell\'AI', 'Today &middot; AI answer'],
     ['Pochi nomi, già spiegati', 'A few names, already explained'],
     ['Decisione molto piu rapida', 'Much faster decisions'],
     ['Vince chi e costruito per essere scelto dall\'AI', 'Whoever is built to be chosen by AI wins'],
@@ -306,7 +309,7 @@ export const SITI_LOCALI = {
     ['Qui decidi tu', 'This is where you decide'],
     ['In attesa della tua richiesta', 'Waiting for your request'],
     ...SITI_STUDI.text.filter(([it]) => [
-      'Hanno gia scelto Ovia', 'Privacy Policy', 'Cookie Policy', 'Siti web', 'Ieri Google. Oggi l\'intelligenza artificiale.', 'Fino a ieri un cliente ti cercava su Google e scorreva una lista di 10 risultati.', 'Bastava esserci.', 'consiglia pochi nomi.', 'Se non sei tra quelli, non ti vedono.', 'Le persone si fidano dell\'assistente con cui parlano. La domanda non e se adeguarti, ma quando.', 'fino a 8 volte in piu la conversione di un cliente consigliato dall\'AI rispetto a una ricerca Google.', '3 giorni', 'il tempo medio di decisione con l\'AI, contro gli 8 giorni di una ricerca su Google.', 'Richiedi la tua demo gratuita &rarr;', 'Ieri &middot; Google', '10 link blu da scorrere', 'L\'utente confronta per giorni', 'Vince chi e primo o chi paga piu ads', 'Oggi &middot; AI search', 'Pochi nomi, già spiegati', 'Decisione molto piu rapida', 'Vince chi e costruito per essere scelto dall\'AI', 'Cosa include', 'Presenza su Google per la tua zona, con i dati per misurarla', 'Cura mensile del sito: aggiornamenti, modifiche e controllo', 'Come funziona', 'Domande frequenti', 'Quanto costa?', 'Perche non basta piu essere su Google?', 'Cosa fate per farmi trovare dalle intelligenze artificiali?', 'Guarda il tuo sito prima di decidere.', 'Tipo di attività *', 'Acconsento al trattamento dei miei dati per essere ricontattato riguardo alla demo, secondo l\'informativa sulla privacy.', 'Richiesta ricevuta!', 'Ti prepariamo la demo e ti contattiamo entro 48 ore via email e telefono.', 'Soluzioni AI', 'Nome dell\'attività / azienda *', 'Telefono *', 'Note (facoltativo): raccontaci in due righe cosa ti serve', 'Studi professionali', 'Attività locali',
+      'Hanno gia scelto Ovia', 'Privacy Policy', 'Cookie Policy', 'Siti web', 'Ieri Google. Oggi l\'intelligenza artificiale.', 'Fino a ieri un cliente ti cercava su Google e scorreva una lista di 10 risultati.', 'Bastava esserci.', 'consiglia pochi nomi.', 'Se non sei tra quelli, non ti vedono.', 'Le persone si fidano dell\'assistente con cui parlano. La domanda non e se adeguarti, ma quando.', 'fino a 8 volte in piu la conversione di un cliente consigliato dall\'AI rispetto a una ricerca Google.', '3 giorni', 'il tempo medio di decisione con l\'AI, contro gli 8 giorni di una ricerca su Google.', 'Richiedi la tua demo gratuita &rarr;', 'Ieri &middot; Google', '10 link blu da scorrere', 'L\'utente confronta per giorni', 'Vince chi e primo o chi paga piu ads', 'Oggi &middot; Risposta dell\'AI', 'Pochi nomi, già spiegati', 'Decisione molto piu rapida', 'Vince chi e costruito per essere scelto dall\'AI', 'Cosa include', 'Presenza su Google per la tua zona, con i dati per misurarla', 'Cura mensile del sito: aggiornamenti, modifiche e controllo', 'Come funziona', 'Domande frequenti', 'Quanto costa?', 'Perche non basta piu essere su Google?', 'Cosa fate per farmi trovare dalle intelligenze artificiali?', 'Guarda il tuo sito prima di decidere.', 'Tipo di attività *', 'Acconsento al trattamento dei miei dati per essere ricontattato riguardo alla demo, secondo l\'informativa sulla privacy.', 'Richiesta ricevuta!', 'Ti prepariamo la demo e ti contattiamo entro 48 ore via email e telefono.', 'Soluzioni AI', 'Nome dell\'attività / azienda *', 'Telefono *', 'Note (facoltativo): raccontaci in due righe cosa ti serve', 'Studi professionali', 'Attività locali',
     ].includes(it)),
     ['Siti web per attività locali che portano clienti | Ovia', 'Websites for local businesses that bring in customers | Ovia'],
     ['Siti per ristoranti e attività locali: prenotazione online, assistente che risponde, presenza su Google e nelle risposte dell\'AI. Demo gratuita prima di decidere.', 'Websites for restaurants and local businesses: online booking, an assistant that answers, presence on Google and in AI answers. A free demo before you decide.'],

@@ -132,8 +132,10 @@
       var v = {};
       inputs.forEach(function (i) {
         v[i.name] = parseFloat(i.value);
-        var o = root.querySelector('output[for="' + i.id + '"]');
-        if (o) o.textContent = (i.getAttribute('data-prefix') || '') + num(parseFloat(i.value), 2) + (i.getAttribute('data-suffix') || '');
+        i.style.setProperty('--v', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
+        var o = root.querySelector('output[for="' + i.id + '"]'), t = (i.getAttribute('data-prefix') || '') + num(parseFloat(i.value), 2) + (i.getAttribute('data-suffix') || '');
+        if (o) o.textContent = t;
+        i.setAttribute('aria-valuetext', t);
       });
       var rows = fn(v), html = '';
       rows.forEach(function (r) { html += '<div class="row' + (r[2] ? ' hero' : '') + '"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>'; });
@@ -148,14 +150,24 @@
   if (list) {
     var cards = [].slice.call(list.querySelectorAll('[data-cat]')), fBtns = document.querySelectorAll('.bl-filters button'), q = document.querySelector('.bl-search'), empty = document.querySelector('.bl-empty');
     var cat = 'tutti';
+    // all'inizio i primi 13 (uno grande e quattro righe da tre): gli altri con un tocco, oppure cercando e filtrando
+    var primi = 13, tutti = cards.length <= primi, altri = null;
+    if (!tutti) {
+      altri = document.createElement('button'); altri.type = 'button'; altri.className = 'ov-btn-ghost bl-altri';
+      altri.textContent = (document.documentElement.lang || 'it').slice(0, 2) === 'en' ? 'Show all ' + cards.length + ' articles' : 'Mostra tutti i ' + cards.length + ' articoli';
+      list.parentNode.insertBefore(altri, list.nextSibling);
+      altri.addEventListener('click', function () { tutti = true; apply(); cards[primi].focus({ preventScroll: true }); });
+    }
     var apply = function () {
-      var term = (q && q.value || '').trim().toLowerCase(), shown = 0;
-      cards.forEach(function (c) {
+      var term = (q && q.value || '').trim().toLowerCase(), shown = 0, corto = !tutti && cat === 'tutti' && !term;
+      cards.forEach(function (c, i) {
         var ok = (cat === 'tutti' || c.getAttribute('data-cat') === cat) && (!term || c.getAttribute('data-search').indexOf(term) > -1);
-        c.style.display = ok ? '' : 'none'; if (ok) shown++;
+        c.style.display = ok && !(corto && i >= primi) ? '' : 'none'; if (ok) shown++;
       });
+      if (altri) altri.style.display = corto ? '' : 'none';
       if (empty) empty.style.display = shown ? 'none' : 'block';
     };
+    apply();
     fBtns.forEach(function (b) { b.addEventListener('click', function () { cat = b.getAttribute('data-f'); fBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); apply(); }); });
     if (q) q.addEventListener('input', apply);
     var pre = new URLSearchParams(location.search).get('c');

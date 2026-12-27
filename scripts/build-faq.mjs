@@ -42,7 +42,7 @@ function pagina(lang) {
   const jsonld = [faqJsonLd(faq), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: u.home, item: SITE.url + P('/') }, { '@type': 'ListItem', position: 2, name: t.crumb, item: SITE.url + P('/faq.html') }] }];
   return head({ title: t.title, description: t.desc, path: '/faq.html', lang, alt, jsonld }) + header('faq', lang, alt) + `
 <main><div class="ov-narrow">
-  <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span>${t.crumb}</nav>
+  <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span aria-hidden="true">/</span>${t.crumb}</nav>
   <section class="bl-hero">
     <p class="ov-eyebrow">${t.ey}</p>
     <h1>${t.h1}</h1>

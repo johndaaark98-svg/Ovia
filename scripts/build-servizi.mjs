@@ -88,7 +88,7 @@ function page(p, s, lang) {
   return head({ title: s.metaTitle, description: s.metaDesc, path: itP, lang, alt, jsonld }) + header(p.id, lang, alt) + `
 <main>
   <div class="ov-wrap">
-    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span>${p.id === 'inbox' ? `<a href="${P('/')}#usa">${esc(MODI[lang].menu[1])}</a>` : `<a href="${P('/servizi/')}">${esc(MODI[lang].menu[2])}</a>`}<span>/</span>${esc(p.name)}</nav>
+    <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span aria-hidden="true">/</span>${p.id === 'inbox' ? `<a href="${P('/')}#usa">${esc(MODI[lang].menu[1])}</a>` : `<a href="${P('/servizi/')}">${esc(MODI[lang].menu[2])}</a>`}<span aria-hidden="true">/</span>${esc(p.name)}</nav>
     <section class="sv-hero">
       <div>
         <h1><span class="sv-nome">${esc(p.name)}</span> ${esc(p.tagline)}</h1>
@@ -174,7 +174,7 @@ function hub(lang) {
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: h.list, itemListElement: prods.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + urlIn(lang, p.id), name: p.name })) }];
   return head({ title: h.title, description: h.desc, path: '/servizi/', lang, alt, jsonld }) + header('servizi', lang, alt) + `
 <main><div class="ov-wrap">
-  <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span>/</span>${t.services}</nav>
+  <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span aria-hidden="true">/</span>${t.services}</nav>
   <section class="bl-hero">
     <p class="ov-eyebrow">${h.ey}</p>
     <h1>${h.h1}</h1>

@@ -197,8 +197,14 @@ sup.ov-ref a { color: var(--accent); font-size: 12px; font-weight: 600; margin-l
 .sv-field label { display: flex; justify-content: space-between; gap: 12px; font-size: 15.5px; color: var(--ink); margin-bottom: 10px; }
 .sv-field label output { font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sv-field .hint { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
-input[type=range].sv-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: var(--line); outline: none; }
-input[type=range].sv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: pointer; }
+/* cursori: la linea piena arriva fino al valore scelto; l'area che si tocca è alta 32 px */
+input[type=range].sv-range { --v: 50%; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: -6px 0; background: none; outline: none; cursor: pointer; }
+input[type=range].sv-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--ink) var(--v), var(--line) 0); }
+input[type=range].sv-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type=range].sv-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ink); }
+input[type=range].sv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: grab; transition: transform .25s var(--c-molla), border-color .2s, background .2s; }
+input[type=range].sv-range:hover::-webkit-slider-thumb { border-color: var(--accent); }
+input[type=range].sv-range:active::-webkit-slider-thumb { transform: scale(1.15); background: var(--accent); border-color: var(--accent); cursor: grabbing; }
 input[type=range].sv-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); cursor: pointer; }
 .sv-result { display: flex; flex-direction: column; gap: 14px; justify-content: center; background: var(--mist); }
 .sv-result .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -294,7 +300,7 @@ input[type=range].sv-range::-moz-range-thumb { width: 16px; height: 16px; border
 .ov-footer .ft-h { color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
 .ov-footer a { display: block; padding: 4px 0; color: var(--night-text); }
 .ov-footer a:hover { color: #fff; }
-.ov-footer a.ov-logo { display: inline-flex; color: #fff; padding: 0; --logo-dot: var(--night-dot); }
+.ov-footer a.ov-logo { display: inline-flex; color: #fff; padding: 6px 0; margin: -6px 0; --logo-dot: var(--night-dot); }
 .ov-footer .ov-mark { height: 22px; }
 .ov-footer .ov-mark-ring { display: none; }
 .ov-footer .sign { color: #fff; font-size: 15px; margin-top: 14px; }
@@ -632,7 +638,7 @@ input[type=range].sv-range::-moz-range-thumb { width: 16px; height: 16px; border
 .hm-founder img { width: 120px; height: 150px; object-fit: cover; object-position: 50% 12%; border-radius: var(--radius-sm); display: block; background: #d9dee6; }
 .hm-founder strong { display: block; font-size: 18px; color: var(--ink); }
 .hm-founder span { display: block; font-size: 15px; color: var(--muted); margin-bottom: 12px; }
-.hm-link { font-size: 15.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.hm-link { display: inline-block; padding: 5px 0; font-size: 15.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .hm-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* Sicurezza */
@@ -1471,3 +1477,4 @@ html.oa-open { overflow: hidden; }
 .is-piega > div.is-aperta > p { display: block; animation: tv-in .35s var(--c-esce) both; }
 #funzioni.ov-section { padding-top: clamp(36px, 4.5vw, 64px) !important; }
 .ov-cta-band { --pt: #fff; }
+.bl-altri { display: flex; margin: 32px auto 0; }
