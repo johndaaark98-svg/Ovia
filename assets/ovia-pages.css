@@ -102,7 +102,7 @@ img, svg { max-width: 100%; }
 .ov-dd-menu a:hover, .ov-dd-menu a[aria-current="page"] { background: var(--mist); }
 .ov-nav > a.ov-btn { padding: 10px 16px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600; }
 .ov-nav > a.ov-btn:hover { background: var(--accent); color: #fff; }
-.ov-dd-menu a:last-child { border-top: 1px solid var(--line); margin-top: 6px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.ov-dd-menu a.tutti { border-top: 1px solid var(--line); margin-top: 6px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
 .ov-burger { display: none; background: none; border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--radius-sm); padding: 8px 12px; font: 600 14px var(--font); cursor: pointer; }
 
 /* ---------- Bottoni ---------- */
@@ -1485,3 +1485,4 @@ html.oa-open { overflow: hidden; }
 #funzioni.ov-section { padding-top: clamp(36px, 4.5vw, 64px) !important; }
 .ov-cta-band { --pt: #fff; }
 .bl-altri { display: flex; margin: 32px auto 0; }
+@media (min-width: 761px) and (max-width: 980px) { .hx-stage { max-width: none; } .hx-copy .ov-lead { max-width: 60ch; } }

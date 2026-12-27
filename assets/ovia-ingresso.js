@@ -89,6 +89,11 @@
   function cerchioDi(svg) {
     return svg.querySelector('.ov-mark-dot') || [].filter.call(svg.querySelectorAll('circle'), function (c) { return !/ring/.test(c.getAttribute('class') || ''); }).pop();
   }
+  /* a che punto del suo tempo la curva del telo ha percorso la frazione p */
+  function quando(p) {
+    for (var i = 0; i <= 80; i++) { var t = i / 80, u = 1 - t; if (3 * u * t * t + t * t * t >= p) return 1.2 * u * u * t + 1.2 * u * t * t + t * t * t; }
+    return 1;
+  }
   function visibile(r) { return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
 
   function togliAttesa() {
@@ -202,7 +207,10 @@
       anima(gx, [{ transform: 'translateX(' + d0.x + 'px)' }, { transform: 'translateX(' + d1.x + 'px)' }], { delay: T.salto, duration: dur, easing: 'linear' });
       anima(gy, [{ transform: 'translateY(' + y0 + 'px)', easing: C.su }, { transform: 'translateY(' + cima + 'px)', offset: k, easing: C.giu }, { transform: 'translateY(' + d1.y + 'px)' }], { delay: T.salto, duration: dur });
       anima(gs, [{ transform: 'scale(1)' }, { transform: 'scale(' + d1.r / d0.r + ')' }], { delay: T.salto, duration: dur, easing: 'linear' });
-      if (tintaArrivo !== tintaPunto) anima(gs, [{ backgroundColor: tintaPunto }, { backgroundColor: tintaPunto, offset: .45 }, { backgroundColor: tintaArrivo, offset: .9 }, { backgroundColor: tintaArrivo }], { delay: T.salto, duration: dur });
+      if (tintaArrivo !== tintaPunto) { /* su uno sfondo colorato cambia tinta nell'istante in cui il bordo del telo gli passa sotto */
+        var kt = (T.telo + T.teloDura * quando((d1.y + 124) / (R.height + 240)) - T.salto) / dur, k0 = Math.min(.94, Math.max(.02, kt - .06)), k1 = Math.min(.98, k0 + .12);
+        anima(gs, [{ backgroundColor: tintaPunto }, { backgroundColor: tintaPunto, offset: k0 }, { backgroundColor: tintaArrivo, offset: k1 }, { backgroundColor: tintaArrivo }], { delay: T.salto, duration: dur });
+      }
       anima(gs, [{ opacity: 0 }, { opacity: 1 }], { delay: T.salto, duration: 1 });
       anima(gx, [{ opacity: 1 }, { opacity: 0 }], { delay: T.tocco + 20, duration: 1 });
       anima(punto, [{ opacity: 0 }, { opacity: 1 }], { delay: T.tocco, duration: 1 });

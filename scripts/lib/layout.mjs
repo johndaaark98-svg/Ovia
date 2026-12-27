@@ -84,7 +84,7 @@ export function header(current = '', lang = 'it', alt, { cta } = {}) {
   <nav class="ov-nav" aria-label="${u.nav.main}">
     <a href="${ACADEMY}"${qui('academy')}>${esc(impara)}</a>
     ${tendina(usa, usaV, inUsa)}
-    ${tendina(costruire, `${costruireV}<a href="${P('/servizi/')}"><strong>${u.nav.allServices}</strong></a>`, inCostruire)}
+    ${tendina(costruire, `${costruireV}<a class="tutti" href="${P('/servizi/')}">${u.nav.allServices}</a>`, inCostruire)}
     <a href="${P('/chi-siamo.html')}"${qui('chi-siamo')}>${u.nav.about}</a>
     <a href="${P('/blog/')}"${qui('blog')}>${u.nav.blog}</a>
     <a href="${P('/faq.html')}"${qui('faq')}>${u.nav.faq}</a>
