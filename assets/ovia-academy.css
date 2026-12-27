@@ -74,7 +74,9 @@
 .ac-gioco-bar button { border: 0; background: none; color: var(--b); font: 600 14px var(--font); padding: 9px 14px; cursor: pointer; border-radius: var(--radius-sm); white-space: nowrap; }
 .ac-gioco-bar button:hover { background: var(--b); color: #fff; }
 .ac-gioco-bar button:focus-visible { outline-color: var(--b); outline-offset: -3px; }
-.ac-hero.in-gioco .ac-hero-in { min-height: 100svh; visibility: hidden; }
+/* il gioco sta tutto nello schermo, sotto la testata; l'avviso cookie aspetta che si torni alla pagina */
+.ac-hero.in-gioco .ac-hero-in { min-height: 0; height: calc(100svh - 72px); padding: 0; visibility: hidden; }
+.ac-gioca .ov-cookie { display: none; }
 .ac-hero.in-gioco .ac-scena { visibility: hidden; }
 
 /* ---------- Numeri ---------- */
