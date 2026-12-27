@@ -113,7 +113,7 @@ ${p.id === 'inbox' ? inboxFunzioni(lang) : ''}
     <div class="sv-pillars">${pillars}</div>
   </div></section>
 
-  <section class="ov-section" id="come-funziona" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="come-funziona"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.howEy}</p><h2 class="ov-h2">${t.howH}</h2><p class="ov-lead">${t.howP}</p></div>
     <div class="sv-flow" data-flow>
       <div class="sv-flow-steps" role="tablist" aria-label="${t.steps}">${flowSteps}</div>
@@ -121,7 +121,7 @@ ${p.id === 'inbox' ? inboxFunzioni(lang) : ''}
     </div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.calcEy}</p><h2 class="ov-h2">${esc(s.calc.title)}</h2><p class="ov-lead">${esc(s.calc.intro)}</p></div>
     <div class="sv-calc" data-calc="${p.id}">
       <div class="ov-card">${inputs}</div>
@@ -129,38 +129,38 @@ ${p.id === 'inbox' ? inboxFunzioni(lang) : ''}
     </div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap sv-ba" data-state="prima">
+  <section class="ov-section"><div class="ov-wrap sv-ba" data-state="prima">
     <div class="rv"><p class="ov-eyebrow">${t.baEy}</p><h2 class="ov-h2">${t.baH}</h2></div>
     <div class="sv-toggle" role="group" aria-label="${t.compare}"><button data-state="prima" aria-pressed="true">${t.today}</button><button data-state="dopo" aria-pressed="false">${esc(t.with(p.name))}</button></div>
     <ul class="sv-ba-list">${ba}</ul>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.secEy}</p><h2 class="ov-h2">${t.secH}</h2><p class="ov-lead">${esc(t.secP(p.name))}</p></div>
     <div class="sv-sec">${sec}</div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap" data-tabs>
+  <section class="ov-section"><div class="ov-wrap" data-tabs>
     <div class="rv"><p class="ov-eyebrow">${t.forEy}</p><h2 class="ov-h2">${t.forH}</h2></div>
     <div class="sv-tabs" role="tablist" aria-label="${t.sectors}">${tabs}</div>
     ${tabPanels}
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.pathEy}</p><h2 class="ov-h2">${t.pathH}</h2><p class="ov-lead">${t.pathP}</p></div>
     <div class="sv-timeline">${tl}</div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-narrow">
+  <section class="ov-section"><div class="ov-narrow">
     <div class="rv"><p class="ov-eyebrow">${t.faqEy}</p><h2 class="ov-h2">${t.faqH}</h2></div>
     <div class="ov-faq">${faq}</div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     ${ctaBand(lang, { h: t.ctaH, p: esc(t.ctaP(p.name)), small: t.ctaSmall, tag: 'Ovia Process Check' })}
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.othersEy}</p><h2 class="ov-h2">${t.othersH}</h2></div>
     ${sistemi(lang, { exclude: p.id, landings: false })}
     <div class="ov-sources"><h4>${t.sources}</h4><ol>${sources}</ol></div>

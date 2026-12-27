@@ -123,12 +123,12 @@ function paginaCorso() {
     </div>
   </div></section>
 
-  <section class="ov-section" id="saprai-fare" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="saprai-fare"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(T.saprai.h)}</h2>
     <ul class="ac-saprai">${T.saprai.voci.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('')}</ul>
   </div></section>
 
-  <section class="ov-section" id="come-funziona" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="come-funziona"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(T.come.h)}</h2><p class="ov-lead">${esc(T.come.p)}</p>
     <ol class="ac-passi">${T.come.passi.map(([a, b], i) => `<li>${visual[i]}<h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
   </div></section>
@@ -167,12 +167,12 @@ function paginaCorso() {
     <ul class="ac-compreso">${T.compreso.voci.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('')}</ul>
   </div></section>
 
-  <section class="ov-section" id="chi-lo-insegna" style="padding-top:0"><div class="ov-wrap ac-doc-luca">
+  <section class="ov-section" id="chi-lo-insegna"><div class="ov-wrap ac-doc-luca">
     <img src="/assets/luca-lorenzo-480.webp" srcset="/assets/luca-lorenzo-240.webp 240w, /assets/luca-lorenzo-480.webp 480w, /assets/luca-lorenzo-680.webp 680w" sizes="(max-width: 960px) 260px, 340px" alt="Luca Lorenzo, fondatore e CEO di Ovia" width="900" height="1206" loading="lazy" decoding="async">
     <div><h2 class="ov-h2">${esc(T.docente.h)}</h2><h3>${esc(T.docente.nome)}</h3><p class="ruolo">${esc(T.docente.ruolo)}</p>${T.docente.p.map(x => `<p class="bio">${esc(x)}</p>`).join('')}<blockquote>${esc(T.docente.cit)}</blockquote><a class="ac-link" href="/chi-siamo.html">${esc(T.docente.link)}</a></div>
   </div></section>
 
-  <section class="ov-section" id="prezzo" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="prezzo"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(pr.h)}</h2><p class="ov-lead">${esc(pr.p)}</p>
     <div class="ac-prezzi">
       <div class="ac-carta">
@@ -198,12 +198,12 @@ function paginaCorso() {
     <div class="ac-ripensaci" id="recesso"><h3>${esc(T.recesso.h)}</h3><p>${esc(T.recesso.p)}</p><div><a class="ac-btn ac-btn-l" href="${LINK.recesso}">${esc(T.recesso.btn)}</a><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a></div></div>
   </div></section>
 
-  <section class="ov-section" id="attestato" style="padding-top:0"><div class="ov-wrap ac-att">
+  <section class="ov-section" id="attestato"><div class="ov-wrap ac-att">
     <div class="ac-cert ac-blu" role="img" aria-label="Esempio di attestato di completamento, con nome, corso, data e codice di verifica"><div class="ac-cert-in" aria-hidden="true"><div class="m">${LOGO_SVG}<span>Academy</span></div><p class="a">Attestato di completamento</p><p class="b">Il tuo nome</p><p class="c">${esc(CORSO.attestato)}</p><div class="k"><span>Data</span><span>Codice di verifica</span></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
     <div><h2 class="ov-h2">${esc(T.attestato.h)}</h2><p class="ov-lead">${esc(T.attestato.p)}</p><ul>${T.attestato.si.map(x => `<li>${esc(x)}</li>`).join('')}${T.attestato.no.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul></div>
   </div></section>
 
-  <section class="ov-section" id="domande" style="padding-top:0"><div class="ov-wrap ac-due">
+  <section class="ov-section" id="domande"><div class="ov-wrap ac-due">
     <div><h2 class="ov-h2">Domande che ci fareste a voce</h2><p class="ov-lead">Manca la tua? Scrivici a <a class="ac-link" href="mailto:${VENDITORE.email}">${VENDITORE.email}</a>.</p></div>
     <div class="ov-faq" style="margin-top:0">${FAQ_CORSO.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${faqInline(a)}</p></div></details>`).join('')}</div>
   </div></section>
@@ -246,7 +246,7 @@ function paginaHub() {
     <div class="ac-carta notte"><h2>${esc(t.prossimi.h)}</h2><p>${esc(t.prossimi.p)}</p><a class="ac-btn ac-btn-w" href="mailto:${VENDITORE.email}?subject=${encodeURIComponent('Ovia Academy: il corso che vorrei')}">${esc(t.prossimi.cta)}</a></div>
   </section>
 
-  <section class="ov-section" style="padding-bottom:0"><div class="ov-wrap"><h2 class="ov-h2">${esc(t.dopo.h)}</h2><p class="ov-lead">${esc(t.dopo.p)}</p>
+  <section class="ov-section"><div class="ov-wrap"><h2 class="ov-h2">${esc(t.dopo.h)}</h2><p class="ov-lead">${esc(t.dopo.p)}</p>
     <div class="ac-strade">${t.dopo.voci.map(([a, b, c, d]) => `<a href="${c}"><strong>${esc(a)}</strong><span>${esc(b)}</span><em>${esc(d)}</em></a>`).join('')}</div>
     <p style="margin-top:28px;font-size:15.5px"><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a> · <a class="ac-link" href="${LINK.recesso}">Recedi dal contratto qui</a></p>
   </div></section>

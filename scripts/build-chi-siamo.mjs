@@ -200,12 +200,12 @@ function pagina(lang) {
 
   ${manifesto(t.mf, t.mfSub, t.mfLabel)}
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section"><div class="ov-wrap">
     <div class="rv"><p class="ov-eyebrow">${t.valoriEy}</p><h2 class="ov-h2">${esc(t.valoriH)}</h2><p class="ov-lead">${esc(t.valoriLead)}</p></div>
     <div class="sv-pillars">${valori}</div>
   </div></section>
 
-  <section class="ov-section" id="fondatore" style="padding-top:0"><div class="ov-wrap">
+  <section class="ov-section" id="fondatore"><div class="ov-wrap">
     <div class="cs-founder">
       <div class="rv">
         <p class="ov-eyebrow">${t.fondEy}</p>
@@ -218,7 +218,7 @@ function pagina(lang) {
     </div>
   </div></section>
 
-  <section class="ov-section" style="padding-top:0"><div class="ov-wrap">${ctaBand(lang, { h: esc(t.ctaH), p: esc(t.ctaP), small: esc(t.ctaS) })}</div></section>
+  <section class="ov-section"><div class="ov-wrap">${ctaBand(lang, { h: esc(t.ctaH), p: esc(t.ctaP), small: esc(t.ctaS) })}</div></section>
 </main>` + footer(lang);
 }
 

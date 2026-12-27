@@ -51,7 +51,7 @@ ${itP && enP ? alts : ''}
 <meta property="og:image:alt" content="${lang === 'en' ? 'Ovia. AI prepares the work. You decide.' : 'Ovia. L’AI prepara il lavoro. Tu decidi.'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Blog Ovia" href="${lang === 'en' ? '/en/blog/feed.xml' : '/blog/feed.xml'}">
-<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/Mac|iP(hone|ad|od)/.test(navigator.platform||"")||(function(l){l.rel="preload";l.href="/assets/fonts/inter-latin.woff2";l.as="font";l.type="font/woff2";l.crossOrigin="";document.head.appendChild(l)})(document.createElement("link"))</script>
 <link rel="stylesheet" href="/assets/ovia-pages.css">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${extra}

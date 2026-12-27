@@ -260,7 +260,9 @@
   if (radice.classList.contains('oi-attesa')) {
     var pronta = function () {
       /* il titolo deve avere già il suo carattere, altrimenti il pallino cadrebbe nel posto sbagliato */
-      var carattere = d.fonts && d.fonts.load ? Promise.race([d.fonts.load('600 40px "Instrument Sans"'), new Promise(function (r) { setTimeout(r, 500); })]) : Promise.resolve();
+      /* su Mac, iPhone e iPad è il font di sistema: c'è già */
+      var mela = /Mac|iP(hone|ad|od)/.test(navigator.platform || '');
+      var carattere = !mela && d.fonts && d.fonts.load ? Promise.race([d.fonts.load('600 40px Inter'), new Promise(function (r) { setTimeout(r, 500); })]) : Promise.resolve();
       carattere.then(function () { requestAnimationFrame(function () { if (radice.classList.contains('oi-attesa') && !radice.classList.contains('oi-via')) sulSito(); }); }, sulSito);
     };
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', pronta); else pronta();

@@ -47,5 +47,5 @@ export function inboxHome(lang) {
 // Pagina servizio: pannello con tutte le funzioni e le regole.
 export function inboxFunzioni(lang) {
   const t = INBOX[lang];
-  return `<section class="ov-section" style="padding-top:0" id="funzioni"><div class="ov-wrap"><div class="ib-sec ib-panel">${funzioni(t, 'h2')}</div></div></section>`;
+  return `<section class="ov-section" id="funzioni"><div class="ov-wrap"><div class="ib-sec ib-panel">${funzioni(t, 'h2')}</div></div></section>`;
 }
