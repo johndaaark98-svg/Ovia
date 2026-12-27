@@ -15,6 +15,7 @@ const ovHome = () => {
   try { D = JSON.parse(src.textContent); } catch { return; }
 
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CARATTERE = getComputedStyle(document.body).fontFamily; // lo stesso delle pagine, anche nei disegni
   const wait = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 40) : ms));
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -160,13 +161,14 @@ const ovHome = () => {
       const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width; H = r.height; mobile = W < 861;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const wrap = Math.min(1200, W) , left = (W - wrap) / 2 + (mobile ? 16 : 40);
-      R = RM ? { x: mobile ? 16 : left, y: H * .06, w: Math.min(W - (mobile ? 32 : left * 2), 860), h: H * .88 } : mobile ? { x: 16, y: H * .44, w: W - 32, h: H * .52 } : { x: left + 470, y: H * .1, w: Math.min(W - (left + 470) - 24, 700), h: H * .8 };
+      // stessa griglia delle pagine: contenuto largo 1120, bordo fra 20 e 40
+      const gut = clamp(W * .04, 20, 40), pag = Math.min(1120, W - gut * 2), left = (W - pag) / 2;
+      R = RM ? { x: left, y: H * .06, w: Math.min(pag, 860), h: H * .88 } : mobile ? { x: left, y: H * .44, w: pag, h: H * .52 } : { x: left + 470, y: H * .1, w: pag - 470, h: H * .8 };
       rnd = 11;
       T0 = P.map(() => [R.x + rand() * R.w, R.y + rand() * R.h]);
-      const cx = [R.x + R.w * .26, R.x + R.w * .74, R.x + R.w * .26, R.x + R.w * .74], cy = [R.y + R.h * .28, R.y + R.h * .28, R.y + R.h * .74, R.y + R.h * .74];
+      const cx = [R.x + R.w * .23, R.x + R.w * .77, R.x + R.w * .23, R.x + R.w * .77], cy = [R.y + R.h * .28, R.y + R.h * .28, R.y + R.h * .74, R.y + R.h * .74];
       T1 = P.map(p => { const a = p.j * 2.39996, rr = 5.2 * Math.sqrt(p.j + 1); return [cx[p.c] + Math.cos(a) * rr, cy[p.c] + Math.sin(a) * rr]; });
-      const cw = R.w * .44, ch = Math.min(118, R.h * .36);
+      const cw = R.w * .46, ch = Math.min(118, R.h * .36);
       cards2 = cx.map((x, i) => ({ x: x - cw / 2, y: cy[i] - ch / 2, w: cw, h: ch }));
       T2 = P.map(p => lines(cards2[p.c], p.j));
       const qw = R.w * (mobile ? .64 : .6), qh = Math.min(mobile ? 88 : 90, (R.h - 3 * 12) / 4), qx = R.x, qy = R.y + (R.h - (4 * qh + 3 * 12)) / 2;
@@ -216,13 +218,13 @@ const ovHome = () => {
           ctx.globalAlpha = a2;
           roundRect(x, y, w, h, 8); ctx.fillStyle = '#fff'; ctx.fill();
           ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(' + INK + ',' + (done ? .1 : .16) + ')'; ctx.stroke();
-          ctx.fillStyle = 'rgba(' + INK + ',.92)'; ctx.font = (mobile ? '600 12px' : '600 13px') + ' "Instrument Sans", sans-serif'; ctx.textBaseline = 'alphabetic';
-          const done0 = appr > i + .5; ctx.font = '600 11.5px "Instrument Sans", sans-serif';
+          ctx.fillStyle = 'rgba(' + INK + ',.92)'; ctx.font = (mobile ? '600 12px' : '600 13px') + ' ' + CARATTERE; ctx.textBaseline = 'alphabetic';
+          const done0 = appr > i + .5; ctx.font = '600 11.5px ' + CARATTERE;
           const pillW = ctx.measureText(done0 ? S.ok : S.wait).width + 26 + 14;
-          ctx.font = (mobile ? '600 12px' : '600 13px') + ' "Instrument Sans", sans-serif';
+          ctx.font = (mobile ? '600 12px' : '600 13px') + ' ' + CARATTERE;
           ctx.fillText(fit(S.cards[i], w - 24 - (a3 > .02 ? pillW : 0)), x + 14, y + 24);
           if (a3 > .02) {
-            const lab = done ? S.ok : S.wait; ctx.font = '600 11.5px "Instrument Sans", sans-serif';
+            const lab = done ? S.ok : S.wait; ctx.font = '600 11.5px ' + CARATTERE;
             const tw = ctx.measureText(lab).width + 26, px = x + w - tw - 10, py = y + 10;
             ctx.globalAlpha = a2 * a3;
             roundRect(px, py, tw, 20, 10); ctx.fillStyle = done ? 'rgba(' + INK + ',1)' : 'rgba(' + BLUE + ',.1)'; ctx.fill();
@@ -238,7 +240,7 @@ const ovHome = () => {
       // nomi dei clienti mentre il lavoro si raggruppa
       const lab1 = a1 * (1 - a2);
       if (lab1 > .01) {
-        ctx.globalAlpha = lab1; ctx.fillStyle = 'rgba(' + INK + ',.85)'; ctx.font = '600 13px "Instrument Sans", sans-serif'; ctx.textAlign = 'center';
+        ctx.globalAlpha = lab1; ctx.fillStyle = 'rgba(' + INK + ',.85)'; ctx.font = '600 13px ' + CARATTERE; ctx.textAlign = 'center';
         for (let i = 0; i < NC; i++) { const c = cards2[i]; ctx.fillText(S.clients[i], c.x + c.w / 2, c.y - 8); }
         ctx.textAlign = 'left'; ctx.globalAlpha = 1;
       }
@@ -249,7 +251,7 @@ const ovHome = () => {
         ctx.globalAlpha = a3;
         if (!RM && calm < 1) for (let k = 0; k < 2; k++) { const ph = ((tm * .31 + k * .5) % 1); ctx.beginPath(); ctx.arc(dotP.x, dotP.y, pr * (1 + ph * .5), 0, 6.2832); ctx.strokeStyle = 'rgba(' + BLUE + ',' + (.4 * (1 - ph) * (1 - calm)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke(); }
         ctx.beginPath(); ctx.arc(dotP.x, dotP.y, pr, 0, 6.2832); ctx.fillStyle = 'rgba(' + BLUE + ',1)'; ctx.fill();
-        ctx.fillStyle = 'rgba(' + INK + ',.75)'; ctx.font = (mobile ? '600 11.5px' : '600 13px') + ' "Instrument Sans", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(' + INK + ',.75)'; ctx.font = (mobile ? '600 11.5px' : '600 13px') + ' ' + CARATTERE; ctx.textAlign = 'center';
         const cnt = S.count.replace('{n}', Math.floor(appr + .0001)), ty = dotP.y + dotP.r * 1.5 + 18;
         if (mobile) { const [a, b] = cnt.split(/ (?=appr)/); ctx.fillText(a, dotP.x, ty); if (b) ctx.fillText(b, dotP.x, ty + 15); } else ctx.fillText(cnt, dotP.x, ty);
         ctx.textAlign = 'left'; ctx.globalAlpha = 1;
