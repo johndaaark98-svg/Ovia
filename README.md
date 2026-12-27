@@ -12,6 +12,17 @@
 Servizi pubblicati: Second Brain, Inbox, Lead Generation, Chiamate, Documenti, Siti Web per le AI, CRM.
 Per cambiarli: modifica `data/prodotti.mjs` + `data/servizi.mjs`, poi `npm run build` (o fai push: lo fa GitHub).
 
+## Dove si cambia cosa (dicembre 2026)
+Dopo ogni modifica: `npm run sito`. I file generati non si toccano a mano.
+
+- **I tre modi (Impara, Usa, Fai costruire)**: nomi, ordine, strumenti pronti e domande di «Trova la tua strada» stanno in `data/modi.mjs`. Da lì li prendono menu, piè di pagina, home e `llms.txt`.
+- **Menu, piè di pagina**: `scripts/lib/layout.mjs`. Anche le pagine scritte a mano (suite, Sonar, siti, legali) ricevono gli stessi: la voce di menu e l'invito di ciascuna sono in `scripts/lib/testate.mjs`.
+- **Home**: testi in `scripts/build-home.mjs`; sezione dei tre modi in `scripts/lib/modi-blocco.mjs`.
+- **Animazione d'ingresso**: `assets/ovia-ingresso.js` (istruzioni in testa al file). Il build la mette in ogni pagina con `scripts/lib/ingresso.mjs`; per escluderne una: `data-senza-ingresso` sul `<body>`.
+- **Il pallino che chiude i titoli**: lo mette il build al posto del punto finale dell'`<h1>`. Sul blu è bianco: `--pt: #fff`.
+- **Ovia Sonar**: `sonar.html`. `radar.html` resta solo per i vecchi link. Il modulo invia ancora «Ovia Radar»: è il valore che `api/lead.js` riconosce.
+- **Versioni inglesi delle pagine scritte a mano**: dizionario in `data/en/pagine-statiche.mjs` (se cambi una frase in italiano, aggiorna la coppia: il build avvisa se ne manca una).
+
 ## Blog automatico — attivazione (una volta sola)
 1. GitHub → repo → Settings → Secrets and variables → Actions → **New repository secret**
    Nome `ANTHROPIC_API_KEY`, valore: una chiave API Anthropic **dedicata al blog** (non quella del maggiordomo).
