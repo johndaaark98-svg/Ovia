@@ -62,11 +62,8 @@ export async function buildTutto({ log = console.log } = {}) {
   buildFaq();
   buildChiSiamo();
   buildHome();
-<<<<<<< HEAD
   buildAcademy({ log });
-=======
   build404();
->>>>>>> sito/chiarezza
   mettiTestate();
   await buildEnStatic(); // homepage, landing e pagine legali in inglese (da index.html & co.)
   const articoli = caricaArticoli();
