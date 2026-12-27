@@ -18,6 +18,8 @@ Dopo ogni modifica: `npm run sito`. I file generati non si toccano a mano.
 - **I tre modi (Impara, Usa, Fai costruire)**: nomi, ordine, strumenti pronti e domande di «Trova la tua strada» stanno in `data/modi.mjs`. Da lì li prendono menu, piè di pagina, home e `llms.txt`.
 - **Menu, piè di pagina**: `scripts/lib/layout.mjs`. Anche le pagine scritte a mano (suite, Sonar, siti, legali) ricevono gli stessi: la voce di menu e l'invito di ciascuna sono in `scripts/lib/testate.mjs`.
 - **Home**: testi in `scripts/build-home.mjs`; sezione dei tre modi in `scripts/lib/modi-blocco.mjs`.
+- **Stili**: `assets/ovia-pages.css` vale per tutte le pagine; `assets/ovia-home.css` contiene solo i blocchi della home sotto l'apertura. Se un blocco della home serve anche altrove, il suo stile va spostato nel primo.
+- **Pagina non trovata**: `scripts/build-404.mjs` genera `404.html`.
 - **Animazione d'ingresso**: `assets/ovia-ingresso.js` (istruzioni in testa al file). Il build la mette in ogni pagina con `scripts/lib/ingresso.mjs`; per escluderne una: `data-senza-ingresso` sul `<body>`.
 - **Il pallino che chiude i titoli**: lo mette il build al posto del punto finale dell'`<h1>`. Sul blu è bianco: `--pt: #fff`.
 - **Ovia Sonar**: `sonar.html`. `radar.html` resta solo per i vecchi link. Il modulo invia ancora «Ovia Radar»: è il valore che `api/lead.js` riconosce.

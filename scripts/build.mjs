@@ -10,6 +10,7 @@ import { buildFaq } from './build-faq.mjs';
 import { buildChiSiamo } from './build-chi-siamo.mjs';
 import { buildHome } from './build-home.mjs';
 import { buildAcademy, ACADEMY_PAGINE, academyLlms } from './build-academy.mjs';
+import { build404 } from './build-404.mjs';
 import { FAQ } from '../data/faq.mjs';
 import { ACADEMY, SONAR } from '../data/modi.mjs';
 import { A_MANO, conTestata } from './lib/testate.mjs';
@@ -61,7 +62,11 @@ export async function buildTutto({ log = console.log } = {}) {
   buildFaq();
   buildChiSiamo();
   buildHome();
+<<<<<<< HEAD
   buildAcademy({ log });
+=======
+  build404();
+>>>>>>> sito/chiarezza
   mettiTestate();
   await buildEnStatic(); // homepage, landing e pagine legali in inglese (da index.html & co.)
   const articoli = caricaArticoli();

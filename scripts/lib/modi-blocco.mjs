@@ -28,7 +28,7 @@ export function modiHome(lang) {
   const card = m => `<li class="md md-${m.id}" data-modo="${m.id}">
         <svg class="md-g" viewBox="0 0 64 48" aria-hidden="true">${SEGNO[m.id]}</svg>
         <p class="md-tua" hidden>${esc(S.tua)}</p>
-        <h3><span class="md-n">${esc(m.nome)}</span> ${esc(m.h)}</h3>
+        <h3><span class="md-n">${esc(m.nome)}<span class="ov-sr">:</span></span> ${esc(m.h)}</h3>
         <p>${esc(m.p)}</p>
         ${m.punti ? `<ul class="md-li">${m.punti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         ${m.id === 'usa' ? `<ul class="md-str">${STRUMENTI[lang].map(x => `<li><a href="${x.href}"${attr(x)}><strong>${esc(x.nome)}</strong><span>${esc(x.frase)}</span></a></li>`).join('')}</ul>` : ''}
