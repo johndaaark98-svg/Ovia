@@ -471,6 +471,13 @@
   .md h3 { margin-top: 0; }
 }
 @media (max-width: 760px) {
+  .md-tabs { margin: 26px 0 12px; }
+  .md-tabs::before { transition-duration: .12s; }
+  .md-grid.is-fila { display: flex; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
+  .md-grid.is-fila::-webkit-scrollbar { display: none; }
+  .md-grid.is-fila > .md { flex: 0 0 calc(100% - 24px); scroll-snap-align: start; scroll-snap-stop: always; }
+  .md-grid.is-fila > .md:nth-child(2) { scroll-snap-align: center; }
+  .md-grid.is-fila > .md:last-child { scroll-snap-align: end; }
   .md { display: flex; padding: 22px 20px 20px; }
   .md-g { width: 54px; height: 40px; }
   .md h3 { margin: 16px 0 8px; font-size: 19px; }

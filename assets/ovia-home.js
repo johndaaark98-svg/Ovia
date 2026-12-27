@@ -289,6 +289,37 @@ const ovHome = () => {
   /* ---------- 0. Trova la tua strada ----------
      Tre domande, un pallino in attesa della risposta. Le regole e i testi sono in data/modi.mjs:
      si cerca la risposta più precisa (come+peso+chi), poi quella più generale. */
+  // ---------- I tre modi sul telefono: una fila da scorrere, con i tre nomi sempre in vista ----------
+  // Senza JavaScript, e sugli schermi larghi, le schede restano come sono.
+  const fila = document.querySelector('.md-grid');
+  let filaVai = () => {};
+  if (fila && D.strada) {
+    const carte = [...fila.children], tel = matchMedia('(max-width: 760px)'), ultima = carte.length - 1;
+    const tabs = el('div', 'ap-tabs md-tabs');
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-labelledby', 'md-h');
+    const nomi = carte.map((c, i) => {
+      const b = el('button', '', D.strada.href[c.dataset.modo].nome); b.type = 'button';
+      b.addEventListener('click', () => filaVai(i)); return b;
+    });
+    tabs.append(...nomi);
+    const largo = () => Math.max(1, fila.scrollWidth - fila.clientWidth);
+    const segna = () => {
+      const k = Math.min(ultima, Math.max(0, fila.scrollLeft / largo() * ultima));
+      tabs.style.setProperty('--k', k.toFixed(3));
+      nomi.forEach((b, i) => b.setAttribute('aria-pressed', i === Math.round(k)));
+    };
+    filaVai = (i, subito) => { if (tel.matches) fila.scrollTo({ left: largo() * i / ultima, behavior: RM || subito ? 'auto' : 'smooth' }); };
+    const monta = () => {
+      fila.classList.toggle('is-fila', tel.matches);
+      if (!tel.matches) { tabs.remove(); return; }
+      if (!tabs.isConnected) fila.before(tabs);
+      segna();
+    };
+    fila.addEventListener('scroll', segna, { passive: true });
+    addEventListener('resize', () => { if (tel.matches) segna(); });
+    monta(); tel.addEventListener('change', monta);
+  }
+
   const strada = document.querySelector('[data-strada]');
   if (strada && D.strada) {
     const S = D.strada, box = strada.querySelector('[data-strada-box]');
@@ -369,7 +400,7 @@ const ovHome = () => {
         li.append(x); ul.append(li);
       });
       mappa(3, r.modo); entra([el('p', 'tv-n', `${S.tua}: ${S.href[r.modo].nome}`), h, el('p', 'tv-p', r.p), detto, az, altre]);
-      const c = cards[r.modo]; if (c) { c.classList.add('is-tua'); c.querySelector('.md-tua').hidden = false; }
+      const c = cards[r.modo]; if (c) { c.classList.add('is-tua'); c.querySelector('.md-tua').hidden = false; filaVai([...c.parentNode.children].indexOf(c), true); }
       h.focus({ preventScroll: true });
       const b = box.getBoundingClientRect(), alto = innerWidth <= 760 ? 64 : 72;
       if (b.top < alto || b.bottom > innerHeight) scrollBy({ top: Math.min(b.top - alto - 12, Math.max(0, b.bottom - innerHeight + 16)), behavior: RM ? 'auto' : 'smooth' });
