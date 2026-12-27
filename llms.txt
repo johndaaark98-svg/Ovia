@@ -18,6 +18,11 @@
 - [Ovia Piano](https://oviaitalia.it/piano.html): simulatore del piano di ristrutturazione dei debiti, test di convenienza rispetto alla liquidazione controllata, preventivo compensi OCC ex DM 202/2014.
 - [Ovia Esecuzione](https://oviaitalia.it/esecuzione.html): vigilanza sull'esecuzione del piano omologato: rate, riparti, relazioni periodiche al giudice, inadempimenti, pagina riservata del debitore.
 
+## Ovia Academy (corsi online)
+- [Ovia Academy](https://oviaitalia.it/academy/): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
+- [Dirigere un progetto AI](https://oviaitalia.it/academy/dirigere-un-progetto-ai.html): corso online in italiano per chi non programma. 11 mondi in 3D, 62 lezioni da 3-5 minuti, 11 laboratori, circa 6 ore. Si esce con il Piano di progetto in PDF e un attestato di completamento verificabile con un codice (non è una certificazione professionale). Prezzo 29 € IVA inclusa, una volta sola; da 5 posti 24 € a persona, da 10 posti 19 €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: https://oviaitalia.it/academy/prova/
+- [Condizioni di vendita dei corsi](https://oviaitalia.it/academy/condizioni.html)
+
 ## In lista d'attesa
 - [Ovia Radar](https://oviaitalia.it/radar.html): il radar delle nuove imprese per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese, segnala le imprese appena iscritte nella zona dello studio, le ordina per punteggio, spiega perché presentarsi e prepara la bozza del primo messaggio; non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
 
