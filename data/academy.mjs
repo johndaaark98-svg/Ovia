@@ -214,14 +214,14 @@ export const T = {
     ],
     nota: 'Nell’esempio vedi Terraferma, un’associazione inventata per il corso: aiuta famiglie e piccole imprese sommerse dai debiti. Ti accompagna in ogni domanda, così non parti mai dal foglio bianco.',
     doc: {
-      et: 'Piano di progetto', nome: 'Terraferma', sotto: 'Associazione inventata · sedi di Verona e Bari · 12 persone', tag: 'Esempio',
+      et: 'Piano di progetto', nome: 'Terraferma', sotto: 'Associazione inventata · sedi di Parma e Bari · 12 persone', tag: 'Esempio',
       righe: [
         ['L’idea in una frase', 'Per sapere a che punto è una pratica bisogna chiedere a tre colleghi. Vogliamo che chi la segue lo sappia in trenta secondi.'],
         ['Chi vede che cosa', 'Gli operatori vedono le pratiche della loro sede. Marta, la coordinatrice, vede tutto e assegna. La segreteria vede le scadenze, non i dati sulla salute.'],
         ['Che cosa fa l’AI', 'Riassume le telefonate, ricava i dati dai documenti e scrive le bozze delle lettere.'],
         ['Dove si ferma', 'Non invia, non cancella e non firma nulla. Ogni bozza la corregge e la approva una persona.', 'me'],
         ['Chi tocca i dati', 'Cinque fornitori, ognuno con il suo accordo scritto. Finché ne manca uno, non si parte.'],
-        ['La prima prova', 'Solo la sede di Verona, otto pratiche, quattro settimane. Se una delle tre misure non passa, Bari aspetta.'],
+        ['La prima prova', 'Solo la sede di Parma, otto pratiche, quattro settimane. Se una delle tre misure non passa, Bari aspetta.'],
       ],
     },
   },
