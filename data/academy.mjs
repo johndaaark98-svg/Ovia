@@ -30,14 +30,36 @@ export const AVVISO_GIORNI = 90;
 export const CORSO = {
   slug: 'dirigere-un-progetto-ai',
   titolo: 'Dirigere un progetto AI',
-  certificato: 'Dirigere un progetto AI. Project management di sistemi AI su dati riservati',
+  // il nome che compare sul certificato e su LinkedIn (lo stesso di `dicitura` nel catalogo della piattaforma)
+  certificato: 'Project Management di sistemi AI su dati riservati',
   path: '/academy/dirigere-un-progetto-ai.html',
   prova: '/academy/prova/',
   // numeri veri del corso: usare solo questi
   numeri: { mondi: 11, lezioni: 62, laboratori: 11, prove: 11, domandeProve: 55, progetto: 22, verifica: 54, bloccanti: 17, pm: 20, glossario: 160, ore: 6 },
 };
 
+// Il certificato: testi della sezione che lo mostra (hub e pagina del corso) e contenuti dell'esempio.
+export const CERTIFICATO = {
+  argomenti: 'Modello dati, sicurezza, GDPR e AI Act, gestione dei fornitori',
+  numeri: [['11', 'moduli'], ['62', 'lezioni'], ['11', 'laboratori'], ['11', 'prove superate'], ['6', 'ore circa']],
+  verifica: '/certificato/',
+  campo: 'Scrivi il tuo nome e guarda come sarà',
+  nota: 'Resta sul tuo schermo: non salviamo niente.',
+  punti: [
+    ['Si compone da solo', 'Finisci il corso, confermi il nome e il certificato è pronto, con la data e il suo codice.'],
+    ['Il sigillo è unico', 'Il disegno nasce dal codice: non ce ne sono due uguali. Nel bordo, ingrandendo, si legge il tuo nome.'],
+    ['Chiunque può verificarlo', 'Basta inquadrare il QR o scrivere il codice su oviaitalia.it/certificato.'],
+  ],
+  linkedin: {
+    h: 'Su LinkedIn in un clic.',
+    p: 'Dal tuo certificato premi «Aggiungi al profilo»: titolo, data, codice e collegamento sono già scritti. Se lo condividi in un post, si vede il certificato con il tuo nome. E hai il PDF in A4, pronto da stampare.',
+    profilo: 'Nel tuo profilo, fra licenze e certificazioni',
+    post: 'In un post, in un messaggio, in una email',
+  },
+};
+
 export const LINK = {
+  certificato: PIATTAFORMA + '/certificato/',
   accedi: PIATTAFORMA + '/login',
   corsi: PIATTAFORMA + '/corsi',
   attiva: PIATTAFORMA + '/attiva',
@@ -236,7 +258,7 @@ export const T = {
       ['Verifica di sicurezza', '54 domande per capire se un sistema regge, 17 bloccanti.'],
       ['Le 20 domande del project manager', 'Da tenere davanti a ogni riunione.'],
       ['Glossario', 'Oltre 160 termini spiegati con parole normali, a un clic da ogni lezione.'],
-      ['Certificato di completamento', 'Con il tuo nome, un codice e una pagina pubblica di verifica.'],
+      ['Certificato di completamento', 'Con il tuo nome, un codice che chiunque può verificare e tutto pronto per LinkedIn.'],
       ['Accesso senza scadenza', 'Computer, tablet e telefono. Riprendi sempre da dove eri.'],
     ],
   },
@@ -271,8 +293,9 @@ export const T = {
     btn: 'Recedi dal contratto qui',
   },
   certificato: {
-    h: 'Il certificato, detto com’è.',
-    p: 'Lo ricevi quando hai completato tutte le tappe e superato gli undici guardiani.',
+    h: 'Alla fine, un certificato con il tuo nome.',
+    p: 'Lo ricevi quando hai completato tutte le tappe e superato gli undici guardiani: nessuno lo ottiene solo per aver pagato.',
+    siH: 'Che cosa dice', noH: 'Che cosa non è',
     si: ['Dice che hai completato il corso, con nome, data e codice', 'Chi lo riceve controlla il codice su una pagina pubblica', 'Puoi metterlo nel curriculum o su LinkedIn'],
     no: ['Non è un titolo di studio', 'Non è una certificazione professionale né un’abilitazione', 'Non è rilasciato da un ente accreditato: lo rilascia Ovia'],
   },
@@ -315,7 +338,7 @@ export const T_HUB = {
   },
   corso: {
     et: 'Il primo corso',
-    p: 'Impara a dirigere un progetto AI. Anche se non sai programmare. Undici mondi in 3D, un guardiano alla fine di ognuno e il piano del tuo progetto in PDF.',
+    p: 'Impara a dirigere un progetto AI. Anche se non sai programmare. Undici mondi in 3D, un guardiano alla fine di ognuno, il piano del tuo progetto in PDF e un certificato con il tuo nome.',
     cta: 'Scopri il corso',
   },
   come: {
@@ -326,6 +349,10 @@ export const T_HUB = {
       ['Si controllano', 'Prove alla fine di ogni mondo e un certificato con un codice che chiunque può verificare.'],
       ['Restano tuoi', 'Paghi una volta. L’accesso non scade e riprendi da dove eri, da qualsiasi dispositivo.'],
     ],
+  },
+  certificato: {
+    h: 'Alla fine, un certificato con il tuo nome.',
+    p: 'Lo ricevi quando hai completato tutte le tappe e superato tutte le prove. È fatto per essere mostrato: a un cliente, a un’azienda, sul tuo profilo.',
   },
   team: {
     h: 'Per lo studio, l’azienda, la classe.',

@@ -7,12 +7,13 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { SITE } from '../data/prodotti.mjs';
 import {
-  CORSO, LINK, HUB, CONDIZIONI, PREZZI, prezzoPosto, MONDI, T, T_HUB, FAQ_CORSO, VENDITORE,
+  CORSO, CERTIFICATO, LINK, HUB, CONDIZIONI, PREZZI, prezzoPosto, MONDI, T, T_HUB, FAQ_CORSO, VENDITORE,
 } from '../data/academy.mjs';
 import { head, header, footer, esc } from './lib/layout.mjs';
 import { LOGO_SVG } from './lib/logo.mjs';
 import { faqInline } from './build-faq.mjs';
 import { condizioni } from './lib/academy-condizioni.mjs';
+import { certificatoBlocco, certificatoScript } from './lib/certificato-blocco.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const IMG = '/assets/academy/';
@@ -198,10 +199,7 @@ function paginaCorso() {
     <div class="ac-ripensaci" id="recesso"><h3>${esc(T.recesso.h)}</h3><p>${esc(T.recesso.p)}</p><div><a class="ac-btn ac-btn-l" href="${LINK.recesso}">${esc(T.recesso.btn)}</a><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a></div></div>
   </div></section>
 
-  <section class="ov-section" id="certificato"><div class="ov-wrap ac-att">
-    <div class="ac-cert ac-blu" role="img" aria-label="Esempio di certificato di completamento, con nome, corso, data e codice di verifica"><div class="ac-cert-in" aria-hidden="true"><div class="m">${LOGO_SVG}<span>Academy</span></div><p class="a">Certificato di completamento</p><p class="b">Il tuo nome</p><p class="c">${esc(CORSO.certificato)}</p><div class="k"><span>Data</span><span>Codice di verifica</span></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
-    <div><h2 class="ov-h2">${esc(T.certificato.h)}</h2><p class="ov-lead">${esc(T.certificato.p)}</p><ul>${T.certificato.si.map(x => `<li>${esc(x)}</li>`).join('')}${T.certificato.no.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul></div>
-  </div></section>
+  ${certificatoBlocco({ h: T.certificato.h, p: T.certificato.p, onesto: T.certificato })}
 
   <section class="ov-section" id="domande"><div class="ov-wrap ac-due">
     <div><h2 class="ov-h2">Domande che ci fareste a voce</h2><p class="ov-lead">Manca la tua? Scrivici a <a class="ac-link" href="mailto:${VENDITORE.email}">${VENDITORE.email}</a>.</p></div>
@@ -214,7 +212,7 @@ function paginaCorso() {
   </div></section>
 
   <div class="ac-compra" data-compra><p><strong>${euro(UNO)}</strong>una volta sola</p><a class="ac-btn" href="${LINK.acquista()}">Iscriviti</a></div>
-</main>` + chiudi();
+</main>` + certificatoScript + chiudi();
 }
 
 /* ------------------------------------------------------------------ */
@@ -241,16 +239,18 @@ function paginaHub() {
 
   <section class="ov-section"><div class="ov-wrap"><h2 class="ov-h2">${esc(t.come.h)}</h2><div class="ac-quattro">${t.come.voci.map(([a, b]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div></div></section>
 
-  <section class="ov-wrap ac-coppia" aria-label="Gruppi e prossimi corsi">
+  ${certificatoBlocco({ h: t.certificato.h, p: t.certificato.p })}
+
+  <section class="ov-section"><div class="ov-wrap ac-coppia" aria-label="Gruppi e prossimi corsi">
     <div class="ac-carta"><h2>${esc(t.team.h)}</h2><p>${esc(t.team.p)} Da ${PREZZI.fasce[1].da} posti ${euro(PREZZI.fasce[1].euro)} a persona, da ${PREZZI.fasce[2].da} posti ${euro(PREZZI.fasce[2].euro)}.</p><a class="ac-btn ac-btn-w" href="${CORSO.path}#gruppi">${esc(t.team.cta)}</a></div>
     <div class="ac-carta notte"><h2>${esc(t.prossimi.h)}</h2><p>${esc(t.prossimi.p)}</p><a class="ac-btn ac-btn-w" href="mailto:${VENDITORE.email}?subject=${encodeURIComponent('Ovia Academy: il corso che vorrei')}">${esc(t.prossimi.cta)}</a></div>
-  </section>
+  </div></section>
 
   <section class="ov-section"><div class="ov-wrap"><h2 class="ov-h2">${esc(t.dopo.h)}</h2><p class="ov-lead">${esc(t.dopo.p)}</p>
     <div class="ac-strade">${t.dopo.voci.map(([a, b, c, d]) => `<a href="${c}"><strong>${esc(a)}</strong><span>${esc(b)}</span><em>${esc(d)}</em></a>`).join('')}</div>
     <p style="margin-top:28px;font-size:15.5px"><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a> · <a class="ac-link" href="${LINK.recesso}">Recedi dal contratto qui</a></p>
   </div></section>
-</main>` + chiudi(false);
+</main>` + certificatoScript + chiudi(false);
 }
 
 /* ------------------------------------------------------------------ */
@@ -270,17 +270,49 @@ function paginaCondizioni() {
 </div></main>` + chiudi(false);
 }
 
+/* ------------------------------------------------------------------ */
+/* Verifica di un certificato: indirizzo stabile stampato su ogni foglio */
+/* ------------------------------------------------------------------ */
+function paginaVerifica() {
+  const via = CERTIFICATO.verifica, url = SITE.url + via, voci = [['Home', '/'], ['Ovia Academy', HUB], ['Verifica un certificato', via]];
+  const titolo = 'Verifica un certificato', desc = 'Scrivi il codice di un certificato di Ovia Academy e controlla a nome di chi è, per quale corso e quando è stato rilasciato.';
+  const jsonld = [{ '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url + '#webpage', url, name: titolo, description: desc, inLanguage: 'it-IT' }, ldBriciole(voci)] }];
+  // chi arriva dal QR ha già il codice nell'indirizzo: passa subito alla pagina del certificato
+  const passa = `<script>(function(){var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);if(/^OVIA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))location.replace('${LINK.certificato}'+c)})();</script>`;
+  return head({ title: titolo + ' | Ovia Academy', description: desc, path: via, alt: ALT(via), jsonld, extra: extra('og-academy.jpg', 'Ovia Academy') }).replace('</head>', passa + '\n</head>') + header('academy', 'it', ALT(via)) + `
+<main class="ac">
+  <div class="ov-wrap">
+    ${briciole(voci.map(([n, h], i) => (i < 2 ? [n, h] : [n])))}
+    <section class="ac-verifica">
+      <div><h1>Verifica un certificato.</h1><p class="ov-lead">Ogni certificato di Ovia Academy ha un codice. Scrivilo qui e vedi a nome di chi è, per quale corso e quando è stato rilasciato.</p>
+        <form data-verifica="${LINK.certificato}" novalidate><label for="codice">Codice del certificato</label><div><input id="codice" name="c" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="OVIA-XXXX-XXXX" aria-describedby="codice-nota" required><button class="ac-btn" type="submit">Verifica</button></div><p id="codice-nota" aria-live="polite">Lo trovi in basso sul foglio e lungo il bordo del sigillo.</p></form>
+      </div>
+      <img src="/assets/academy/certificato.webp" alt="Dove si trova il codice: in basso al centro e nel sigillo" width="1600" height="1131" fetchpriority="high" decoding="async">
+    </section>
+  </div>
+  <section class="ov-section"><div class="ov-wrap"><div class="ac-quattro tre">
+    <div><h3>Se il codice esiste</h3><p>Si apre il certificato vero, con il nome, il corso e la data. Confrontalo con quello che hai in mano.</p></div>
+    <div><h3>Guarda il sigillo</h3><p>Il disegno nasce dal codice. Se sul foglio il disegno è diverso, qualcuno ha cambiato qualcosa.</p></div>
+    <div><h3>Se il codice non esiste</h3><p>Controlla di averlo scritto per intero. Per un dubbio scrivici a <a class="ac-link" href="mailto:${VENDITORE.email}">${VENDITORE.email}</a>.</p></div>
+  </div></div></section>
+</main>
+<script src="/assets/ovia-verifica.js" defer></script>` + chiudi(false);
+}
+
 export function buildAcademy({ log = console.log } = {}) {
   mkdirSync(ROOT + 'academy', { recursive: true });
   writeFileSync(ROOT + 'academy/index.html', paginaHub());
   writeFileSync(ROOT + CORSO.path.slice(1), paginaCorso());
   writeFileSync(ROOT + CONDIZIONI.slice(1), paginaCondizioni());
-  log('✓ Ovia Academy: hub, corso e condizioni');
+  mkdirSync(ROOT + CERTIFICATO.verifica.slice(1), { recursive: true });
+  writeFileSync(ROOT + CERTIFICATO.verifica.slice(1) + 'index.html', paginaVerifica());
+  log('✓ Ovia Academy: hub, corso, condizioni e verifica dei certificati');
 }
 
 // Percorsi per la sitemap e testo per llms.txt (usati da build.mjs)
-export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI];
+export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI, CERTIFICATO.verifica];
 export const academyLlms = () => `## Ovia Academy (corsi online)
 - [Ovia Academy](${SITE.url}${HUB}): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
 - [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
+- [Verifica un certificato](${SITE.url}${CERTIFICATO.verifica}): chi riceve un certificato di Ovia Academy controlla qui il codice.
 - [Condizioni di vendita dei corsi](${SITE.url}${CONDIZIONI})`;
