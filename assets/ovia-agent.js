@@ -291,12 +291,12 @@
     }
   });
 
-  /* Il pulsante dell'assistente si sposta quando sotto c'è un pallino da tenere premuto,
-     così non copre mai un'approvazione (soprattutto sul telefono). */
+  /* Il pulsante dell'assistente si sposta quando sotto c'è un pallino da tenere premuto, un pulsante o un modulo:
+     sul telefono non copre mai quello che si deve toccare. */
   (function () {
     var launch = document.querySelector('.oa-launch');
     if (!launch) return;
-    var SEL = '[data-hx-stage], .tv, .md-f .ov-btn, .ov-nav.open, .ov-cookie, [data-pipe-hold]:not([hidden]), .sx-hold, [data-hx-cta], .sx-btn2, .kit-hold, .kit-play, .kit-picks, .kit-light, .kit-out-row';
+    var SEL = '[data-hx-stage], .tv, .md-f .ov-btn, .ov-nav.open, .ov-cookie, [data-pipe-hold]:not([hidden]), .sx-hold, [data-hx-cta], .sx-btn2, .kit-hold, .kit-play, .kit-picks, .kit-light, .kit-out-row, .ov-btn, .ov-btn-ghost, .lp-btn, .ac-btn, .demo-form';
     var raf = 0, base = null;
     var check = function () {
       raf = 0;
