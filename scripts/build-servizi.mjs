@@ -91,7 +91,7 @@ function page(p, s, lang) {
     <nav class="ov-breadcrumb" aria-label="${u.breadcrumb}"><a href="${P('/')}">${u.home}</a><span aria-hidden="true">/</span>${p.id === 'inbox' ? `<a href="${P('/')}#usa">${esc(MODI[lang].menu[1])}</a>` : `<a href="${P('/servizi/')}">${esc(MODI[lang].menu[2])}</a>`}<span aria-hidden="true">/</span>${esc(p.name)}</nav>
     <section class="sv-hero">
       <div>
-        <h1><span class="sv-nome">${esc(p.name)}</span> ${esc(p.tagline)}</h1>
+        <h1><span class="sv-nome">${esc(p.name)}<span class="ov-sr">:</span></span> ${esc(p.tagline)}</h1>
         <p class="claim">${esc(s.claim)}</p>
         <p class="sub">${esc(s.sub)}</p>
         <div class="sv-hero-ctas">${calBtn(u.cta)}<a class="ov-btn-ghost" href="#come-funziona">${t.how}</a></div>

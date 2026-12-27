@@ -142,7 +142,7 @@ const T = {
     // Caso reale: dove nasce Ovia (pre-istruttoria del sovraindebitamento, Rialziamoci Italia).
     caseTag: 'Caso reale · Rialziamoci Italia',
     caseH: 'Ovia è nata dove un errore costa caro.',
-    caseP: 'Il primo sistema Ovia gestisce la pre-istruttoria delle pratiche di sovraindebitamento di Rialziamoci Italia, dalla prima telefonata al numero verde fino ai documenti ufficiali. Il flusso che hai appena montato viene da lì.',
+    caseP: 'Il primo sistema Ovia gestisce la pre-istruttoria delle pratiche di sovraindebitamento di Rialziamoci Italia, dalla prima telefonata al numero verde fino ai documenti ufficiali. Il flusso che hai montato qui sopra viene da lì.',
     caseSteps: [
       ['Numero verde', 'L’operatore risponde e registra. La pratica nasce da sola, senza doppioni.'],
       ['Fascicolo', 'Debito, patrimonio e reddito per fasce: semaforo e urgenza già alla prima chiamata.'],
@@ -282,7 +282,7 @@ const T = {
     ],
     caseTag: 'Real case · Rialziamoci Italia',
     caseH: 'Ovia was born where a mistake costs the most.',
-    caseP: 'The first Ovia system runs the pre-assessment of debt-relief cases for Rialziamoci Italia, from the first call to the freephone number to the official documents. The flow you just built comes from there.',
+    caseP: 'The first Ovia system runs the pre-assessment of debt-relief cases for Rialziamoci Italia, from the first call to the freephone number to the official documents. The flow you built above comes from there.',
     caseSteps: [
       ['Freephone', 'The operator answers and records. The case is created on its own, with no duplicates.'],
       ['File', 'Debt, assets and income in bands: traffic light and urgency from the very first call.'],
@@ -375,6 +375,7 @@ function pagina(lang) {
     </div>
   </section>
 
+  <link rel="stylesheet" href="/assets/ovia-home.css"><!-- sotto l'apertura: così la prima schermata non aspetta questo file -->
   ${modiHome(lang)}
 
   <section class="st-sec" data-story aria-labelledby="st-h">
@@ -441,7 +442,7 @@ function pagina(lang) {
   <section class="ov-section" id="soluzioni"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(t.sysH)}</h2>
     <p class="ov-lead">${esc(t.sysP)}</p>
-    ${sistemi(lang)}
+    ${sistemi(lang, { exclude: 'inbox' })}
   </div></section>
 
   <section class="ov-section" id="metodo"><div class="ov-wrap">
