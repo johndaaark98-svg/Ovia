@@ -19,7 +19,7 @@ const T = {
     how: 'Come funziona', problem: 'Il problema', distinct: 'Cosa ci distingue', distinctH: 'Strategia e sicurezza fanno guadagnare.<br>L’AI è lo strumento.',
     mfText: 'Strategia e sicurezza fanno guadagnare. L’AI è lo strumento. Il pallino {dot} segna dove decidi _tu._',
     distinctP: 'Chiunque oggi può comprare un abbonamento a uno strumento AI. Il valore sta nel decidere cosa automatizzare, come proteggere i dati dei tuoi clienti e come misurare il risultato. È da lì che partiamo, sempre.',
-    howEy: 'Come funziona', howP: 'Tocca ogni passaggio per vedere cosa succede. Il sistema propone, tu decidi.', step: (i, n) => `Passo ${i} di ${n}`, steps: 'Passaggi',
+    howEy: 'Come funziona', howH: 'Cosa succede, passaggio per passaggio.', howP: 'Tocca ogni passaggio per vedere cosa succede. Il sistema propone, tu decidi.', step: (i, n) => `Passo ${i} di ${n}`, steps: 'Passaggi',
     calcEy: 'Calcolatore', calcNote: 'Stima indicativa basata su 220 giorni lavorativi e ipotesi prudenti. Nel Process Check la sostituiamo con i numeri reali del tuo flusso.', calcBtn: 'Verifica i tuoi numeri nel Process Check',
     baEy: 'Prima e dopo', baH: 'La stessa giornata, due modi di viverla.', today: 'Oggi', with: n => `Con ${n}`, compare: 'Confronto',
     secEy: 'Sicurezza', secH: 'Il segreto professionale non è negoziabile.', secP: n => `Le misure che applichiamo a ${n} fin dal primo giorno, non come aggiunta finale.`,
@@ -35,7 +35,7 @@ const T = {
     how: 'How it works', problem: 'The problem', distinct: 'What sets us apart', distinctH: 'Strategy and security make the money.<br>AI is the tool.',
     mfText: 'Strategy and security make the money. AI is the tool. The dot {dot} marks where _you_ _decide._',
     distinctP: 'Anyone today can buy a subscription to an AI tool. The value lies in deciding what to automate, how to protect your clients’ data and how to measure the result. That’s where we always start.',
-    howEy: 'How it works', howP: 'Click each step to see what happens. The system proposes, you decide.', step: (i, n) => `Step ${i} of ${n}`, steps: 'Steps',
+    howEy: 'How it works', howH: 'What happens, step by step.', howP: 'Click each step to see what happens. The system proposes, you decide.', step: (i, n) => `Step ${i} of ${n}`, steps: 'Steps',
     calcEy: 'Calculator', calcNote: 'Indicative estimate based on 220 working days and conservative assumptions. In the Process Check we replace it with your real numbers.', calcBtn: 'Check your numbers in the Process Check',
     baEy: 'Before and after', baH: 'The same day, two ways to live it.', today: 'Today', with: n => `With ${n}`, compare: 'Comparison',
     secEy: 'Security', secH: 'Professional secrecy is not negotiable.', secP: n => `The measures we apply to ${n} from day one, not as an afterthought.`,
@@ -114,7 +114,7 @@ ${p.id === 'inbox' ? inboxFunzioni(lang) : ''}
   </div></section>
 
   <section class="ov-section" id="come-funziona" style="padding-top:0"><div class="ov-wrap">
-    <div class="rv"><p class="ov-eyebrow">${t.howEy}</p><h2 class="ov-h2">${esc(p.tagline)}</h2><p class="ov-lead">${t.howP}</p></div>
+    <div class="rv"><p class="ov-eyebrow">${t.howEy}</p><h2 class="ov-h2">${t.howH}</h2><p class="ov-lead">${t.howP}</p></div>
     <div class="sv-flow" data-flow>
       <div class="sv-flow-steps" role="tablist" aria-label="${t.steps}">${flowSteps}</div>
       <div class="ov-card sv-flow-panel">${flowPanels}<div class="sv-flow-progress"><i></i></div></div>

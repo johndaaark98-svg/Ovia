@@ -197,3 +197,5 @@
 }
 .stat-card .fonte { display: block; margin-top: 5px; font-size: 13px; color: var(--faint); }
 .stat-card .fonte a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.lp-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lp-link:hover { color: var(--ink); }

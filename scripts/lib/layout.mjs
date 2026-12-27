@@ -44,6 +44,10 @@ ${itP && enP ? alts : ''}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="${u.locale}">
 <meta property="og:site_name" content="Ovia">
+<meta property="og:image" content="${SITE.url}/assets/og/ovia${lang === 'en' ? '-en' : ''}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${lang === 'en' ? 'Ovia. AI prepares the work. You decide.' : 'Ovia. L’AI prepara il lavoro. Tu decidi.'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Blog Ovia" href="${lang === 'en' ? '/en/blog/feed.xml' : '/blog/feed.xml'}">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>

@@ -62,13 +62,12 @@ function pagina(lang) {
 // Link relativi alla cartella della homepage (/ o /en/).
 export function bloccoHome(lang = 'it') {
   const { faq } = DATA[lang], t = T[lang], voci = faq.filter(f => f.home);
-  const rel = h => lang === 'en' ? h : h.replace(/href="\//g, 'href="');
   return `<!-- FAQ:INIZIO (generato da scripts/build-faq.mjs — non modificare a mano) -->
     <section class="home-faq" id="faq">
       <p class="hf-eyebrow">${t.ey}</p>
       <h2 class="hf-title">${t.homeH}</h2>
-      <div class="hf-list">${voci.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><div class="hf-ans"><p>${rel(faqInline(f.a))}</p></div></details>`).join('')}</div>
-      <p class="hf-more"><a href="${lang === 'en' ? '/en/faq.html' : 'faq.html'}">${t.more(faq.length)}</a></p>
+      <div class="hf-list">${voci.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><div class="hf-ans"><p>${faqInline(f.a)}</p></div></details>`).join('')}</div>
+      <p class="hf-more"><a href="${pathFor(lang, '/faq.html')}">${t.more(faq.length)}</a></p>
       <script type="application/ld+json">${JSON.stringify(faqJsonLd(voci)).replace(/</g, '\\u003c')}</script>
     </section>
     <!-- FAQ:FINE -->`;

@@ -89,8 +89,8 @@
   /* ---------- Calcolatori (IT/EN) ---------- */
   var EN = (document.documentElement.lang || 'it').slice(0, 2) === 'en';
   var LOC = EN ? 'en-GB' : 'it-IT';
-  var eur = function (n) { return new Intl.NumberFormat(LOC, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(n)); };
-  var num = function (n, d) { return new Intl.NumberFormat(LOC, { maximumFractionDigits: d || 0 }).format(n); };
+  var eur = function (n) { return new Intl.NumberFormat(LOC, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' }).format(Math.round(n)); };
+  var num = function (n, d) { return new Intl.NumberFormat(LOC, { maximumFractionDigits: d || 0, useGrouping: 'always' }).format(n); };
   var L = function (it, en) { return EN ? en : it; };
   var GIORNI = 220; // giorni lavorativi/anno
   var CALCS = {

@@ -1468,3 +1468,4 @@ html.oa-open { overflow: hidden; }
 .is-piega > div.is-aperta button::after { transform: translateY(4px) rotate(225deg); }
 .is-piega > div > p { display: none; }
 .is-piega > div.is-aperta > p { display: block; animation: tv-in .35s var(--c-esce) both; }
+#funzioni.ov-section { padding-top: clamp(36px, 4.5vw, 64px) !important; }

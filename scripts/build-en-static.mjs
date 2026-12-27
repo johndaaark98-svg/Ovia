@@ -149,7 +149,8 @@ export async function buildEnStatic({ log = console.log } = {}) {
     en = en.replace('<html lang="it">', '<html lang="en">')
       .replace(/(<link rel="canonical" href=")[^"]+(")/, `$1${SITE}${enP}$2`)
       .replace(/(<meta property="og:url" content=")[^"]+(")/, `$1${SITE}${enP}$2`)
-      .replace(/(<meta property="og:locale" content=")it_IT(")/, '$1en_GB$2');
+      .replace(/(<meta property="og:locale" content=")it_IT(")/, '$1en_GB$2')
+      .replace('/assets/og/ovia.png', '/assets/og/ovia-en.png');
     if (pg.ld) en = conJsonLd(en, 'en', pg.itP, pg.ld);
     if (pg.dict.note) en = en.replace(/(<a [^>]*class="legal-back"[^>]*>[\s\S]*?<\/a>)/, `$1\n    <p class="legal-box" style="margin:0 0 24px">${pg.dict.note}</p>`);
     writeFileSync(ROOT + (enP.endsWith('/') ? enP.slice(1) + 'index.html' : enP.slice(1)), en);

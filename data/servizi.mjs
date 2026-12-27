@@ -322,7 +322,7 @@ export const SERVIZI = {
       { t: 'Checklist', h: 'Il sistema sa cosa serve', p: 'Per ogni cliente e pratica esiste la lista dei documenti necessari, con le scadenze. È la tua conoscenza, messa per iscritto una volta.' },
       { t: 'Richiesta', h: 'Parte la richiesta al cliente', p: 'Il cliente riceve una richiesta chiara, con l’elenco esatto e un canale sicuro per caricare i file.' },
       { t: 'Controllo', h: 'Riconosce cosa è arrivato', p: 'Ogni file ricevuto viene riconosciuto, verificato (è il documento giusto? è leggibile? è completo?) e spuntato dalla lista.' },
-      { t: 'Sollecito', h: 'Sollecita solo ciò che manca', p: 'Il cliente riceve promemoria solo per i documenti mancanti, con un tono che cresce con il tempo. Nessuno sollecito inutile a chi ha già mandato tutto.' },
+      { t: 'Sollecito', h: 'Sollecita solo ciò che manca', p: 'Il cliente riceve promemoria solo per i documenti mancanti, con un tono che cresce con il tempo. Nessun sollecito inutile a chi ha già mandato tutto.' },
       { t: 'Genera', h: 'Documenti pronti dopo la tua firma', p: 'Deleghe, contratti, lettere: dopo l’approvazione i dati della pratica compilano i tuoi modelli, in PDF e Word nella cartella del cliente, sempre all’ultima versione valida.', human: 'Ogni documento nasce dalla tua approvazione' },
     ],
     calc: {
