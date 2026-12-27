@@ -7,26 +7,31 @@ const INK = "#0b0c10", TESTO = "#3c4350", MUTO = "#5b6270", LINEA = "#d5d9e2", B
 
 // ---- Misure del carattere (Instrument Sans): larghezze in millesimi, due cifre in base 36 per lettera, da U+0020 a U+017F ----
 const TAVOLE = {
-  400: "5k7laojwgwlukz6gbababcer73e273cbiiavf5fygofygnesg6gy7373erererfrnpk8hoklkwhqgql9kg72cnj8gcp6kglui8lvi8gwi0jsk8u9j4ishbbacbbaerbu9uetguetgufo9ugugn6o6oev6opmgng8guguafd5ahgdejlbfbejdsba6qbaer0000000000000000000000000000000000000000000000000000000000000000005k7letgc00h400duc9nmabdq0000nmbfaq0000009u00jr2v8d00bidq000000frk8k8k8k8k8k8q0klhqhqhqhq72727272kwkglululululuerlujsjsjsjsisi8h0eteteteteteto1etfofofofo6o6o6o6ogggng8g8g8g8g8erg8gdgdgdgdejguej0000k8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006o0000000000000000000000000000000000000000000000000000000000000000tkqa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  600: "5d87chk7hplulc74c7c7byf47ndp7nccitarfhg3h3g5h3flgmh77n7nf4f4f4g4o3kdhxkrkzhigil8k572bvjsgdoyk5m2ijmeighpigjkkdu7jnjghjc7ccc7f4cy9ufih9fch9fvaah9h07878fi78q5h0glh9h9audqbagsewm8gbewe9c76ic7f40000000000000000000000000000000000000000000000000000000000000000005d87fcgo00hs00efdjmvaff70000mvbfad0000009u00if408d00bff7000000g4kdkdkdkdkdkdqvkrhihihihi72727272l9k5m2m2m2m2m2f4m2jkjkjkjkjgighjfifififififiogfcfvfvfvfv78787878gwh0glglglglglf4glgsgsgsgsewh9ew0000kd00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000780000000000000000000000000000000000000000000000000000000000000000u1qc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  700: "5a8idekci4luli7gcococ9fb7xdi7xcdiyapfng6hag9hbfzguhc7x7xfbfbfbgboakgi1kul0hegel7k072bhk2geouk0m6iomniki4iojgkgu6jwjshncocdcofbdi9ufvhgfmhgfyaihgh77i7ift7iqeh7gshghgb2e0bpgzf3mogtf3eico6ecofb0000000000000000000000000000000000000000000000000000000000000000005a8ifmgu00i400eqe6miahfy0000mibfa60000009u00hr4l8d00befy000000gbkgkgkgkgkgkgrbkuhehehehe72727272lgk0m6m6m6m6m6fbm6jgjgjgjgjsikhsfvfvfvfvfvfvonfmfyfyfyfy7i7i7i7ih4h7gsgsgsgsgsfbgsgzgzgzgzf3hgf30000kg000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007i0000000000000000000000000000000000000000000000000000000000000000uaqd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  400: "5k7laojwgwlukz6gbababcer73e273cbiiavf5fygofygnesg6gy7373erererfrnpk8hoklkwhqgql9kg72cnj8gcp6kglui8lvi8gwi0jsk8u9j4ishbbacbbaerbu9uetguetgufo9ugugn6o6oev6opmgng8guguafd5ahgdejlbfbejdsba6qbaer0000000000000000000000000000000000000000000000000000000000000000005k7letgc00h400duc9nmabdq0000nmbfaq0000009u00jr2v8d00bidq000000frk8k8k8k8k8k8q0klhqhqhqhq72727272kwkglululululuerlujsjsjsjsisi8h0eteteteteteto1etfofofofo6o6o6o6ogggng8g8g8g8g8erg8gdgdgdgdejguejk8etk8etk8etklet0000kletkletkwi3kwguhqfo0000hqfohqfohqfo0000l9gul9gul9gu0000kggn0000726o0000726o726ojpd90000j8ev00gc6ogc6ogc7x0000gc78kggnkggnkggn00kggnlug80000lug8tkqai8afi8afi8afgwd50000gwd5gwd50000i0ah00000000jsgdjsgdjsgdjsgdjsgdu9lbisejishbdshbdshbds00",
+  600: "5d87chk7hplulc74c7c7byf47ndp7nccitarfhg3h3g5h3flgmh77n7nf4f4f4g4o3kdhxkrkzhigil8k572bvjsgdoyk5m2ijmeighpigjkkdu7jnjghjc7ccc7f4cy9ufih9fch9fvaah9h07878fi78q5h0glh9h9audqbagsewm8gbewe9c76ic7f40000000000000000000000000000000000000000000000000000000000000000005d87fcgo00hs00efdjmvaff70000mvbfad0000009u00if408d00bff7000000g4kdkdkdkdkdkdqvkrhihihihi72727272l9k5m2m2m2m2m2f4m2jkjkjkjkjgighjfifififififiogfcfvfvfvfv78787878gwh0glglglglglf4glgsgsgsgsewh9ewkdfikdfikdfikrfc0000krfckrfckzjhl9h9hifv0000hifvhifvhifv0000l8h9l8h9l8h90000krh000007278000072787278ixe70000jsfi00gd78gd78gd9g0000gh85k5h0k5h0k5h000k0h0m2gl0000m2glu1qcigauigauigauhpdq0000hpdqhpdq0000igba00000000jkgsjkgsjkgsjkgsjkgsu7m8jgewjghje9hje9hje900",
+  700: "5a8idekci4luli7gcococ9fb7xdi7xcdiyapfng6hag9hbfzguhc7x7xfbfbfbgboakgi1kul0hegel7k072bhk2geouk0m6iomniki4iojgkgu6jwjshncocdcofbdi9ufvhgfmhgfyaihgh77i7ift7iqeh7gshghgb2e0bpgzf3mogtf3eico6ecofb0000000000000000000000000000000000000000000000000000000000000000005a8ifmgu00i400eqe6miahfy0000mibfa60000009u00hr4l8d00befy000000gbkgkgkgkgkgkgrbkuhehehehe72727272lgk0m6m6m6m6m6fbm6jgjgjgjgjsikhsfvfvfvfvfvfvonfmfyfyfyfy7i7i7i7ih4h7gsgsgsgsgsfbgsgzgzgzgzf3hgf3kgfvkgfvkgfvkufm0000kufmkufml0k6lghghefy0000hefyhefyhefy0000l7hgl7hgl7hg0000kwh70000727i0000727i727iijeo0000k2ft00ge7ige7igea80000gk8mk0h7k0h7k0h700jsh7m6gs0000m6gsuaqdikb2ikb2ikb2i4e00000i4e0i4e00000iobp00000000jggzjggzjggzjggzjggzu6mojsf3jshneihneihnei00",
 };
 const ALTRI = {
-  400: {"–": 586, "—": 886, "‘": 255, "’": 255, "“": 409, "”": 409, "•": 306, "…": 655, "€": 701},
-  600: {"–": 599, "—": 899, "‘": 275, "’": 275, "“": 471, "”": 471, "•": 336, "…": 728, "€": 715},
-  700: {"–": 606, "—": 906, "‘": 285, "’": 285, "“": 502, "”": 502, "•": 351, "…": 765, "€": 722}
+  400: {"Ș": 608, "ș": 473, "Ț": 648, "ț": 377, "ȷ": 240, "Ẁ": 1089, "ẁ": 767, "Ẃ": 1089, "ẃ": 767, "Ẅ": 1089, "ẅ": 767, "ẞ": 713, "Ỳ": 676, "ỳ": 523, "–": 586, "—": 886, "‘": 255, "’": 255, "‚": 248, "“": 409, "”": 409, "„": 398, "•": 306, "…": 655, "‹": 334, "›": 334, "€": 701, "→": 850, "−": 531},
+  600: {"Ș": 637, "ș": 494, "Ț": 664, "ț": 406, "ȷ": 260, "Ẁ": 1087, "ẁ": 800, "Ẃ": 1087, "ẃ": 800, "Ẅ": 1087, "ẅ": 800, "ẞ": 716, "Ỳ": 700, "ỳ": 536, "–": 599, "—": 899, "‘": 275, "’": 275, "‚": 271, "“": 471, "”": 471, "„": 464, "•": 336, "…": 728, "‹": 361, "›": 361, "€": 715, "→": 863, "−": 544},
+  700: {"Ș": 652, "ș": 504, "Ț": 672, "ț": 421, "ȷ": 270, "Ẁ": 1086, "ẁ": 816, "Ẃ": 1086, "ẃ": 816, "Ẅ": 1086, "ẅ": 816, "ẞ": 717, "Ỳ": 712, "ỳ": 543, "–": 606, "—": 906, "‘": 285, "’": 285, "‚": 283, "“": 502, "”": 502, "„": 497, "•": 351, "…": 765, "‹": 374, "›": 374, "€": 722, "→": 870, "−": 551},
+};
+const passo = (c, peso) => {
+  const n = c.codePointAt(0);
+  return n >= 32 && n < 384 ? parseInt(TAVOLE[peso].slice((n - 32) * 2, (n - 32) * 2 + 2), 36) : (ALTRI[peso][c] ?? 0);
 };
 export function larghezza(s, corpo, peso = 400, tra = 0) {
   let w = 0;
-  for (const c of s) {
-    const n = c.codePointAt(0);
-    w += n >= 32 && n < 384 ? parseInt(TAVOLE[peso].substr((n - 32) * 2, 2), 36) : (ALTRI[peso][c] ?? 0);
-  }
+  for (const c of s) w += passo(c, peso);
   return (w * corpo) / 1000 + tra * [...s].length;
 }
 
-// Il carattere copre le lingue europee: ciò che non sa disegnare (emoji, altri alfabeti) si toglie invece di uscire storto.
-export const pulisciNome = (t) => String(t ?? "").normalize("NFC").replace(/['\u2018\u2032`\u00b4]/g, "\u2019").replace(/[^\u0020-\u017e\u2013\u2014\u2019]/g, "").replace(/\s+/g, " ").trim();
+// Il carattere copre le lingue europee scritte in lettere latine. Una lettera con un segno che non conosce perde il segno,
+// il resto (emoji, altri alfabeti) si toglie invece di uscire storto.
+export const pulisciNome = (t) =>
+  [...String(t ?? "").normalize("NFC").replace(/['\u2018\u2032`\u00b4]/g, "\u2019").replace(/\u0162/g, "\u021a").replace(/\u0163/g, "\u021b").replace(/\s+/g, " ")]
+    .map((c) => (passo(c, 700) ? c : [...c.normalize("NFD")].filter((x) => !/\p{M}/u.test(x) && passo(x, 700)).join("")))
+    .join("").replace(/ {2,}/g, " ").trim();
 
 function aCapo(s, corpo, peso, largo) {
   const righe = [""];
@@ -37,22 +42,25 @@ function aCapo(s, corpo, peso, largo) {
   }
   return righe;
 }
-// Il nome più grande possibile: una riga se ci sta, altrimenti due righe equilibrate.
-function componiNome(nome, largo, corpi) {
-  for (const c of corpi) if (larghezza(nome, c, 700) <= largo) return { corpo: c, righe: [nome] };
+// Il nome più grande possibile: su una riga, oppure su due righe equilibrate se così resta molto più grande.
+function componiNome(nome, largo, corpi, massimoDue) {
+  const una = corpi.find((c) => larghezza(nome, c, 700) <= largo);
   const parole = nome.split(" ");
+  let due = null;
   for (const c of corpi) {
-    let meglio = null;
+    if (c > massimoDue) continue;
     for (let i = 1; i < parole.length; i++) {
-      const due = [parole.slice(0, i).join(" "), parole.slice(i).join(" ")], w = Math.max(...due.map((r) => larghezza(r, c, 700)));
-      if (w <= largo && (!meglio || w < meglio.w)) meglio = { w, due };
+      const righe = [parole.slice(0, i).join(" "), parole.slice(i).join(" ")], w = Math.max(...righe.map((r) => larghezza(r, c, 700)));
+      if (w <= largo && (!due || w < due.w)) due = { w, corpo: c, righe };
     }
-    if (meglio) return { corpo: c, righe: meglio.due };
+    if (due) break;
   }
+  if (una && (!due || una * 1.22 >= due.corpo)) return { corpo: una, righe: [nome] };
+  if (due) return due;
   const ultimo = corpi.at(-1);
   let t = nome;
   while (larghezza(`${t}…`, ultimo, 700) > largo && t.length > 4) t = t.slice(0, -1);
-  return { corpo: ultimo, righe: [t === nome ? nome : `${t}…`] };
+  return { corpo: ultimo, righe: [`${t}…`] };
 }
 
 // ---- Il sigillo ----
@@ -200,7 +208,7 @@ export function certificato({ nome, titolo, corso, argomenti = "", codice, semeS
   p.push(...marchio(S, 118, 23), { t: "rett", x: S + 112, y: 94, w: 1, h: 27, pieno: LINEA }, testo(S + 127, 115, "Academy", 17, 400, MUTO));
 
   p.push(testo(S, 224, "Certificato di completamento", 38, 600, BLU, { tra: -0.8 }));
-  const n = componiNome(chi, largo, [72, 66, 60, 54, 48, 43, 39, 35, 31]);
+  const n = componiNome(chi, largo, [72, 66, 60, 54, 49, 43, 39, 35, 31], 49);
   let y = 278;
   p.push(testo(S, y, "Rilasciato a", 17, 400, MUTO));
   y += 15 + n.corpo * 0.84;
@@ -235,7 +243,7 @@ export function anteprima({ nome, titolo, codice, semeSigillo = codice, emesso_i
   p.push({ t: "rett", x: X, y: 0, w: W - X, h: H, pieno: BLU }, ...sigillo(codice, X, 286, 208, { sp: 0.8, seme: semeSigillo }));
   p.push(...marchio(S, 100, 27), { t: "rett", x: S + 131, y: 72, w: 1, h: 31, pieno: LINEA }, testo(S + 149, 97, "Academy", 20, 400, MUTO));
   p.push(testo(S, 206, "Certificato di completamento", 34, 600, BLU, { tra: -0.7 }));
-  const n = componiNome(chi, largo, [80, 72, 64, 57, 51, 46, 41, 36]);
+  const n = componiNome(chi, largo, [80, 72, 64, 57, 51, 46, 41, 36], 57);
   let y = 206 + 30 + n.corpo * 0.9;
   for (const r of n.righe) { p.push(testo(S, Math.round(y), r, n.corpo, 700, INK, { tra: -Math.round(n.corpo * 0.18) / 10 })); y += n.corpo * 1.03; }
   y += 54 - n.corpo * 1.03;
