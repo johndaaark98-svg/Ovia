@@ -35,6 +35,7 @@ export const INBOX = {
     btn2: 'Prenota il Process Check',
     featH: 'Tutto quello che fa Ovia Inbox',
     featP: 'Dodici funzioni, un solo principio: Ovia prepara, le persone dello studio decidono.',
+    altro: 'Mostra tutte e dodici le funzioni', meno: 'Mostra solo le prime quattro',
     features: [
       ['caselle', 'Una sola posta per tutto lo studio', 'Caselle personali, caselle condivise e PEC in un unico posto, anche su più sedi. Ognuno vede solo ciò che gli spetta.'],
       ['tipi', 'Ordinata per tipo', 'Enti, Da rispondere, Da fare, Da girare, Solo da leggere, Rumore. Se non è sicura non sceglie: la mail va in «Da controllare», con il perché.'],
@@ -86,6 +87,7 @@ export const INBOX = {
     btn2: 'Book the Process Check',
     featH: 'Everything Ovia Inbox does',
     featP: 'Twelve features, one principle: Ovia prepares, the people at the firm decide.',
+    altro: 'Show all twelve features', meno: 'Show only the first four',
     features: [
       ['caselle', 'One inbox for the whole firm', 'Personal mailboxes, shared mailboxes and PEC in one place, across several offices too. Everyone sees only what is theirs.'],
       ['tipi', 'Sorted by type', 'Authorities, To reply, To do, To pass on, Read only, Noise. When it isn’t sure it doesn’t choose: the email goes to “To check”, with the reason.'],

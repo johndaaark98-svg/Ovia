@@ -249,6 +249,29 @@ document.querySelectorAll('[data-piega]').forEach(function (ul) {
   piega(); mq.addEventListener('change', piega);
 });
 
+/* ---------- Elenchi lunghi: prima le voci principali, le altre con un tocco ----------
+   [data-corta="4"]: senza JavaScript si legge tutto. */
+document.querySelectorAll('[data-corta]').forEach(function (ul) {
+  var n = +ul.getAttribute('data-corta'), voci = [].slice.call(ul.children), resto = voci.slice(n);
+  if (!resto.length) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'ov-altro'; if (ul.id) b.setAttribute('aria-controls', ul.id);
+  var stato = function (aperto) {
+    resto.forEach(function (li, i) { li.hidden = !aperto; li.style.setProperty('--r', i); });
+    ul.classList.toggle('is-tutte', aperto);
+    b.setAttribute('aria-expanded', aperto); b.textContent = ul.getAttribute(aperto ? 'data-meno' : 'data-altro');
+  };
+  b.addEventListener('click', function () {
+    var apre = b.getAttribute('aria-expanded') !== 'true';
+    stato(apre);
+    if (apre) { var f = resto[0].querySelector('h4 button') || resto[0]; if (f === resto[0]) f.tabIndex = -1; f.focus({ preventScroll: true }); }
+    else { var y = ul.getBoundingClientRect().top; if (y < 80) window.scrollBy({ top: y - 160, behavior: 'smooth' }); }
+  });
+  stato(false); ul.after(b);
+  // chi arriva dalla ricerca nella pagina o da un collegamento trova comunque tutto
+  window.addEventListener('beforeprint', function () { stato(true); });
+});
+
 /* ---------- Landing: l'invito in fondo allo schermo (telefono) ----------
    Un invito alla volta: si vede solo quando quelli della pagina sono fuori dallo schermo. */
 (function () {
@@ -445,8 +468,8 @@ document.querySelectorAll('[data-piega]').forEach(function (ul) {
   var box = document.createElement('div');
   box.className = 'ov-cookie'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', EN ? 'Cookie preferences' : 'Preferenze cookie');
   box.innerHTML = '<p>' + (EN
-    ? 'We only use technical cookies, needed for the site to work. If we ever use statistical cookies, it will be with your consent. <a href="' + P + 'cookie.html">Cookie Policy</a> · <a href="' + P + 'privacy.html">Privacy Policy</a>'
-    : 'Usiamo solo cookie tecnici, necessari al funzionamento del sito. Se un giorno useremo cookie statistici, sarà con il tuo consenso. <a href="/cookie.html">Cookie Policy</a> · <a href="/privacy.html">Privacy Policy</a>') +
+    ? 'We only use technical cookies, needed for the site to work. <span>If we ever use statistical cookies, it will be with your consent. </span><a href="' + P + 'cookie.html">Cookie Policy</a> · <a href="' + P + 'privacy.html">Privacy Policy</a>'
+    : 'Usiamo solo cookie tecnici, necessari al funzionamento del sito. <span>Se un giorno useremo cookie statistici, sarà con il tuo consenso. </span><a href="/cookie.html">Cookie Policy</a> · <a href="/privacy.html">Privacy Policy</a>') +
     '</p><div><button type="button" data-v="accepted">' + (EN ? 'Accept' : 'Accetta') + '</button><button type="button" data-v="rejected">' + (EN ? 'Reject non-essential' : 'Rifiuta non necessari') + '</button></div>';
   box.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () { try { localStorage.setItem(KEY, b.getAttribute('data-v')); } catch (e) {} box.remove(); });

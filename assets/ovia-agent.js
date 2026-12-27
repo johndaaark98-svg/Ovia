@@ -52,7 +52,7 @@
   ricordaArrivo();
 
   var T = EN ? {
-    btn: 'Ovia assistant', btnAria: 'Open the Ovia assistant', dialog: 'Ovia assistant',
+    btn: 'Assistant', btnAria: 'Open the Ovia assistant', dialog: 'Ovia assistant',
     role: 'AI virtual assistant · describe what you need, I’ll suggest the solution',
     close: 'Close', send: 'Send', placeholder: 'Describe what you need…',
     chips: ['Too many emails to handle', 'Clients don’t send their documents', 'Calls get lost', 'I have no overview of my team'],
@@ -72,7 +72,7 @@
     labels: [['Attività', 'Business'], ['Esigenza', 'Need'], ['Strumenti attuali', 'Current tools'], ['Volume/frequenza', 'Volume/frequency'], ['Pacchetto suggerito', 'Suggested package']],
     lang: 'Rispondi sempre in INGLESE (la persona visita la versione inglese del sito; le etichette del riepilogo tra [[SUMMARY]] e [[/SUMMARY]] restano però esattamente in italiano, i valori in inglese),'
   } : {
-    btn: 'Assistente Ovia', btnAria: 'Apri l’assistente Ovia', dialog: 'Assistente Ovia',
+    btn: 'Assistente', btnAria: 'Apri l’assistente Ovia', dialog: 'Assistente Ovia',
     role: 'Assistente virtuale AI · descrivi la tua esigenza, ti propongo la soluzione',
     close: 'Chiudi', send: 'Invia', placeholder: 'Descrivi la tua esigenza…',
     chips: ['Troppe email da gestire', 'I clienti non mandano i documenti', 'Le chiamate si perdono', 'Non ho controllo sul team'],

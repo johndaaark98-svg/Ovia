@@ -19,9 +19,9 @@ function anteprima(t) {
     </figure>`;
 }
 
-function funzioni(t, hTag = 'h3') {
+function funzioni(t, hTag = 'h3', corta = 0) {
   return `<div class="ib-feat-head"><${hTag} class="ib-feat-h">${esc(t.featH)}</${hTag}><p>${esc(t.featP)}</p></div>
-    <ul class="ib-feat" data-piega>${t.features.map(([k, h, p]) => `<li>${icona(k)}<h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ul>
+    <ul class="ib-feat" id="ib-funzioni" data-piega${corta ? ` data-corta="${corta}" data-altro="${esc(t.altro)}" data-meno="${esc(t.meno)}"` : ''}>${t.features.map(([k, h, p]) => `<li>${icona(k)}<h4>${esc(h)}</h4><p>${esc(p)}</p></li>`).join('')}</ul>
     <div class="ib-rules"><p class="ib-rules-h">${esc(t.secH)}</p><ul>${t.security.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <p class="ib-fits">${esc(t.fits)}</p>`;
 }
@@ -40,7 +40,7 @@ export function inboxHome(lang) {
       </div>
       ${anteprima(t)}
     </div>
-    ${funzioni(t)}
+    ${funzioni(t, 'h3', 4)}
   </div></section>`;
 }
 

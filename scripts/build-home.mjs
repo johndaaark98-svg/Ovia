@@ -87,7 +87,7 @@ const T = {
       parts: ['Studio', 'Ascolta', 'Capisce', 'Valuta', 'Approvi tu'],
       label: 'Il tuo sistema', piece: 'Pezzo {n} di 5', doneTag: 'Sistema montato', restart: 'Ricomincia',
       note: 'Esempio dimostrativo con nomi e dati inventati.',
-      s0: { h: 'Che studio hai?', p: 'Ovia si costruisce sul processo del tuo studio, non su un modello generico.' },
+      s0: { h: 'Che studio hai?', p: 'Ovia si costruisce sul processo del tuo studio, non su un modello generico.', prep: 'Ovia prepara' },
       s1: { h: 'Arriva una chiamata. Premi per ascoltarla.', p: 'Ovia la registra e la trascrive da sola. Tu resti concentrato sul cliente, non sugli appunti.', play: 'Ascolta la chiamata', live: 'In ascolto', you: 'Studio' },
       s2: { h: 'Ovia trasforma la chiamata in una scheda.', p: 'Cliente, pratica, impegni e documenti. Quello che il cliente non ha detto con certezza resta «non quantificato»: nessuna cifra inventata.',
         h2: 'Due chiamate dicono cose diverse. Decidi tu.', p2: 'Ovia non sceglie al posto tuo: ti mostra entrambi i valori, con la data di ogni chiamata.',
@@ -164,7 +164,7 @@ const T = {
     ],
     caseBridge: 'Lo stesso metodo, costruito sul processo del tuo studio.',
     pkTag: 'Per OCC, gestori della crisi e consulenti del sovraindebitamento', pkH: 'Una suite che segue la pratica dall\'apertura all\'esdebitazione.', pkP: 'Quattro strumenti pronti, uno per ogni fase della pratica: puoi attivarne anche uno solo. Una persona approva ogni passaggio. Attivi in dieci giorni, li configura lo studio senza un tecnico.', pkBtn: 'Scopri la suite', pkDemo: 'Prova la demo', pkList: [['Ovia Pratiche', 'Dalla chiamata alla pratica pronta, con documenti e solleciti.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Enti fiscali e creditori privati: lettere, PEC, scadenze, stato passivo.', '/circolarizzazione.html'], ['Ovia Piano', 'Simulatore del piano, test di convenienza, preventivo compensi OCC.', '/piano.html'], ['Ovia Esecuzione', 'Rate, riparti e relazioni al giudice per tutti gli anni del piano.', '/esecuzione.html']],
-    raTag: 'Lista d\'attesa aperta · per commercialisti e consulenti del lavoro', raH: 'Ovia Sonar: trova nuovi clienti. E fatti trovare.', raP: 'Al mattino ti mostra le imprese appena nate vicino allo studio, con il motivo per presentarti. E prepara i post per il tuo profilo LinkedIn: escono solo con il tuo sì. I primi 30 professionisti entrano a 29 € al mese invece di 49.', raBtn: 'Entra in lista d\'attesa',
+    raTag: 'Lista d\'attesa aperta · per commercialisti e consulenti del lavoro', raH: 'Ovia Sonar: trova nuovi clienti. E fatti trovare.', raP: 'Al mattino ti mostra le imprese appena nate vicino allo studio, con il motivo per presentarti. E prepara i post per il tuo profilo LinkedIn: escono solo con il tuo sì. I primi 30 professionisti entrano a 29 € al mese invece di 49.', raBtn: 'Entra in lista d\'attesa', raPv: { bar: 'Ovia Sonar · Oggi', aria: 'Esempio di elenco del mattino in Ovia Sonar', rows: [['84', 'Cantieri Aurora Srl', 'Edilizia · 6 km · iscritta 3 giorni fa'], ['71', 'Forma Arredi Srls', 'Arredamento · 12 km · iscritta ieri']], post: ['Post per il tuo LinkedIn', 'Le prime scadenze di chi apre una Srl', 'Da approvare'], note: 'Esempio con dati inventati.' },
     founder: 'Luca Lorenzo', founderRole: 'Fondatore e CEO', story: 'La nostra storia',
     founderAlt: 'Luca Lorenzo, fondatore e CEO di Ovia',
     trustH: 'La responsabilità resta alle persone.',
@@ -226,7 +226,7 @@ const T = {
       parts: ['Firm', 'Listens', 'Understands', 'Assesses', 'You approve'],
       label: 'Your system', piece: 'Piece {n} of 5', doneTag: 'System built', restart: 'Start again',
       note: 'Demo example with made-up names and data.',
-      s0: { h: 'What kind of firm are you?', p: 'Ovia is built on your firm’s own process, not on a generic template.' },
+      s0: { h: 'What kind of firm are you?', p: 'Ovia is built on your firm’s own process, not on a generic template.', prep: 'Ovia prepares' },
       s1: { h: 'A call comes in. Press to listen.', p: 'Ovia records and transcribes it on its own. You stay focused on the client, not on your notes.', play: 'Listen to the call', live: 'Listening', you: 'Firm' },
       s2: { h: 'Ovia turns the call into a record.', p: 'Client, case, commitments and documents. Anything the client didn’t state for certain stays “not quantified”: no invented figures.',
         h2: 'Two calls say different things. You decide.', p2: 'Ovia doesn’t choose for you: it shows both values, with the date of each call.',
@@ -302,7 +302,7 @@ const T = {
     ],
     caseBridge: 'The same method, built on your firm’s own process.',
     pkTag: 'For debt-restructuring bodies, crisis managers and consultants', pkH: 'A suite that follows the case from opening to discharge.', pkP: 'Four ready-made tools, one for each stage of the case: you can switch on just one. A person approves every step. Live in ten days, configured by the firm without a developer. Italian only for now.', pkBtn: 'Discover the suite', pkDemo: 'Try the demo', pkList: [['Ovia Pratiche', 'From the call to a ready case, with documents and reminders.', '/pacchetti.html'], ['Ovia Circolarizzazione', 'Tax bodies and private creditors: letters, PEC, deadlines, liabilities statement.', '/circolarizzazione.html'], ['Ovia Piano', 'Plan simulator, convenience test, OCC fee estimate.', '/piano.html'], ['Ovia Esecuzione', 'Instalments, distributions and reports to the judge for every year of the plan.', '/esecuzione.html']],
-    raTag: 'Waiting list open · for accountants and employment consultants', raH: 'Ovia Sonar: find new clients. And be found.', raP: 'In the morning it shows you the companies just set up near your firm, with a reason to introduce yourself. And it prepares the posts for your LinkedIn profile: they only go out with your yes. The first 30 professionals join at €29 a month instead of €49. Italian only for now.', raBtn: 'Join the waiting list',
+    raTag: 'Waiting list open · for accountants and employment consultants', raH: 'Ovia Sonar: find new clients. And be found.', raP: 'In the morning it shows you the companies just set up near your firm, with a reason to introduce yourself. And it prepares the posts for your LinkedIn profile: they only go out with your yes. The first 30 professionals join at €29 a month instead of €49. Italian only for now.', raBtn: 'Join the waiting list', raPv: { bar: 'Ovia Sonar · Today', aria: 'Sample morning list in Ovia Sonar', rows: [['84', 'Cantieri Aurora Srl', 'Construction · 6 km · registered 3 days ago'], ['71', 'Forma Arredi Srls', 'Furniture · 12 km · registered yesterday']], post: ['Post for your LinkedIn', 'The first deadlines for a new company', 'To approve'], note: 'Example with made-up data.' },
     founder: 'Luca Lorenzo', founderRole: 'Founder and CEO', story: 'Our story',
     founderAlt: 'Luca Lorenzo, founder and CEO of Ovia',
     trustH: 'Responsibility stays with people.',
@@ -402,6 +402,11 @@ function pagina(lang) {
           <p class="case-tag">${esc(t.raTag)}</p>
           <h2 class="ov-h2">${esc(t.raH)}</h2>
           <p class="ov-lead">${esc(t.raP)}</p>
+          <figure class="sn-pv" aria-label="${esc(t.raPv.aria)}">
+            <p class="sn-bar">${esc(t.raPv.bar)}</p>
+            <ul>${t.raPv.rows.map(([n, a, b]) => `<li><b>${esc(n)}</b><span><strong>${esc(a)}</strong>${esc(b)}</span></li>`).join('')}<li class="sn-post"><b aria-hidden="true"></b><span><strong>${esc(t.raPv.post[1])}</strong>${esc(t.raPv.post[0])}</span><em>${esc(t.raPv.post[2])}</em></li></ul>
+            <figcaption>${esc(t.raPv.note)}</figcaption>
+          </figure>
         </div>
         <div class="hm-pk-cta"><a class="ov-btn" href="${SONAR}">${esc(t.raBtn)}</a></div>
       </div>
@@ -423,7 +428,7 @@ function pagina(lang) {
           <p class="kit-p" data-kit-p>${esc(t.kit.s0.p)}</p>
           <button type="button" class="kit-reset" data-kit-reset hidden>${esc(t.kit.restart)}</button>
         </div>
-        <div class="kit-bench" data-kit-bench><div class="kit-stage"><div class="kit-choices">${t.kit.studios.map(st => `<button type="button" class="kit-choice"><strong>${esc(st.name)}</strong><span>${esc(st.sub)}</span></button>`).join('')}</div></div></div>
+        <div class="kit-bench" data-kit-bench><div class="kit-stage"><div class="kit-choices">${t.kit.studios.map(st => `<button type="button" class="kit-choice"><strong>${esc(st.name)}</strong><span>${esc(st.sub)}</span><span class="kit-prep"><b>${esc(t.kit.s0.prep)}</b>${st.eval.docs.map(d => `<i>${esc(d[0])}</i>`).join('')}</span></button>`).join('')}</div></div></div>
       </div>
     </div>
     <p class="sx-note">${esc(t.kit.note)}</p>

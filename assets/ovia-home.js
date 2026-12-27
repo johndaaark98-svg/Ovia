@@ -581,7 +581,9 @@ const ovHome = () => {
       const box = el('div', 'kit-choices');
       K.studios.forEach(sd => {
         const b = el('button', 'kit-choice'); b.type = 'button';
-        b.append(el('strong', '', sd.name), el('span', '', sd.sub));
+        const pr = el('span', 'kit-prep');
+        pr.append(el('b', '', K.s0.prep), ...sd.eval.docs.map(d => el('i', '', d[0])));
+        b.append(el('strong', '', sd.name), el('span', '', sd.sub), pr);
         b.addEventListener('click', () => {
           if (id !== run || st) return;
           st = sd; t0 = performance.now();
