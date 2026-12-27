@@ -13,12 +13,12 @@ export const SONAR = '/sonar.html';
 export const STRUMENTI = {
   it: [
     { id: 'inbox', nome: 'Ovia Inbox', frase: 'Email e PEC in ordine, risposte già scritte. Tu le approvi.', href: '/servizi/inbox.html' },
-    { id: 'sonar', nome: 'Ovia Sonar', frase: 'Le imprese appena nate nella tua zona. Lista d’attesa aperta.', href: SONAR },
+    { id: 'sonar', nome: 'Ovia Sonar', frase: 'Le imprese appena nate nella tua zona, i post per il tuo LinkedIn. Lista d’attesa aperta.', href: SONAR },
     { id: 'suite', nome: 'Suite sovraindebitamento', frase: 'Quattro strumenti per OCC, gestori della crisi e consulenti.', href: '/sovraindebitamento.html' },
   ],
   en: [
     { id: 'inbox', nome: 'Ovia Inbox', frase: 'Email in order, replies already written. You approve them.', href: '/en/services/inbox.html' },
-    { id: 'sonar', nome: 'Ovia Sonar', frase: 'The companies just set up in your area. Waiting list open.', href: SONAR, it: true },
+    { id: 'sonar', nome: 'Ovia Sonar', frase: 'The companies just set up in your area, the posts for your LinkedIn. Waiting list open.', href: SONAR, it: true },
     { id: 'suite', nome: 'Debt-relief suite', frase: 'Four tools for Italian debt-restructuring bodies and consultants.', href: '/sovraindebitamento.html', it: true },
   ],
 };
@@ -60,7 +60,7 @@ export const MODI = {
         'impara+boh': { modo: 'impara', h: 'Parti dal corso.', p: 'Non sai ancora dove usarla, ed è la domanda giusta: il corso comincia da lì, dallo scegliere il lavoro da cui partire. La prima parte è gratis.' },
         usa: { modo: 'costruire', h: 'Qui uno strumento pronto non basta.', p: 'Per questo lavoro non abbiamo uno strumento già fatto, e non te ne vendiamo uno che non c’entra. In trenta minuti di Process Check capiamo se conviene costruirlo.' },
         'usa+posta': { modo: 'usa', h: 'Parti da Ovia Inbox.', p: 'È già costruita per questo: legge email e PEC, le mette in ordine e scrive le risposte. Poi si ferma: niente parte senza il tuo clic.', cta: 'Scopri Ovia Inbox', href: '/servizi/inbox.html' },
-        'usa+clienti+studio': { modo: 'usa', h: 'Parti da Ovia Sonar.', p: 'Ogni mattina ti mostra le imprese appena nate nella tua zona, con un motivo per presentarti. Non è ancora aperto a tutti: entri in lista d’attesa e ti avvisiamo noi.', cta: 'Guarda Ovia Sonar', href: SONAR },
+        'usa+clienti+studio': { modo: 'usa', h: 'Parti da Ovia Sonar.', p: 'Ogni mattina ti mostra le imprese appena nate nella tua zona, con un motivo per presentarti, e prepara i post per il tuo LinkedIn. Non è ancora aperto a tutti: entri in lista d’attesa e ti avvisiamo noi.', cta: 'Guarda Ovia Sonar', href: SONAR },
         'usa+pratiche+studio': { modo: 'usa', h: 'Dipende dalle pratiche che segui.', p: 'Se segui il sovraindebitamento c’è una suite già pronta, uno strumento per ogni fase. Per le altre pratiche il sistema si costruisce sul tuo studio: si parte dal Process Check.', cta: 'Guarda la suite', href: '/sovraindebitamento.html' },
         'usa+boh': { modo: 'costruire', h: 'Prima capiamo dove va il tempo.', p: 'Scegliere uno strumento senza saperlo è il modo più facile per sprecare soldi. Il Process Check serve a questo: trenta minuti sul tuo lavoro vero.' },
         'usa+boh+me': { modo: 'impara', h: 'Parti dal corso.', p: 'Cerchi per te e non sai ancora dove usarla: uno strumento oggi sarebbe un acquisto alla cieca. Prova la prima parte del corso, è gratis e senza registrazione.' },
@@ -104,7 +104,7 @@ export const MODI = {
         'impara+boh': { modo: 'impara', h: 'Start with the course.', p: 'You don’t know yet where to use it, and that is the right question: the course starts there, by choosing the first job to work on. The first part is free. In Italian for now.' },
         usa: { modo: 'costruire', h: 'A ready-made tool isn’t enough here.', p: 'We don’t have an off-the-shelf tool for this, and we won’t sell you one that doesn’t fit. In a thirty-minute Process Check we work out whether it’s worth building.' },
         'usa+posta': { modo: 'usa', h: 'Start with Ovia Inbox.', p: 'It’s already built for this: it reads your email, puts it in order and writes the replies. Then it stops: nothing goes out without your click.', cta: 'Discover Ovia Inbox', href: '/en/services/inbox.html' },
-        'usa+clienti+studio': { modo: 'usa', h: 'Start with Ovia Sonar.', p: 'Every morning it shows you the companies just set up in your area, with a reason to introduce yourself. It isn’t open to everyone yet: join the waiting list and we’ll let you know. Italian market only.', cta: 'See Ovia Sonar', href: SONAR },
+        'usa+clienti+studio': { modo: 'usa', h: 'Start with Ovia Sonar.', p: 'Every morning it shows you the companies just set up in your area, with a reason to introduce yourself, and prepares the posts for your LinkedIn. It isn’t open to everyone yet: join the waiting list and we’ll let you know. Italian market only.', cta: 'See Ovia Sonar', href: SONAR },
         'usa+pratiche+studio': { modo: 'costruire', h: 'Start with the Process Check.', p: 'Every firm’s cases follow their own steps, so the system is built around yours. If you handle Italian debt-relief cases, there is also a ready-made suite.' },
         'usa+boh': { modo: 'costruire', h: 'First, let’s see where the time goes.', p: 'Choosing a tool without knowing is the easiest way to waste money. That is what the Process Check is for: thirty minutes on your real work.' },
         'usa+boh+me': { modo: 'impara', h: 'Start with the course.', p: 'You’re looking for yourself and don’t know yet where to use it: a tool today would be a blind purchase. Try the first part of the course, it’s free and needs no sign-up. In Italian for now.' },

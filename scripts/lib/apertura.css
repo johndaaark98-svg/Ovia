@@ -74,6 +74,7 @@
 .ap[data-fase="fatto"] .ap-si { stroke-dashoffset: 0; transition: stroke-dashoffset .35s .1s var(--c-esce); }
 .ap-scia { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; animation: ap-scia .9s cubic-bezier(.2, .6, .3, 1) forwards; }
 .ap-hint { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--ink); text-align: center; transition: opacity .3s; }
+.ap-hint b { font-weight: inherit; }
 .ap-hint span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ap:has(.ap-dot:focus-visible) .ap-hint span { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-weight: 400; color: var(--muted); }
 .ap-no { min-height: 40px; padding: 0 12px; border: 0; background: none; font: 500 15px/1.2 var(--font); letter-spacing: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: opacity .3s, color .15s; }

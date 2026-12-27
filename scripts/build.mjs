@@ -113,7 +113,7 @@ ${academyLlms()}
 
 ## Usa: strumenti già pronti
 - [Ovia Inbox](${SITE.url}/servizi/inbox.html): ${PRODOTTI.find(p => p.id === 'inbox').pitch}
-- [Ovia Sonar](${SITE.url}${SONAR}) (prima si chiamava Ovia Radar): per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese; al mattino mostra le imprese appena iscritte nella zona dello studio, in ordine di punteggio, con il motivo per presentarsi; prepara la bozza del primo messaggio e non invia nulla da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
+- [Ovia Sonar](${SITE.url}${SONAR}) (prima si chiamava Ovia Radar): per commercialisti e consulenti del lavoro. Ogni notte legge il Registro Imprese; al mattino mostra le imprese appena iscritte nella zona dello studio, in ordine di punteggio, con il motivo per presentarsi. Prepara anche i post per il profilo LinkedIn del professionista, che escono solo dopo la sua approvazione. Non contatta nessuno da solo. Non ancora aperto al pubblico: lista d'attesa attiva, i primi 30 professionisti lo attivano a 29 €/mese invece di 49.
 - [Suite per il sovraindebitamento](${SITE.url}/sovraindebitamento.html): quattro strumenti per OCC, gestori della crisi e consulenti del sovraindebitamento, uno per fase della pratica, con approvazione umana su ogni passaggio.
 - [Ovia Pratiche](${SITE.url}/pacchetti.html): dalla chiamata al numero verde alla pratica pronta per il gestore; documenti richiesti, solleciti, relazione iniziale.
 - [Ovia Circolarizzazione](${SITE.url}/circolarizzazione.html): circolarizzazione dei creditori (enti fiscali e creditori privati) generata dalle regole del Codice della crisi, lettere in Word, termini di 30 giorni, stato passivo.
