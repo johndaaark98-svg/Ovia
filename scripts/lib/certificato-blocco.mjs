@@ -6,7 +6,7 @@ import { CORSO, CERTIFICATO } from '../../data/academy.mjs';
 // il QR dell'esempio porta alla pagina di verifica: una riga per numero, in base 36
 const QR = '29:8tplkv.4imgxt.6ghu8t.6ggu3h.6grzod.4jd0ld.8tz2pr.fvgg.589rxc.7s3a2x.6x0qda.5uy2h2.1nl8zv.3x0mio.4fnxlr.78tyuy.3gjkaq.416wa1.6c7adf.1ayr7n.5hwtf8.18e8n.8tdbo2.4iyrdr.6ghhbl.6hggv2.6gr8rh.4ivi36.8u7foq';
 const FOTO = '/assets/academy/certificato.webp', POST = '/assets/academy/certificato-post.webp';
-const dati = () => esc(JSON.stringify({ titolo: CORSO.certificato, corso: CORSO.titolo, argomenti: CERTIFICATO.argomenti, numeri: CERTIFICATO.numeri, qr: QR }));
+const dati = () => esc(JSON.stringify({ titolo: CORSO.certificato, corso: CORSO.titolo, argomenti: CERTIFICATO.argomenti, numeri: CERTIFICATO.numeri, prova: { punti: 11, su: 12 }, qr: QR }));
 
 export const certificatoTesta = '<link rel="preload" as="style" href="/assets/ovia-academy.css">';
 export const certificatoScript = '\n<script type="module" src="/assets/ovia-certificato.js"></script>';

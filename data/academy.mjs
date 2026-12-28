@@ -42,8 +42,8 @@ export const CORSO = {
 
 // Il certificato: testi della sezione che lo mostra (hub e pagina del corso) e contenuti dell'esempio.
 export const CERTIFICATO = {
-  argomenti: 'Modello dati, sicurezza, GDPR e AI Act, tempi, costi e fornitori',
-  numeri: [['12', 'moduli'], ['70', 'lezioni'], ['12', 'laboratori'], ['12', 'prove superate'], ['8', 'ore circa']],
+  argomenti: 'Governo del progetto, modello dati, misura dell\'AI, sicurezza, GDPR e AI Act, fornitori',
+  numeri: [['12', 'moduli'], ['70', 'lezioni'], ['12', 'laboratori'], ['12', 'prove dei guardiani'], ['8', 'ore circa']],
   verifica: '/certificato/',
   campo: 'Scrivi il tuo nome e guarda come sarà',
   nota: 'Resta sul tuo schermo: non salviamo niente.',
@@ -51,6 +51,7 @@ export const CERTIFICATO = {
     ['Si compone da solo', 'Finisci il corso, confermi il nome e il certificato è pronto, con la data e il suo codice.'],
     ['Il sigillo è unico', 'Il disegno nasce dal codice: non ce ne sono due uguali. Nel bordo, ingrandendo, si legge il tuo nome.'],
     ['Chiunque può verificarlo', 'Basta inquadrare il QR o scrivere il codice su oviaitalia.it/certificato.'],
+    ['Dice se hai superato la prova finale', 'La riga blu, con il punteggio e la data, compare solo a chi la supera. Senza, il certificato resta valido.'],
   ],
   linkedin: {
     h: 'Su LinkedIn in un clic.',
