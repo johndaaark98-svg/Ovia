@@ -64,7 +64,7 @@ function ldCorso() {
 /* ------------------------------------------------------------------ */
 function vetrine() {
   return [
-    `<div class="ac-vetro v-gioca"><img src="${IMG}scena-gioca.webp" alt="" width="900" height="675" loading="lazy" decoding="async"><div class="v-inv"><kbd><span class="tasto">Invio</span><span class="dito">Apri</span></kbd><span><b>${esc(T.scene.invito[0])}</b><small>${esc(T.scene.invito[1])}</small></span></div></div>`,
+    `<div class="ac-vetro v-gioca"><img src="${IMG}scena-gioca.webp" alt="" width="900" height="675" loading="lazy" decoding="async"><div class="v-inv"><kbd><span class="tasto">Invio</span><span class="dito">Siediti</span></kbd><span><b>${esc(T.scene.invito[0])}</b><small>${esc(T.scene.invito[1])}</small></span></div></div>`,
     `<div class="ac-vetro v-prog"><div class="v-foglio"><em>Il tuo progetto · domanda ${T.scene.domanda.n} di ${CORSO.numeri.progetto}</em><b>${esc(T.scene.domanda.q)}</b><div class="r">${esc(T.scene.domanda.r)}</div><div class="p" aria-hidden="true">${Array.from({ length: CORSO.numeri.progetto }, (_, i) => `<i${i < T.scene.domanda.n ? ' class="on"' : ''}></i>`).join('')}</div></div></div>`,
     `<div class="ac-vetro v-guard"><img src="${IMG}sfida.webp" alt="" width="900" height="720" loading="lazy" decoding="async"><div class="v-dom"><em>${esc(T.scene.guardiano.chi)} · ${T.scene.guardiano.n} di 5 <span aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i < T.scene.guardiano.n ? ' class="on"' : ''}></i>`).join('')}</span></em><b>${esc(T.scene.guardiano.q)}</b></div></div>`,
     `<div class="ac-vetro v-fine"><div class="v-carte" aria-hidden="true"><div><b>Piano di progetto</b><i></i><i></i><i></i></div><div><b>Certificato</b><i></i><i></i></div></div><img src="${IMG}pallino-tocco.webp" alt="" width="520" height="520" loading="lazy" decoding="async"></div>`,
@@ -142,6 +142,7 @@ function paginaCorso() {
     <a class="ac-aula" href="${CORSO.prova}?lavagna" data-prova aria-label="${esc(T.chiara.invito)}: ${esc(T.chiara.durata)}">
       <img class="foto" src="${foto(1440)}" srcset="${foto(720)} 720w, ${foto(1080)} 1080w, ${foto(1440)} 1440w, ${foto(2160)} 2160w" sizes="(max-width: 960px) 100vw, 1200px" alt="${esc(T.chiara.alt)}" width="1440" height="810" loading="lazy" decoding="async">
       <span class="lav" aria-hidden="true"><img src="${IMG}lavagna.webp" alt="" width="900" height="658" loading="lazy" decoding="async"></span>
+      <span class="banco" aria-hidden="true"><img src="${IMG}banco.webp" alt="" width="2000" height="417" loading="lazy" decoding="async"><img class="pal" src="${IMG}pallino-dietro.webp" alt="" width="600" height="375" loading="lazy" decoding="async"></span>
       <span class="guarda" aria-hidden="true"><i></i><b>${esc(T.chiara.invito)}</b><small>${esc(T.chiara.durata)}</small></span>
       <span class="eti">${esc(T.chiara.eti)}</span>
     </a>
