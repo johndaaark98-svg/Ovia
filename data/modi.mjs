@@ -34,7 +34,7 @@ export const MODI = {
     lista: [
       { id: 'impara', nome: 'Impara', h: 'Impari a dirigere un progetto\u00a0AI.',
         p: 'Ovia Academy è un corso pratico, anche per chi non sa programmare: le domande da fare, i dati da proteggere, i punti in cui deve decidere una persona.',
-        punti: ['Circa 6 ore, a tappe da 3–5 minuti', 'Alla fine hai in mano il Piano del tuo progetto', 'La prima parte è gratis, senza registrazione'],
+        punti: ['Circa 8 ore, a tappe da 3–5 minuti', 'Alla fine hai in mano il Piano del tuo progetto', 'La prima parte è gratis, senza registrazione'],
         nota: '29 €, una volta sola', cta: 'Vai a Ovia Academy', href: ACADEMY },
       { id: 'usa', nome: 'Usa', h: 'Accendi uno strumento già pronto.',
         p: 'Già costruiti: li configuriamo sul tuo studio e cominci a usarli.',
@@ -56,7 +56,7 @@ export const MODI = {
       // Le risposte. Si cerca la chiave più precisa: come+peso+chi, poi come+peso, poi come.
       r: {
         impara: { modo: 'impara', h: 'Parti dal corso.', p: 'Vuoi saperlo fare: Ovia Academy ti insegna a dirigere un progetto AI senza scrivere una riga di codice. Usa il tuo lavoro come esempio, e alla fine avrai un Piano pronto da far costruire a chiunque.' },
-        'impara+posta': { modo: 'impara', h: 'Parti dal corso, con la tua posta come esempio.', p: 'Vuoi saperlo fare: il corso ti guida con 22 domande sul tuo lavoro. Rispondi pensando alle email, e alla fine avrai il Piano per metterle in ordine.' },
+        'impara+posta': { modo: 'impara', h: 'Parti dal corso, con la tua posta come esempio.', p: 'Vuoi saperlo fare: il corso ti guida con 28 domande sul tuo lavoro. Rispondi pensando alle email, e alla fine avrai il Piano per metterle in ordine.' },
         'impara+boh': { modo: 'impara', h: 'Parti dal corso.', p: 'Non sai ancora dove usarla, ed è la domanda giusta: il corso comincia da lì, dallo scegliere il lavoro da cui partire. La prima parte è gratis.' },
         usa: { modo: 'costruire', h: 'Qui uno strumento pronto non basta.', p: 'Per questo lavoro non abbiamo uno strumento già fatto, e non te ne vendiamo uno che non c’entra. In trenta minuti di Process Check capiamo se conviene costruirlo.' },
         'usa+posta': { modo: 'usa', h: 'Parti da Ovia Inbox.', p: 'È già costruita per questo: legge email e PEC, le mette in ordine e scrive le risposte. Poi si ferma: niente parte senza il tuo clic.', cta: 'Scopri Ovia Inbox', href: '/servizi/inbox.html' },

@@ -212,6 +212,41 @@
 .ac-guardiano { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: start; }
 .ac-guardiano img { display: block; width: 74px; height: 80px; border-radius: 6px; background: var(--n); object-fit: contain; }
 
+/* ---------- Chiara, alla lavagna ---------- */
+.ac-chiara-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 72px); align-items: end; margin-bottom: clamp(26px, 3.4vw, 44px); }
+.ac-chiara-h .ov-lead { margin: 0; }
+.ac-aula { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #dfe1e3; container-type: inline-size; }
+.ac-aula .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* il rettangolo della lavagna nella foto, in parti di larghezza e di altezza */
+.ac-aula .lav { position: absolute; left: 39.4%; top: 10.79%; width: 53.8%; height: 69.91%; background: linear-gradient(97deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 34%, rgba(0, 8, 70, .13)) var(--b); display: grid; place-items: center; }
+.ac-aula .lav img { width: 92%; height: auto; display: block; }
+.ac-aula .guarda { position: absolute; left: 3.2cqw; bottom: 3.4cqw; display: grid; grid-template-columns: auto auto; column-gap: 15px; align-items: center; background: #fff; color: var(--b); border-radius: 99px; padding: 11px 26px 11px 12px; box-shadow: 0 16px 44px rgba(0, 12, 80, .28); transition: transform .22s cubic-bezier(.2, .9, .3, 1); }
+.ac-aula:hover .guarda { transform: translateY(-3px); }
+.ac-aula .guarda i { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 50%; background: var(--b); position: relative; }
+.ac-aula .guarda i::after { content: ''; position: absolute; left: 19px; top: 14px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.ac-aula .guarda b { font-size: 17px; font-weight: 600; letter-spacing: -.014em; line-height: 1.2; }
+.ac-aula .guarda small { font-size: 14px; color: var(--muted); }
+.ac-aula .eti { position: absolute; right: 14px; bottom: 12px; font-size: 12.5px; font-weight: 600; color: var(--ink); background: rgba(255, 255, 255, .92); border-radius: 99px; padding: 6px 12px; }
+.ac-tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 4vw, 56px); margin-top: clamp(24px, 3vw, 38px); }
+.ac-tre h3 { font-size: 19px; letter-spacing: -.014em; margin-bottom: 6px; }
+.ac-tre p { font-size: 16px; line-height: 1.55; color: var(--body); }
+@media (max-width: 960px) {
+  .ac-chiara-h, .ac-tre { grid-template-columns: 1fr; }
+  .ac-chiara-h { align-items: start; }
+  .ac-aula .guarda { left: 14px; bottom: 14px; padding: 8px 18px 8px 9px; column-gap: 11px; }
+  .ac-aula .guarda i { width: 40px; height: 40px; } .ac-aula .guarda i::after { left: 16px; top: 12px; border-left-width: 13px; border-top-width: 8px; border-bottom-width: 8px; }
+}
+@media (max-width: 620px) {
+  /* sul telefono la foto è bassa: invito ed etichetta scendono sotto */
+  .ac-aula { aspect-ratio: auto; background: var(--n); display: grid; container-type: normal; overflow: hidden; }
+  .ac-aula .foto { position: relative; aspect-ratio: 16 / 9; height: auto; }
+  .ac-aula .lav { top: calc(56.25vw * .1079); height: auto; aspect-ratio: 1033 / 755; }
+  .ac-aula .guarda { position: static; justify-content: start; background: none; color: #fff; box-shadow: none; border-radius: 0; padding: 14px 16px 6px; }
+  .ac-aula .guarda i { background: #fff; } .ac-aula .guarda i::after { border-left-color: var(--b); }
+  .ac-aula .guarda small { color: var(--su2); }
+  .ac-aula .eti { position: static; background: none; color: var(--su2); padding: 0 16px 16px; font-weight: 500; }
+}
+
 /* ---------- Il Piano di progetto ---------- */
 .ac-notte { margin-top: var(--sez); padding: var(--sez) 0; background: var(--n); color: #fff; overflow: hidden; }
 .ac-notte .ov-h2 { color: #fff; max-width: 14ch; }

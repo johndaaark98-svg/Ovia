@@ -21,6 +21,9 @@ const ALT = path => ({ it: path, en: null });
 const nn = i => String(i + 1).padStart(2, '0');
 const euro = n => `${n} €`;
 const UNO = PREZZI.fasce[0].euro;
+// la foto della classe: il server che la conserva la prepara nella misura che serve
+const FOTO = '037e147dd5d38f8d74511b6d00b2f6c3_generated_ccc09edc.jpg';
+const foto = w => `https://media.base44.com/images/public/6b322e7b0ba6e858b856d31a/${FOTO}/v1/fill/w_${w},h_${Math.round(w * 9 / 16)},al_c,q_84,usm_0.66_1.00_0.01,enc_auto,quality_auto/${FOTO}`;
 const plain = t => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
 
 // percorsi, immagine di condivisione, foglio di stile della sezione
@@ -114,7 +117,7 @@ function paginaCorso() {
 
   <div class="ov-wrap"><dl class="ac-fatti">${T.fatti.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
 
-  <div class="ac-barra" data-barra><nav class="ov-wrap ac-barra-in" aria-label="In questa pagina"><strong>${esc(CORSO.titolo)}</strong><a href="#come-funziona">Come funziona</a><a href="#programma">Programma</a><a href="#piano">Il Piano</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="${LINK.accedi}">Accedi</a><a class="ac-btn" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a></nav></div>
+  <div class="ac-barra" data-barra><nav class="ov-wrap ac-barra-in" aria-label="In questa pagina"><strong>${esc(CORSO.titolo)}</strong><a href="#come-funziona">Come funziona</a><a href="#chiara">Chiara</a><a href="#programma">Programma</a><a href="#piano">Il Piano</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="${LINK.accedi}">Accedi</a><a class="ac-btn" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a></nav></div>
 
   <section class="ov-section" id="per-chi"><div class="ov-wrap ac-due">
     <div><h2 class="ov-h2">${esc(T.perChi.h)}</h2><p class="ov-lead">${esc(T.perChi.p)}</p></div>
@@ -132,6 +135,17 @@ function paginaCorso() {
   <section class="ov-section" id="come-funziona"><div class="ov-wrap">
     <h2 class="ov-h2">${esc(T.come.h)}</h2><p class="ov-lead">${esc(T.come.p)}</p>
     <ol class="ac-passi">${T.come.passi.map(([a, b], i) => `<li>${visual[i]}<h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+  </div></section>
+
+  <section class="ov-section" id="chiara"><div class="ov-wrap">
+    <div class="ac-chiara-h"><h2 class="ov-h2">${esc(T.chiara.h)}</h2><p class="ov-lead">${esc(T.chiara.p)}</p></div>
+    <a class="ac-aula" href="${CORSO.prova}?lavagna" data-prova aria-label="${esc(T.chiara.invito)}: ${esc(T.chiara.durata)}">
+      <img class="foto" src="${foto(1440)}" srcset="${foto(720)} 720w, ${foto(1080)} 1080w, ${foto(1440)} 1440w, ${foto(2160)} 2160w" sizes="(max-width: 960px) 100vw, 1200px" alt="${esc(T.chiara.alt)}" width="1440" height="810" loading="lazy" decoding="async">
+      <span class="lav" aria-hidden="true"><img src="${IMG}lavagna.webp" alt="" width="900" height="658" loading="lazy" decoding="async"></span>
+      <span class="guarda" aria-hidden="true"><i></i><b>${esc(T.chiara.invito)}</b><small>${esc(T.chiara.durata)}</small></span>
+      <span class="eti">${esc(T.chiara.eti)}</span>
+    </a>
+    <div class="ac-tre">${T.chiara.voci.map(([a, b]) => `<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>
   </div></section>
 
   <section class="ac-banda ac-blu" id="guardiani" aria-labelledby="ac-g-h" data-guardiani>
@@ -159,7 +173,7 @@ function paginaCorso() {
     <div class="ac-doc"><article class="ac-doc-in" aria-label="Esempio di Piano di progetto, caso inventato">
       <div class="ac-doc-h"><div><p>${esc(T.piano.doc.et)}</p><h3>${esc(T.piano.doc.nome)}</h3><span>${esc(T.piano.doc.sotto)}</span></div><b class="tag">${esc(T.piano.doc.tag)}</b></div>
       <dl>${T.piano.doc.righe.map(([a, b, c]) => `<div${c === 'me' ? ' class="me"' : ''}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-      <p class="ac-doc-f"><span>Creato con Ovia Academy</span><span>Il tuo sarà completo, con tutte e 22 le risposte</span></p>
+      <p class="ac-doc-f"><span>Creato con Ovia Academy</span><span>Il tuo sarà completo, con tutte e ${CORSO.numeri.progetto} le risposte</span></p>
     </article></div>
   </div></section>
 
@@ -208,7 +222,7 @@ function paginaCorso() {
 
   <section class="ov-wrap" id="inizia"><div class="ac-fine ac-blu">
     <div><h2>${esc(T.fine.h)}</h2><p>${esc(T.fine.p)}</p><div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a><a class="ac-btn ac-btn-g" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a></div></div>
-    <img src="${IMG}mondo-11.webp" alt="" width="1040" height="780" loading="lazy" decoding="async">
+    <img src="${IMG}mondo-12.webp" alt="" width="1040" height="780" loading="lazy" decoding="async">
   </div></section>
 
   <div class="ac-compra" data-compra><p><strong>${euro(UNO)}</strong>una volta sola</p><a class="ac-btn" href="${LINK.acquista()}">Iscriviti</a></div>
@@ -313,6 +327,6 @@ export function buildAcademy({ log = console.log } = {}) {
 export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI, CERTIFICATO.verifica];
 export const academyLlms = () => `## Ovia Academy (corsi online)
 - [Ovia Academy](${SITE.url}${HUB}): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
-- [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
+- [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, un’insegnante virtuale alla lavagna in ogni mondo (creata con l'AI e dichiarata come tale), circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
 - [Verifica un certificato](${SITE.url}${CERTIFICATO.verifica}): chi riceve un certificato di Ovia Academy controlla qui il codice.
 - [Condizioni di vendita dei corsi](${SITE.url}${CONDIZIONI})`;

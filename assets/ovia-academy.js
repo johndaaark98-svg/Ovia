@@ -56,7 +56,7 @@
       hero.classList.add('in-gioco'); d.documentElement.classList.add('ac-gioca'); box.hidden = false; box.classList.remove('pronto');
       box.innerHTML = '<div class="ac-attesa" role="status"><img src="/assets/academy/pallino.webp" alt="" width="440" height="440">Sto montando il primo mondo…</div>';
       var f = d.createElement('iframe');
-      f.title = 'Prova gratuita del corso: il primo mondo, Il Campo Base'; f.allow = 'fullscreen; autoplay'; f.src = url + '?incorporato=1';
+      f.title = 'Prova gratuita del corso: il primo mondo, Il Campo Base'; f.allow = 'fullscreen; autoplay'; f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'incorporato=1';
       f.addEventListener('load', function () { box.classList.add('pronto'); try { f.contentWindow.focus(); } catch (e) { f.focus(); } });
       box.appendChild(f);
       var bar = d.createElement('div'); bar.className = 'ac-gioco-bar'; bar.innerHTML = '<p>Stai giocando il primo mondo, gratis</p>';
