@@ -33,7 +33,7 @@ export function condizioni() {
         'Il corso è in italiano e si segue da soli, senza orari: non comprende lezioni dal vivo né correzioni o risposte date da una persona. La durata indicata è una stima.',
         'I casi raccontati nel corso, compreso quello di Terraferma, sono inventati e servono da esempio.') },
       { h: 'Chiara: l’insegnante virtuale e l’assistente', html: p(
-        'Chiara non è una persona: il suo volto e la sua voce sono generati con l’intelligenza artificiale, e lo trovi scritto in ogni lezione alla lavagna. I testi che pronuncia li abbiamo scritti e controllati noi, e ne rispondiamo.',
+        'Chiara non è una persona: il suo volto e la sua voce sono generati con l’intelligenza artificiale, e lo trovi scritto in ogni lezione alla lavagna. I testi che pronuncia fanno parte del corso, e ne rispondiamo noi.',
         `«Chiedi a Chiara» è un assistente basato sull’intelligenza artificiale: risponde per iscritto alle tue domande sugli argomenti del corso, a ogni ora. Le risposte si compongono in quel momento e <strong>possono contenere errori</strong>: servono a capire meglio le lezioni, non a prendere decisioni su un caso reale. Se una risposta e una lezione non dicono la stessa cosa, vale la lezione. Le domande dei guardiani e della prova finale non le risolve al posto tuo.`,
         `Per tenerlo disponibile a tutti c’è un limite: ${TUTOR.ora} domande in un’ora e ${TUTOR.giorno} in un giorno per persona. C’è anche un tetto mensile per tutti insieme: se si raggiunge, l’assistente si ferma e riprende il primo del mese dopo. Il resto del corso continua a funzionare, e per un dubbio che non può aspettare ci scrivi a ${mail}.`) },
       { h: 'Che cosa ti serve per seguirlo', html: ul(
