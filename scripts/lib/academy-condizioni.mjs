@@ -3,7 +3,7 @@
 // Se si cambia la sostanza di una clausola: aggiornare CONDIZIONI_VERSIONE e CONDIZIONI_DATA
 // (la versione accettata resta registrata con ogni ordine).
 import {
-  CORSO, LINK, PREZZI, VENDITORE, RECESSO_GIORNI, GARANZIA_MESI, AVVISO_GIORNI, CONDIZIONI_VERSIONE, CONDIZIONI_DATA,
+  CORSO, LINK, PREZZI, VENDITORE, RECESSO_GIORNI, GARANZIA_MESI, AVVISO_GIORNI, TUTOR, CONDIZIONI_VERSIONE, CONDIZIONI_DATA,
 } from '../../data/academy.mjs';
 
 const mail = `<a href="mailto:${VENDITORE.email}">${VENDITORE.email}</a>`;
@@ -29,9 +29,13 @@ export function condizioni() {
         `I corsi Ovia Academy sono venduti da <strong>${VENDITORE.nome}</strong>, ${VENDITORE.indirizzo}, partita IVA e codice fiscale ${VENDITORE.piva} (di seguito «noi»). Ovia è un marchio di ${VENDITORE.nome}`,
         `Per qualsiasi questione sui corsi scrivi a ${mail}.`) },
       { h: 'Che cosa compri', html: p(
-        `Compri l’accesso personale a un corso online, con le funzioni descritte nella pagina del corso al momento dell’acquisto. Per «${CORSO.titolo}» sono: ${N.lezioni} lezioni in ${N.mondi} mondi, ${N.laboratori} laboratori, ${N.prove} prove finali, le ${N.progetto} domande che compongono il Piano di progetto in PDF, la verifica di sicurezza, il glossario e il certificato di completamento.`,
-        'Il corso è in italiano e si segue da soli, senza orari: non comprende lezioni dal vivo, tutor o correzioni individuali. La durata indicata è una stima.',
+        `Compri l’accesso personale a un corso online, con le funzioni descritte nella pagina del corso al momento dell’acquisto. Per «${CORSO.titolo}» sono: ${N.lezioni} lezioni in ${N.mondi} mondi, ${N.mondi} lezioni alla lavagna, ${N.laboratori} laboratori, ${N.prove} prove dei guardiani, le ${N.progetto} domande che compongono il Piano di progetto in PDF, la prova finale (facoltativa), i fogli di lavoro da scaricare, la verifica di sicurezza, il glossario, l’assistente «Chiedi a Chiara» e il certificato di completamento.`,
+        'Il corso è in italiano e si segue da soli, senza orari: non comprende lezioni dal vivo né correzioni o risposte date da una persona. La durata indicata è una stima.',
         'I casi raccontati nel corso, compreso quello di Terraferma, sono inventati e servono da esempio.') },
+      { h: 'Chiara: l’insegnante virtuale e l’assistente', html: p(
+        'Chiara non è una persona: il suo volto e la sua voce sono generati con l’intelligenza artificiale, e lo trovi scritto in ogni lezione alla lavagna. I testi che pronuncia li abbiamo scritti e controllati noi, e ne rispondiamo.',
+        `«Chiedi a Chiara» è un assistente basato sull’intelligenza artificiale: risponde per iscritto alle tue domande sugli argomenti del corso, a ogni ora. Le risposte si compongono in quel momento e <strong>possono contenere errori</strong>: servono a capire meglio le lezioni, non a prendere decisioni su un caso reale. Se una risposta e una lezione non dicono la stessa cosa, vale la lezione. Le domande dei guardiani e della prova finale non le risolve al posto tuo.`,
+        `Per tenerlo disponibile a tutti c’è un limite: ${TUTOR.ora} domande in un’ora e ${TUTOR.giorno} in un giorno per persona. C’è anche un tetto mensile per tutti insieme: se si raggiunge, l’assistente si ferma e riprende il primo del mese dopo. Il resto del corso continua a funzionare, e per un dubbio che non può aspettare ci scrivi a ${mail}.`) },
       { h: 'Che cosa ti serve per seguirlo', html: ul(
         'un computer, un tablet o un telefono con una connessione a internet;',
         'un browser aggiornato (Chrome, Edge, Firefox o Safari). Per il mondo in 3D il dispositivo deve supportare la grafica WebGL; se non la supporta, c’è la versione a mappa con le stesse lezioni;',
@@ -77,6 +81,7 @@ export function condizioni() {
       { h: 'Il certificato', html: p(
         'Il certificato si ottiene quando hai completato tutte le tappe del corso e superato tutte le prove. Riporta il nome che indichi, il titolo del corso, la data e un codice. Chi ha il codice può controllare su una pagina pubblica che il certificato è valido.',
         '<strong>È</strong> un certificato di completamento: lo rilasciamo noi e attesta che hai completato il corso. <strong>Non è</strong> un titolo di studio, una qualifica o una certificazione professionale, non è rilasciato da un ente accreditato, non abilita a nessuna professione e non sostituisce la formazione obbligatoria per legge.',
+        `Chi ha completato il corso può affrontare anche la prova finale su un caso nuovo. È facoltativa e non serve per avere il certificato: se la superi, sul certificato e sulla pagina di verifica compaiono il punteggio e la data. Non è un esame di abilitazione: misura quanto hai imparato in questo corso.`,
         'Possiamo revocarlo in caso di recesso, di rimborso o se è stato ottenuto in modo scorretto.') },
       { h: 'Che cosa il corso non è', html: p(
         'Il corso è formazione. Quando parla di privacy, leggi, contratti o sicurezza dà informazioni generali, aggiornate con cura ma non riferite al tuo caso: <strong>non è consulenza legale, fiscale o tecnica</strong>. Prima di prendere decisioni su dati di persone reali, fatti seguire da un professionista.',
@@ -84,11 +89,11 @@ export function condizioni() {
       { h: 'Responsabilità', html: p(
         'Rispondiamo dei danni causati da un nostro inadempimento secondo la legge. Nulla in queste condizioni esclude o limita i diritti dei consumatori né la nostra responsabilità per dolo, colpa grave o danni alla persona.',
         'Se compri nell’esercizio della tua attività d’impresa o professionale, e sempre salvi il dolo e la colpa grave, la nostra responsabilità complessiva per ogni ordine non supera l’importo che hai pagato per quell’ordine.',
-        'Nelle risposte sul progetto <strong>non inserire dati di clienti o di altre persone reali</strong>: non servono per il corso, e della loro presenza risponde chi li scrive.') },
+        'Nelle risposte sul progetto, nella prova finale e nelle domande a Chiara <strong>non inserire dati di clienti o di altre persone reali</strong>: non servono per il corso, e della loro presenza risponde chi li scrive.') },
       { h: 'Fatture', html: p(
         `Se compri con partita IVA, inserisci i dati richiesti al momento del pagamento: la fattura elettronica la emette ${VENDITORE.nome} Se sei un privato e vuoi la fattura, chiedila prima di pagare o insieme all’ordine. In ogni caso ricevi per email la conferma del pagamento.`) },
       { h: 'Dati personali', html: p(
-        'Come usiamo i dati di account, acquisti, progressi e certificati, dove sono conservati e per quanto tempo è spiegato nella <a href="/privacy.html#academy">Privacy Policy</a>.',
+        'La <a href="/privacy.html#academy">Privacy Policy</a> spiega come usiamo i dati di account, acquisti, progressi, prove e certificati, che cosa succede alle domande che fai a Chiara, dove stanno i dati e per quanto tempo li teniamo.',
         `Se vuoi, puoi dare al corso un voto da 1 a 5 stelle e aggiungere un commento: li usiamo per migliorarlo, che è un nostro legittimo interesse, e li pubblichiamo solo con il tuo consenso, che puoi revocare scrivendo a ${mail}. Il testo e la firma si cancellano insieme agli altri dati del corso.`) },
       { h: 'Reclami e controversie', html: p(
         `Per un reclamo scrivi a ${mail}: di norma rispondiamo entro 10 giorni lavorativi, e quasi sempre basta questo.`,

@@ -26,6 +26,8 @@ export const prezzoPosto = n => PREZZI.fasce.filter(f => n >= f.da).at(-1).euro;
 export const RECESSO_GIORNI = 14;
 export const GARANZIA_MESI = 24;
 export const AVVISO_GIORNI = 90;
+// Quante domande può fare una persona al tutor «Chiedi a Chiara»: gli stessi numeri di PER_PERSONA in tutor.server.js, sulla piattaforma.
+export const TUTOR = { ora: 20, giorno: 60 };
 
 export const CORSO = {
   slug: 'dirigere-un-progetto-ai',
@@ -335,6 +337,8 @@ export const FAQ_CORSO = [
   ['Funziona dal telefono?', 'Sì: telefono, tablet e computer. Sul telefono muovi Pallino con il dito, al computer con la tastiera. Inizi su un dispositivo e riprendi su un altro. Se il tuo non regge il 3D, c’è la versione a mappa con le stesse lezioni.'],
   ['Posso provarlo prima di pagare?', 'Sì. Il primo mondo, «Il Campo Base», è gratis e senza registrazione: Chiara alla lavagna, 5 lezioni, un laboratorio e il primo guardiano. [Giocalo adesso](/academy/prova/).'],
   ['Chi è Chiara?', 'È l’insegnante virtuale del corso: il volto e la voce sono generati con l’intelligenza artificiale, e lo trovi scritto in ogni video. Spiega alla lavagna ciò che c’è nelle lezioni scritte, con altri esempi. Dei contenuti risponde L3 Innovation S.r.l.'],
+  ['Posso fare domande durante il corso?', `Sì. Dentro ogni mondo c’è «Chiedi a Chiara»: scrivi che cosa non ti è chiaro e te lo rispiega in un altro modo, o con un esempio del tuo mestiere. Risponde a ogni ora, anche di notte. È un assistente AI, non una persona: può sbagliare, e se non è d’accordo con una lezione vale la lezione. Il massimo è ${TUTOR.ora} domande in un’ora e ${TUTOR.giorno} in un giorno. Le domande dei guardiani non le risolve al posto tuo: ti aiuta a ragionare.`],
+  ['Come faccio a sapere se ho imparato davvero?', 'Alla fine c’è una prova su un caso che nel corso non hai mai visto: sei fogli da leggere, dodici domande e una decisione da scrivere. Tre domande sono decisive, perché lì un errore farebbe male a qualcuno: vanno prese tutte. Se vuoi, fai anche una prova d’ingresso prima di cominciare: alla fine vedi i due risultati uno accanto all’altro.'],
   ['Il corso basta per dirigere un progetto?', 'Ti insegna un metodo e te lo fa usare: scopo, tappe, conti, rischi, fornitori, sicurezza, collaudo. Non sostituisce l’esperienza, e su un sistema con dati veri servono anche uno sviluppatore esperto e chi segue la privacy. Il corso ti insegna quando chiamarli e che cosa chiedere.'],
   ['Devo avere già un progetto in mente?', 'No. Se ce l’hai, esci con il suo Piano. Se non ce l’hai, segui il caso guida: Terraferma, un’associazione inventata con problemi molto reali. Potrai tornare e rispondere quando il progetto arriva.'],
   ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato. Non devi spiegare perché. Con il recesso si chiude l’accesso e l’eventuale certificato viene revocato.'],
@@ -344,7 +348,7 @@ export const FAQ_CORSO = [
   ['Come si paga?', 'Online, su una pagina protetta di Stripe: i metodi disponibili li vedi lì. I dati della tua carta non passano da noi. È un pagamento unico: nessun abbonamento, nessun rinnovo.'],
   ['Il certificato vale come titolo?', 'No, ed è giusto dirlo prima. È un certificato di completamento: dice che hai fatto tutto il percorso e superato le prove, e chiunque può controllarlo con il codice. Non è un titolo di studio né una certificazione professionale, non è rilasciato da un ente accreditato e non abilita a nessuna professione.'],
   ['È una consulenza legale?', 'No. Il corso spiega in parole semplici le regole su dati e AI e ti insegna quali domande portare a chi se ne occupa. Per decidere sul tuo caso serve un avvocato o chi segue la privacy per te.'],
-  ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, certificato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Ti chiediamo solo di non scriverci dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
+  ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, certificato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Le domande che fai a Chiara noi non le conserviamo: per avere la risposta passano da un fornitore di AI negli Stati Uniti. Ti chiediamo solo di non scrivere da nessuna parte dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
   ['Se cambia una legge, il corso si aggiorna?', 'Quando correggiamo una lezione la trovi aggiornata nel tuo corso, senza pagare altro. Le fonti ufficiali sono elencate nel corso, con il link: puoi controllare da te.'],
 ];
 
