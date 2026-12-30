@@ -19,7 +19,7 @@ export const FAQ_CATEGORIE = [
 export const FAQ = [
   // ---------------- Ovia e il metodo ----------------
   { c: 'ovia', home: true, q: 'Cos’è Ovia, in parole semplici?',
-    a: 'Ovia progetta sistemi con l’intelligenza artificiale che preparano il lavoro ripetitivo, come email, documenti, chiamate e scadenze, e poi si fermano ad aspettare una persona. Ci sono tre modi per lavorare con noi: **impari** a dirigere un progetto AI con Ovia Academy, **usi** uno strumento già pronto, oppure ci **fai costruire** un sistema sul tuo modo di lavorare.' },
+    a: 'Ovia progetta sistemi con l’intelligenza artificiale che preparano il lavoro ripetitivo, come email, documenti, chiamate e scadenze, e poi si fermano ad aspettare una persona. Ci sono tre modi per lavorare con noi: **impari** a dirigere e governare l’AI con Ovia Academy, **usi** uno strumento già pronto, oppure ci **fai costruire** un sistema sul tuo modo di lavorare.' },
   { c: 'ovia', home: true, q: 'Impara, Usa, Fai costruire: qual è quello giusto per me?',
     a: '**Impara**, se vuoi capire prima di spendere o saperlo fare tu: [Ovia Academy](/academy/) è un corso pratico, da 29 € una volta sola. **Usa**, se vuoi togliere presto un lavoro ripetitivo: [Ovia Inbox](/servizi/inbox.html), [Ovia Sonar](/sonar.html) e la [suite per il sovraindebitamento](/sovraindebitamento.html) sono già costruiti. **Fai costruire**, se il tuo modo di lavorare non sta in un programma già fatto: si parte dal Process Check. Se hai un dubbio, [tre domande in home](/#trova-la-tua-strada) ti dicono da dove partire.' },
   { c: 'ovia', q: 'Che cosa vuol dire il pallino blu?',

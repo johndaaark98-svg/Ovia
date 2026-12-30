@@ -1,6 +1,6 @@
 // Genera le pagine di Ovia Academy (solo italiano):
 //   /academy/index.html                        hub
-//   /academy/dirigere-un-progetto-ai.html      pagina del corso
+//   /academy/project-management-sistemi-ai.html   pagina del corso (gli indirizzi di prima rimandano qui)
 //   /academy/condizioni.html                   condizioni di vendita
 // Testi, prezzi, programma e indirizzo della piattaforma stanno in data/academy.mjs.
 // La prova giocabile (/academy/prova/) è un'applicazione a parte e non passa da qui.
@@ -20,6 +20,8 @@ const IMG = '/assets/academy/';
 const ALT = path => ({ it: path, en: null });
 const nn = i => String(i + 1).padStart(2, '0');
 const euro = n => `${n} €`;
+// nei titoli grandi il nome va a capo in un punto solo: «Project Management / dei Sistemi AI»
+const NOME = esc(CORSO.titolo).replace('Project Management', 'Project&nbsp;Management').replace('Sistemi AI', 'Sistemi&nbsp;AI');
 const UNO = PREZZI.fasce[0].euro;
 // la foto della classe: il server che la conserva la prepara nella misura che serve
 const FOTO = '037e147dd5d38f8d74511b6d00b2f6c3_generated_ccc09edc.jpg';
@@ -94,14 +96,14 @@ function paginaCorso() {
   const visual = vetrine();
   const pre = `<link rel="preload" as="image" href="${IMG}testata.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">\n<link rel="preload" as="image" href="${IMG}testata-900.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">`;
 
-  return head({ title: T.seo.title, description: T.seo.desc, path: CORSO.path, alt: ALT(CORSO.path), jsonld, extra: extra('academy-corso.jpg', 'Il mondo 3D del corso «Dirigere un progetto AI» di Ovia Academy') + '\n' + pre }).replace('<div class="ov-page">', '<div class="ov-page ac-corso-pagina">') + header('academy', 'it', ALT(CORSO.path)) + `
+  return head({ title: T.seo.title, description: T.seo.desc, path: CORSO.path, alt: ALT(CORSO.path), jsonld, extra: extra('academy-corso.jpg', `Il mondo 3D del corso «${CORSO.titolo}» di Ovia Academy`) + '\n' + pre }).replace('<div class="ov-page">', '<div class="ov-page ac-corso-pagina">') + header('academy', 'it', ALT(CORSO.path)) + `
 <main class="ac">
   <section class="ac-hero" data-hero aria-labelledby="ac-h1">
     <div class="ov-wrap ac-hero-in">
-      ${briciole([['Home', '/'], ['Ovia Academy', HUB], [CORSO.titolo]]).replace('class="ov-breadcrumb"', 'class="ov-breadcrumb ac-crumb"')}
+      ${briciole([['Home', '/'], ['Ovia Academy', HUB], ['Il corso']]).replace('class="ov-breadcrumb"', 'class="ov-breadcrumb ac-crumb"')}
       <div class="ac-copy">
         <p class="ac-et">${esc(h.et)}</p>
-        <h1 id="ac-h1">${esc(h.h1[0])} <span>${esc(h.h1[1])}</span></h1>
+        <h1 id="ac-h1">${NOME} <span>${esc(h.h1)}</span></h1>
         <p class="ac-lead">${esc(h.lead)}</p>
         <div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a><a class="ac-btn ac-btn-g" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a></div>
         <p class="ac-nota">${esc(h.nota)}<br>Hai già il corso? <a href="${LINK.accedi}">Accedi</a></p>
@@ -128,7 +130,7 @@ function paginaCorso() {
   </div></section>
 
   <section class="ov-section" id="saprai-fare"><div class="ov-wrap">
-    <h2 class="ov-h2">${esc(T.saprai.h)}</h2>
+    <h2 class="ov-h2">${esc(T.saprai.h)}</h2><p class="ov-lead">${esc(T.saprai.p)}</p>
     <ul class="ac-saprai">${T.saprai.voci.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('')}</ul>
   </div></section>
 
@@ -245,7 +247,7 @@ function paginaHub() {
     ${briciole([['Home', '/'], ['Ovia Academy']])}
     <section class="ac-hub-h"><h1>${t.hero.h1.map(x => `<span>${esc(x)}</span>`).join(' ')}</h1><div><p class="ov-lead">${esc(t.hero.lead)}</p><p>Hai già un corso? <a class="ac-link" href="${LINK.accedi}">Accedi</a></p></div></section>
     <section class="ac-primo ac-blu" aria-labelledby="ac-primo-h">
-      <div class="ac-primo-t"><p class="ac-et">${esc(t.corso.et)}</p><h2 id="ac-primo-h">${esc(CORSO.titolo)}</h2><p>${esc(t.corso.p)}</p>
+      <div class="ac-primo-t"><p class="ac-et">${esc(t.corso.et)}</p><h2 id="ac-primo-h">${NOME}</h2><p>${esc(t.corso.p)}</p>
         <dl><div><dt>${N.mondi}</dt><dd>mondi</dd></div><div><dt>${N.lezioni}</dt><dd>lezioni</dd></div><div><dt>${N.ore}</dt><dd>ore circa</dd></div><div><dt>${euro(UNO)}</dt><dd>una volta sola</dd></div></dl>
         <div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${CORSO.path}">${esc(t.corso.cta)}</a><a class="ac-btn ac-btn-g" href="${CORSO.prova}">Gioca gratis</a></div></div>
       <img src="${IMG}testata.webp" srcset="${IMG}testata-900.webp 900w, ${IMG}testata.webp 1600w" sizes="(max-width: 960px) 104vw, 860px" alt="Due isole del mondo 3D del corso, collegate da un ponte" width="1600" height="1045" fetchpriority="high" decoding="async">
@@ -314,10 +316,19 @@ function paginaVerifica() {
 <script src="/assets/ovia-verifica.js" defer></script>` + chiudi(false);
 }
 
+// Una pagina che ha cambiato indirizzo: chi ha il collegamento di prima arriva a quella di oggi, con il resto dell'indirizzo.
+const rimando = (a) => `<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>${esc(CORSO.titolo)} | Ovia Academy</title>
+<link rel="canonical" href="${SITE.url}${a}"><meta http-equiv="refresh" content="0; url=${a}">
+<script>location.replace('${a}' + location.search + location.hash)</script></head>
+<body><p>La pagina ha cambiato indirizzo: <a href="${a}">${esc(CORSO.titolo)}</a>.</p></body></html>
+`;
+
 export function buildAcademy({ log = console.log } = {}) {
   mkdirSync(ROOT + 'academy', { recursive: true });
   writeFileSync(ROOT + 'academy/index.html', paginaHub());
   writeFileSync(ROOT + CORSO.path.slice(1), paginaCorso());
+  for (const vecchio of CORSO.prima) writeFileSync(ROOT + vecchio.slice(1), rimando(CORSO.path));
   writeFileSync(ROOT + CONDIZIONI.slice(1), paginaCondizioni());
   mkdirSync(ROOT + CERTIFICATO.verifica.slice(1), { recursive: true });
   writeFileSync(ROOT + CERTIFICATO.verifica.slice(1) + 'index.html', paginaVerifica());
@@ -328,6 +339,6 @@ export function buildAcademy({ log = console.log } = {}) {
 export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI, CERTIFICATO.verifica];
 export const academyLlms = () => `## Ovia Academy (corsi online)
 - [Ovia Academy](${SITE.url}${HUB}): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
-- [Dirigere un progetto AI](${SITE.url}${CORSO.path}): corso online in italiano per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, un’insegnante virtuale alla lavagna in ogni mondo (creata con l'AI e dichiarata come tale), circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
+- [${CORSO.titolo}](${SITE.url}${CORSO.path}): corso online in italiano per dirigere e governare l'AI, per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, un’insegnante virtuale alla lavagna in ogni mondo (creata con l'AI e dichiarata come tale), circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
 - [Verifica un certificato](${SITE.url}${CERTIFICATO.verifica}): chi riceve un certificato di Ovia Academy controlla qui il codice.
 - [Condizioni di vendita dei corsi](${SITE.url}${CONDIZIONI})`;

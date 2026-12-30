@@ -30,14 +30,17 @@ export const AVVISO_GIORNI = 90;
 export const TUTOR = { ora: 20, giorno: 60 };
 
 export const CORSO = {
-  slug: 'dirigere-un-progetto-ai',
-  titolo: 'Dirigere un progetto AI',
-  // il nome che compare sul certificato e su LinkedIn (lo stesso di `dicitura` nel catalogo della piattaforma)
-  certificato: 'Project Management di sistemi AI su dati riservati',
-  path: '/academy/dirigere-un-progetto-ai.html',
+  slug: 'project-management-sistemi-ai',
+  // il nome del corso è uno solo: sulla pagina, sul certificato e su LinkedIn (`titolo` nel catalogo della piattaforma)
+  titolo: 'Project Management dei Sistemi AI',
+  // a che cosa serve: sta sotto il nome (`sottotitolo` nel catalogo della piattaforma)
+  sottotitolo: 'Per dirigere e governare l’AI, anche con dati riservati',
+  path: '/academy/project-management-sistemi-ai.html',
+  // indirizzi che la pagina ha avuto prima: restano in piedi e portano a quello di oggi
+  prima: ['/academy/dirigere-un-progetto-ai.html'],
   prova: '/academy/prova/',
   // numeri veri del corso: usare solo questi
-  numeri: { mondi: 12, lezioni: 70, laboratori: 12, prove: 12, domandeProve: 65, progetto: 28, verifica: 59, bloccanti: 19, pm: 24, glossario: 170, ore: 8 },
+  numeri: { mondi: 12, lezioni: 70, laboratori: 12, prove: 12, domandeProve: 65, progetto: 28, verifica: 59, bloccanti: 19, pm: 24, glossario: 180, ore: 8 },
 };
 
 // Il certificato: testi della sezione che lo mostra (hub e pagina del corso) e contenuti dell'esempio.
@@ -73,8 +76,8 @@ export const LINK = {
 
 export const HUB = '/academy/';
 export const CONDIZIONI = '/academy/condizioni.html';
-export const CONDIZIONI_VERSIONE = '1.1';
-export const CONDIZIONI_DATA = '28 dicembre 2026';
+export const CONDIZIONI_VERSIONE = '1.2';
+export const CONDIZIONI_DATA = '30 dicembre 2026';
 
 // ---------------------------------------------------------------------
 // PROGRAMMA: dodici mondi, nell'ordine in cui si attraversano.
@@ -171,13 +174,13 @@ export const MONDI = [
 // ---------------------------------------------------------------------
 export const T = {
   seo: {
-    title: 'Corso: dirigere un progetto AI senza programmare | Ovia Academy',
-    desc: `Impara a dirigere un progetto AI anche se non sai programmare: 12 mondi in 3D, un’insegnante virtuale alla lavagna, il piano del tuo progetto e il certificato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
+    title: `${CORSO.titolo}: corso online da zero | Ovia`,
+    desc: `Il corso per dirigere e governare l’AI anche se non sai programmare: 12 mondi in 3D, un’insegnante virtuale alla lavagna, il piano del tuo progetto e il certificato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
   },
   hero: {
-    et: 'Corso online · circa 8 ore, quando vuoi',
-    h1: ['Impara a dirigere un progetto AI.', 'Anche se non sai programmare.'],
-    lead: 'Dodici mondi in 3D, un’insegnante alla lavagna in ognuno, 70 lezioni da pochi minuti. E un risultato da portare via: il piano del tuo progetto, pronto da dare a chi lo costruirà.',
+    et: 'Corso online da zero · circa 8 ore, quando vuoi',
+    h1: 'Per dirigere e\u00a0governare l’AI.', // seconda riga del titolo: la prima è il nome del corso
+    lead: 'Anche se non sai programmare. Dodici mondi in 3D, un’insegnante alla lavagna in ognuno, 70 lezioni da pochi minuti. E un risultato da portare via: il piano del tuo progetto, pronto da dare a chi lo costruirà.',
     nota: 'IVA inclusa, un pagamento solo. Hai 14 giorni per ripensarci.',
     gioca: 'Gioca gratis il primo mondo',
     qui: 'Gioca qui',
@@ -208,6 +211,7 @@ export const T = {
   },
   saprai: {
     h: 'Che cosa saprai fare, già dal giorno dopo.',
+    p: 'Dirigere vuol dire portare un sistema AI dall’idea all’uso: scopo, persone, tempi, costi. Governare vuol dire tenerlo sotto controllo: quali dati usa, che cosa può fare da solo, chi ne risponde.',
     voci: [
       ['Leggere un preventivo', 'e vedere che cosa manca: accessi, copie, registri, tempi, costi dopo il lancio.'],
       ['Disegnare i dati su carta', 'in nove passi, e consegnare a chi costruisce uno schema che si può usare.'],
@@ -282,7 +286,7 @@ export const T = {
       ['I fogli di lavoro', 'Un foglio di calcolo già pronto con calendario, conti, rischi e registri. E la scheda dei primi dieci minuti.'],
       ['Verifica di sicurezza', '59 domande per capire se un sistema regge, 19 bloccanti.'],
       ['Le 24 domande del project manager', 'Da tenere davanti a ogni riunione.'],
-      ['Glossario', 'Oltre 170 termini spiegati con parole normali, a un clic da ogni lezione.'],
+      ['Glossario', '180 termini spiegati con parole normali, a un clic da ogni lezione.'],
       ['Certificato di completamento', 'Con il tuo nome, un codice che chiunque può verificare e tutto pronto per LinkedIn.'],
       ['Accesso senza scadenza', 'Computer, tablet e telefono. Riprendi sempre da dove eri.'],
     ],
@@ -334,6 +338,7 @@ export const T = {
 // Domande frequenti: **grassetto** e [testo](/percorso) come nel resto del sito.
 export const FAQ_CORSO = [
   ['Serve saper programmare?', 'No. Nel corso non si scrive una riga di codice. Impari come è fatto un sistema, che cosa chiedere a chi lo costruisce e come controllare il risultato. Ogni parola tecnica è spiegata la prima volta che compare e resta nel glossario.'],
+  ['È un corso per usare l’AI nella gestione dei progetti?', 'No, è il contrario. Qui l’AI non è lo strumento con cui gestisci un progetto: è ciò che il progetto costruisce. Impari a portare un sistema AI dall’idea all’uso, cioè a dirigerlo, e a tenerlo sotto controllo, cioè a governarlo.'],
   ['Quanto dura?', 'Circa 8 ore in tutto, a tappe da 3–5 minuti, compreso il tempo per scrivere il tuo Piano. Non ci sono orari né scadenze: puoi farne una al giorno o finirlo in un fine settimana. I progressi si salvano da soli.'],
   ['Funziona dal telefono?', 'Sì: telefono, tablet e computer. Sul telefono muovi Pallino con il dito, al computer con la tastiera. Inizi su un dispositivo e riprendi su un altro. Se il tuo non regge il 3D, c’è la versione a mappa con le stesse lezioni.'],
   ['Posso provarlo prima di pagare?', 'Sì. Il primo mondo, «Il Campo Base», è gratis e senza registrazione: Chiara alla lavagna, 5 lezioni, un laboratorio e il primo guardiano. [Giocalo adesso](/academy/prova/).'],
@@ -368,7 +373,7 @@ export const T_HUB = {
   },
   corso: {
     et: 'Il primo corso',
-    p: 'Impara a dirigere un progetto AI. Anche se non sai programmare. Dodici mondi in 3D, un’insegnante alla lavagna e un guardiano in ognuno, il piano del tuo progetto in PDF e un certificato con il tuo nome.',
+    p: 'Per dirigere e governare l’AI, anche se non sai programmare. Dodici mondi in 3D, un’insegnante alla lavagna e un guardiano in ognuno, il piano del tuo progetto in PDF e un certificato con il tuo nome.',
     cta: 'Scopri il corso',
   },
   come: {
@@ -408,7 +413,7 @@ export const T_HUB = {
 export const T_HOME = {
   et: 'Ovia Academy',
   h: 'Prima di farti costruire un sistema, impara a dirigerlo.',
-  p: 'Il corso di Ovia per chi deve dirigere un progetto AI senza saper programmare. Si gioca: dodici mondi in 3D, un’insegnante alla lavagna in ognuno, e alla fine hai in mano il piano del tuo progetto.',
+  p: `«${CORSO.titolo}» è il corso per chi deve dirigere e governare l’AI senza saper programmare. Si gioca: dodici mondi in 3D, un’insegnante alla lavagna in ognuno, e alla fine hai in mano il piano del tuo progetto.`,
   cta: 'Scopri il corso',
   prova: 'Gioca gratis',
 };

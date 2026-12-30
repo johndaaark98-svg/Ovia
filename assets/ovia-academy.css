@@ -37,6 +37,7 @@
 .ac-et { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 18px; }
 .ac-hero h1 { color: #fff; font-size: var(--t-h1); line-height: 1.04; letter-spacing: -.022em; margin-bottom: 22px; }
 .ac-hero h1 span { display: block; color: rgba(255, 255, 255, .74); }
+@media (min-width: 961px) { .ac-hero h1 { margin-right: -140px; } .ac-primo h2 { margin-right: -240px; } }
 .ac-lead { font-size: var(--t-lead); line-height: 1.5; color: var(--su2); max-width: 31em; margin-bottom: 28px; }
 .ac-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .ac-nota { margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--su3); }
@@ -93,6 +94,7 @@
 .ac-barra a:not(.ac-btn) { font-size: 15px; font-weight: 500; color: var(--body); padding: 6px 0; white-space: nowrap; }
 .ac-barra a:not(.ac-btn):hover, .ac-barra a[aria-current="true"] { color: var(--b); }
 .ac-barra .ac-btn { padding: 11px 18px; font-size: 15px; }
+@media (max-width: 1160px) { .ac-barra-in { gap: 16px; } }
 
 /* ---------- Per chi ---------- */
 .ac-due { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
@@ -482,7 +484,8 @@
   .ac-cond { grid-template-columns: 1fr; } .ac-indice { position: static; max-height: none; } .ac-indice ol { columns: 2; border-left: 0; } .ac-indice a { padding-left: 0; }
 }
 @media (max-width: 760px) {
-  .ac-hero h1 { font-size: var(--t-h2); margin-bottom: 18px; }
+  .ac-hero h1 { font-size: min(var(--t-h2), 8.8vw); margin-bottom: 18px; }
+  .ac-primo h2 { font-size: min(var(--t-h2), 7.7vw); }
   .ac-lead { font-size: 17px; margin-bottom: 22px; }
   .ac-btn { white-space: normal; }
   .ac-ctas .ac-btn { width: 100%; }

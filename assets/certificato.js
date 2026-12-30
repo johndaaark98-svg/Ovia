@@ -35,12 +35,17 @@ export const pulisciNome = (t) =>
 
 function aCapo(s, corpo, peso, largo) {
   const righe = [""];
-  for (const parola of s.replace(/ (su|di|e|a|da|in|con|per) /g, " $1\u00a0").split(" ")) {
+  for (const parola of s.replace(/ (su|di|dei|del|e|a|da|in|con|per) /g, " $1\u00a0").split(" ")) {
     const prova = righe.at(-1) ? `${righe.at(-1)} ${parola}` : parola;
     if (larghezza(prova, corpo, peso) <= largo || !righe.at(-1)) righe[righe.length - 1] = prova;
     else righe.push(parola);
   }
   return righe;
+}
+// Il nome del corso su una riga sola, nel corpo più grande che ci sta; se non ci sta nemmeno nel più piccolo va a capo.
+function componiTitolo(titolo, largo, corpi) {
+  const tra = (c) => -Math.round(c * 0.2) / 10, una = corpi.find((c) => larghezza(titolo, c, 600, tra(c)) <= largo), corpo = una ?? corpi.at(-1);
+  return { corpo, tra: tra(corpo), righe: una ? [titolo] : aCapo(titolo, corpo, 600, largo) };
 }
 // Il nome più grande possibile: su una riga, oppure su due righe equilibrate se così resta molto più grande.
 function componiNome(nome, largo, corpi, massimoDue) {
@@ -208,7 +213,8 @@ const provaFinale = (x, y, corpo, { punti, su, il }, conData = true) => [
   testo(x + corpo * 1.1, y, `Prova finale superata su un caso nuovo${PUNTO}${punti} su ${su}${conData ? `${PUNTO}${dataEstesa(il)}` : ""}`, corpo, 600, BLU, { tra: -0.1 }),
 ];
 
-export function certificato({ nome, titolo, corso, argomenti = "", codice, semeSigillo = codice, emesso_il, numeri = [], quadratino = null, prova = null }) {
+const curvo = (s) => s.replace(/'/g, "\u2019"); // l'apostrofo da stampa
+export function certificato({ nome, titolo, sottotitolo = "", argomenti = "", codice, semeSigillo = codice, emesso_il, numeri = [], quadratino = null, prova = null }) {
   const W = 1188, H = 840, X = 868, S = 92, largo = 540, chi = pulisciNome(nome) || "Il tuo nome", p = [];
   p.push({ t: "rett", x: X, y: 0, w: W - X, h: H, pieno: BLU });
   p.push(...cornice(W, H, 26, X, `OVIA ACADEMY · CERTIFICATO DI COMPLETAMENTO · ${chi.toUpperCase()} · ${codice} · `));
@@ -223,12 +229,15 @@ export function certificato({ nome, titolo, corso, argomenti = "", codice, semeS
   y += 15 + n.corpo * 0.84;
   for (const r of n.righe) { p.push(testo(S, Math.round(y), r, n.corpo, 700, INK, { tra: -Math.round(n.corpo * 0.18) / 10 })); y += n.corpo * 1.04; }
   y += 42 - n.corpo * 1.04;
-  p.push(testo(S, Math.round(y), "per aver completato tutte le tappe e superato tutte le prove del corso", 17, 400, TESTO));
-  y += 44;
-  for (const r of aCapo(titolo, 31, 600, largo)) { p.push(testo(S, Math.round(y), r, 31, 600, INK, { tra: -0.6 })); y += 36; }
-  const sotto = [corso && `Corso «${corso}» di Ovia Academy`, argomenti].filter(Boolean), ultima = Math.round(y - 4 + (sotto.length - 1) * 20);
-  sotto.forEach((r, i) => p.push(testo(S, Math.round(y - 4 + i * 20), r, 14.5, 400, MUTO)));
-  if (prova) p.push(...provaFinale(S, ultima + (stretto ? 30 : 34), 15.5, prova));
+  p.push(testo(S, Math.round(y), "per aver completato tutte le tappe e le prove dei guardiani del corso", 17, 400, TESTO));
+  // il nome del corso, a che cosa serve, gli argomenti
+  y += 45;
+  const t = componiTitolo(titolo, largo, [35, 34, 33, 32, 31, 30, 29]);
+  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += 38; }
+  y -= 8;
+  if (sottotitolo) { p.push(testo(S, Math.round(y), curvo(sottotitolo), 18, 400, TESTO)); y += 25; }
+  if (argomenti) { p.push(testo(S, Math.round(y), curvo(argomenti), 14.5, 400, MUTO)); y += 25; }
+  if (prova) p.push(...provaFinale(S, Math.round(y + (stretto ? 6 : 11)), 15.5, prova));
 
   // che cosa c'è dietro: i numeri del percorso, a distanza uguale; l'ultimo sta sopra il codice, come le altre colonne
   const COLONNE = [0, 228, 456], yn = 616 + giu, larghi = numeri.map(([v, t]) => Math.max(larghezza(String(v), 28, 600, -0.6), larghezza(t, 14)));
@@ -251,7 +260,7 @@ export function certificato({ nome, titolo, corso, argomenti = "", codice, semeS
 }
 
 // ---- L'anteprima che si vede quando il certificato viene condiviso (1200 × 627, il formato di LinkedIn) ----
-export function anteprima({ nome, titolo, codice, semeSigillo = codice, emesso_il, prova = null }) {
+export function anteprima({ nome, titolo, sottotitolo = "", codice, semeSigillo = codice, emesso_il, prova = null }) {
   const W = 1200, H = 627, X = 846, S = 64, largo = 560, p = [], chi = pulisciNome(nome) || "Ovia Academy";
   p.push({ t: "rett", x: X, y: 0, w: W - X, h: H, pieno: BLU }, ...sigillo(codice, X, 286, 208, { sp: 0.8, seme: semeSigillo }));
   p.push(...marchio(S, 100, 27), { t: "rett", x: S + 131, y: 72, w: 1, h: 31, pieno: LINEA }, testo(S + 149, 97, "Academy", 20, 400, MUTO));
@@ -260,7 +269,9 @@ export function anteprima({ nome, titolo, codice, semeSigillo = codice, emesso_i
   let y = 206 + 30 + n.corpo * 0.9;
   for (const r of n.righe) { p.push(testo(S, Math.round(y), r, n.corpo, 700, INK, { tra: -Math.round(n.corpo * 0.18) / 10 })); y += n.corpo * 1.03; }
   y += 54 - n.corpo * 1.03;
-  for (const r of aCapo(titolo, 31, 600, largo - 20)) { p.push(testo(S, Math.round(y), r, 31, 600, INK, { tra: -0.5 })); y += 38; }
+  const t = componiTitolo(titolo, largo - 36, [36, 35, 34, 33, 32, 31, 30]);
+  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += 41; }
+  if (sottotitolo) p.push(testo(S, Math.round(y - 5), curvo(sottotitolo), 21, 400, TESTO));
   if (prova) p.push(...provaFinale(S, 526, 21, prova, false));
   p.push(testo(S, 562, `${dataEstesa(emesso_il)}  ·  ${codice}`, 21, 400, TESTO));
   p.push(testo(W - 48, 562, VERIFICA, 21, 600, BIANCO, { allinea: "d" }));
