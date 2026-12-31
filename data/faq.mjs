@@ -4,6 +4,8 @@
 // Testo semplice; **grassetto** e [link](/percorso) sono ammessi.
 // =====================================================================
 
+import { A_RATE, PREZZO } from './academy.mjs';
+
 export const FAQ_CATEGORIE = [
   { id: 'ovia', label: 'Ovia e il metodo' },
   { id: 'process-check', label: 'Process Check' },
@@ -21,7 +23,7 @@ export const FAQ = [
   { c: 'ovia', home: true, q: 'Cos’è Ovia, in parole semplici?',
     a: 'Ovia progetta sistemi con l’intelligenza artificiale che preparano il lavoro ripetitivo, come email, documenti, chiamate e scadenze, e poi si fermano ad aspettare una persona. Ci sono tre modi per lavorare con noi: **impari** a dirigere e governare l’AI con Ovia Academy, **usi** uno strumento già pronto, oppure ci **fai costruire** un sistema sul tuo modo di lavorare.' },
   { c: 'ovia', home: true, q: 'Impara, Usa, Fai costruire: qual è quello giusto per me?',
-    a: '**Impara**, se vuoi capire prima di spendere o saperlo fare tu: [Ovia Academy](/academy/) è un corso pratico: 29 €, una volta sola. **Usa**, se vuoi togliere presto un lavoro ripetitivo: [Ovia Inbox](/servizi/inbox.html), [Ovia Sonar](/sonar.html) e la [suite per il sovraindebitamento](/sovraindebitamento.html) sono già costruiti. **Fai costruire**, se il tuo modo di lavorare non sta in un programma già fatto: si parte dal Process Check. Se hai un dubbio, [tre domande in home](/#trova-la-tua-strada) ti dicono da dove partire.' },
+    a: `**Impara**, se vuoi capire prima di spendere o saperlo fare tu: [Ovia Academy](/academy/) è un corso pratico: ${PREZZO.euro} €, anche in ${A_RATE}. **Usa**, se vuoi togliere presto un lavoro ripetitivo: [Ovia Inbox](/servizi/inbox.html), [Ovia Sonar](/sonar.html) e la [suite per il sovraindebitamento](/sovraindebitamento.html) sono già costruiti. **Fai costruire**, se il tuo modo di lavorare non sta in un programma già fatto: si parte dal Process Check. Se hai un dubbio, [tre domande in home](/#trova-la-tua-strada) ti dicono da dove partire.` },
   { c: 'ovia', q: 'Che cosa vuol dire il pallino blu?',
     a: '«In attesa». È il punto in cui il sistema si ferma e aspetta una persona: una risposta da inviare, un documento da firmare, un dato da confermare. Lo trovi nel nostro logo e in ogni strumento, perché è la regola che non cambia mai: Ovia prepara, tu decidi.' },
   { c: 'ovia', home: true, q: 'In cosa siete diversi da chi vende un software o un chatbot?',
@@ -93,7 +95,7 @@ export const FAQ = [
 
   // ---------------- Costi e contratto ----------------
   { c: 'costi', home: true, q: 'Quanto costa?',
-    a: 'Dipende dalla strada. Il corso di [Ovia Academy](/academy/) costa 29 €, una volta sola. Gli strumenti pronti hanno il prezzo scritto nella loro pagina, quando è fisso. Per un sistema su misura c’è un costo di attivazione e un canone mensile che include manutenzione, aggiornamenti e supporto umano. Ti diamo numeri precisi solo dopo il Process Check, quando sappiamo cosa serve davvero e quanto tempo ti fa recuperare.' },
+    a: `Dipende dalla strada. Il corso di [Ovia Academy](/academy/) costa ${PREZZO.euro} €, anche in ${A_RATE} al mese senza interessi. Gli strumenti pronti hanno il prezzo scritto nella loro pagina, quando è fisso. Per un sistema su misura c’è un costo di attivazione e un canone mensile che include manutenzione, aggiornamenti e supporto umano. Ti diamo numeri precisi solo dopo il Process Check, quando sappiamo cosa serve davvero e quanto tempo ti fa recuperare.` },
   { c: 'costi', q: 'Perché c’è un canone mensile?',
     a: 'Perché un sistema AI non è un file che si consegna e si dimentica: va mantenuto, aggiornato quando cambiano strumenti e modelli, e migliorato sulla base di come lo usa il tuo team. Il canone copre questo lavoro e il supporto di una persona reale.' },
   { c: 'costi', q: 'Come faccio a sapere se l’investimento conviene?',

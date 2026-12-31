@@ -8,7 +8,7 @@ export const PRIVACY_ACADEMY = [
   ["account", "account"],
   [": nome, indirizzo email, password (conservata in forma non leggibile), data di iscrizione e di ultimo accesso;", ": name, email address, password (stored in unreadable form), sign-up date and last access;"],
   ["acquisto", "purchase"],
-  [": corso, numero di posti, importo, data, esito del pagamento, versione delle condizioni accettata ed eventuale recesso. Il pagamento avviene sulla pagina di Stripe: non riceviamo e non conserviamo i dati della carta;", ": course, number of seats, amount, date, payment outcome, version of the terms accepted and any withdrawal. Payment takes place on Stripe’s page: we neither receive nor store card details;"],
+  [": corso, numero di posti, importo, data, esito del pagamento, versione delle condizioni accettata ed eventuale recesso. Il pagamento avviene sulla pagina di Stripe: non riceviamo e non conserviamo i dati della carta. Se paghi a rate registriamo anche quante ne hai pagate, le date e l'esito di ogni addebito; la carta per le rate successive la conserva Stripe;", ": course, number of seats, amount, date, payment outcome, version of the terms accepted and any withdrawal. Payment takes place on Stripe’s page: we neither receive nor store card details. If you pay in instalments we also record how many you have paid, the dates and the outcome of each charge; the card used for the following instalments is stored by Stripe;"],
   ["fatturazione", "invoicing"],
   [", quando serve la fattura: nome o ragione sociale, indirizzo, codice fiscale o partita IVA, codice destinatario o PEC;", ", when an invoice is needed: name or company name, address, tax code or VAT number, recipient code or certified email;"],
   ["progressi", "progress"],

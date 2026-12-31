@@ -5,6 +5,8 @@
 // I nomi e l'ordine non si cambiano pagina per pagina: si cambiano qui.
 // =====================================================================
 
+import { A_RATE, PREZZO } from './academy.mjs';
+
 // Dove porta «Impara»: le pagine dell'Academy.
 export const ACADEMY = '/academy/';
 export const SONAR = '/sonar.html';
@@ -35,7 +37,7 @@ export const MODI = {
       { id: 'impara', nome: 'Impara', h: 'Impari a dirigere e governare l’AI.',
         p: 'Ovia Academy è un corso pratico, anche per chi non sa programmare: le domande da fare, i dati da proteggere, i punti in cui deve decidere una persona.',
         punti: ['Circa 8 ore, a tappe da 3–5 minuti', 'Alla fine hai in mano il Piano del tuo progetto', 'La prima parte è gratis, senza registrazione'],
-        nota: '29 €, una volta sola', cta: 'Vai a Ovia Academy', href: ACADEMY },
+        nota: `${PREZZO.euro} €, anche in ${A_RATE}`, cta: 'Vai a Ovia Academy', href: ACADEMY },
       { id: 'usa', nome: 'Usa', h: 'Accendi uno strumento già pronto.',
         p: 'Già costruiti: li configuriamo sul tuo studio e cominci a usarli.',
         nota: 'Ognuno funziona da solo', cta: 'Guarda gli strumenti', href: '#usa' },
@@ -68,7 +70,7 @@ export const MODI = {
         'costruire+posta': { modo: 'costruire', h: 'Parti dal Process Check, dalla tua posta.', p: 'Le email toccano tutto il resto: si parte da quelle e si collegano agli strumenti che usi già. Se hai fretta, Ovia Inbox è già pronta.' },
         'costruire+clienti': { modo: 'costruire', h: 'Parti dal Process Check.', p: 'Costruiamo la strada dal primo contatto all’appuntamento: risposte in pochi minuti, e i messaggi importanti li approvi tu.' },
         'costruire+boh': { modo: 'costruire', h: 'Parti dal Process Check.', p: 'Non serve saperlo prima: guardiamo insieme il tuo lavoro vero e ti diciamo da dove conviene partire. Trenta minuti, senza impegno.' },
-        'costruire+boh+me': { modo: 'impara', h: 'Prima il corso, poi il sistema.', p: 'Per farci costruire qualcosa serve un’idea chiara. Il corso costa 29 € e ti fa arrivare con un Piano scritto: da lì il Process Check diventa molto più utile.' },
+        'costruire+boh+me': { modo: 'impara', h: 'Prima il corso, poi il sistema.', p: `Per farci costruire qualcosa serve un’idea chiara. Il corso costa ${PREZZO.euro} €, anche a rate, e ti fa arrivare con un Piano scritto: da lì il Process Check diventa molto più utile.` },
       },
       altro: { impara: 'Vuoi capire prima di spendere: il corso.', usa: 'Vuoi partire subito: gli strumenti pronti.', costruire: 'Il tuo lavoro è particolare: lo costruiamo noi.' },
     },
@@ -81,7 +83,7 @@ export const MODI = {
       { id: 'impara', nome: 'Learn', h: 'Learn to lead an AI\u00a0project.',
         p: 'Ovia Academy is a practical course, even for people who can’t code: the questions to ask, the data to protect, the points where a person must decide. In Italian for now.',
         punti: ['About 6 hours, in 3–5 minute steps', 'You finish with the Plan for your own project', 'The first part is free, no sign-up'],
-        nota: '€29, one-off payment', cta: 'Go to Ovia Academy', href: ACADEMY, it: true },
+        nota: `€${PREZZO.euro}, or ${PREZZO.rate.quante} monthly payments of €${PREZZO.rate.euro}`, cta: 'Go to Ovia Academy', href: ACADEMY, it: true },
       { id: 'usa', nome: 'Use', h: 'Switch on a ready-made tool.',
         p: 'Already built: we set them up for your firm and you start using them.',
         nota: 'Each one works on its own', cta: 'See the tools', href: '#usa' },

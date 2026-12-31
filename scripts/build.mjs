@@ -12,6 +12,7 @@ import { buildHome } from './build-home.mjs';
 import { buildAcademy, ACADEMY_PAGINE, academyLlms } from './build-academy.mjs';
 import { build404 } from './build-404.mjs';
 import { FAQ } from '../data/faq.mjs';
+import { A_RATE, PREZZO } from '../data/academy.mjs';
 import { ACADEMY, SONAR } from '../data/modi.mjs';
 import { A_MANO, conTestata } from './lib/testate.mjs';
 import { mettiIngresso } from './lib/ingresso.mjs';
@@ -105,7 +106,7 @@ ${urls.map(u => `  <url><loc>${SITE.url}${u.loc}</loc>${u.lm ? `<lastmod>${u.lm}
 > Ovia (L3 Innovation Srl) progetta sistemi con l'intelligenza artificiale che preparano il lavoro ripetitivo (email, documenti, chiamate, scadenze) e si fermano ad aspettare una persona prima di ogni passo che conta: è il significato del pallino blu del logo, «in attesa». Per studi professionali (commercialisti, avvocati, consulenti del lavoro) e imprese italiane. ${SITE.positioning}
 
 ## Tre modi di lavorare con Ovia
-- Impara: [Ovia Academy](${SITE.url}${ACADEMY}), corso pratico per imparare a dirigere e governare l’AI, anche senza saper programmare. 29 €, una volta sola.
+- Impara: [Ovia Academy](${SITE.url}${ACADEMY}), corso pratico per imparare a dirigere e governare l’AI, anche senza saper programmare. ${PREZZO.euro} €, anche in ${A_RATE} al mese senza interessi.
 - Usa: strumenti già pronti, da configurare sullo studio: [Ovia Inbox](${SITE.url}/servizi/inbox.html), [Ovia Sonar](${SITE.url}${SONAR}), [suite per il sovraindebitamento](${SITE.url}/sovraindebitamento.html).
 - Fai costruire: un [sistema su misura](${SITE.url}/servizi/). Primo passo: il Process Check, un'analisi di 30 minuti del flusso di lavoro reale, senza impegno.
 

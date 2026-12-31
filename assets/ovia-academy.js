@@ -152,29 +152,20 @@
     $$('main > section[id]').forEach(function (s) { io.observe(s); });
   })();
 
-  /* ---------- Posti per gruppi ---------- */
+  /* ---------- Le rate: che cosa è aperto dopo ognuna ---------- */
   (function () {
-    var c = $('[data-calcolo]');
+    var c = $('[data-scala]');
     if (!c) return;
-    var o = JSON.parse(c.getAttribute('data-calcolo')), ui = $('[data-calc-ui]', c), r = $('input[type=range]', c), out = $('output', c);
-    var tot = $('[data-tot]', c), lab = $('[data-tot-l]', c), dritta = $('[data-dritta]', c), a = $('[data-compra-posti]', c), righe = $$('tr[data-da]', c);
-    var fascia = function (n) { return o.fasce.filter(function (f) { return n >= f.da; }).pop(); };
-    var nf = function (n) { return n.toLocaleString('it-IT') + ' €'; };
+    var o = JSON.parse(c.getAttribute('data-scala')), ui = $('[data-scala-ui]', c), r = $('input', ui), out = $('output', ui), mondi = $$('li', c), dice = $('[data-scala-d]', c), tutte = o.mondi.length;
     var agg = function () {
-      var n = +r.value, f = fascia(n), t = n * f.euro;
-      out.textContent = n; lab.textContent = n + ' × ' + f.euro + ' €, IVA inclusa'; tot.textContent = nf(t);
-      r.style.setProperty('--pc', ((n - r.min) / (r.max - r.min) * 100) + '%');
-      righe.forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-da') === f.da); });
-      a.href = o.link + (n > 1 ? '?posti=' + n : ''); a.textContent = 'Acquista ' + n + ' posti · ' + nf(t);
-      // onestà: se con qualche posto in più si spende meno, lo diciamo
-      var meglio = o.fasce.filter(function (x) { return x.da > n && x.da * x.euro < t; })[0];
-      dritta.innerHTML = '';
-      if (meglio) {
-        dritta.appendChild(d.createTextNode('Con ' + meglio.da + ' posti spendi meno: ' + nf(meglio.da * meglio.euro) + '. '));
-        var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Passa a ' + meglio.da; b.addEventListener('click', function () { r.value = meglio.da; agg(); r.focus(); }); dritta.appendChild(b);
-      }
+      var n = +r.value, aperti = o.mondi[n - 1];
+      out.textContent = n; r.style.setProperty('--pc', ((n - 1) / (tutte - 1) * 100) + '%');
+      mondi.forEach(function (x, i) { x.classList.toggle('on', i < aperti); });
+      dice.textContent = (n === 1 ? 'Con la prima rata, ' : 'Con ' + n + ' rate, ') + n * o.euro + ' €, hai ' + (n === tutte ? 'tutto: ' + aperti + ' mondi, la prova finale e il certificato.' : aperti + ' mondi su ' + mondi.length + '.');
+      r.setAttribute('aria-valuetext', dice.textContent);
     };
-    ui.hidden = false; r.addEventListener('input', agg); agg();
+    mondi.forEach(function (x, i) { x.addEventListener('click', function () { r.value = o.mondi.findIndex(function (m) { return m > i; }) + 1; agg(); }); });
+    ui.hidden = false; c.classList.add('viva'); r.addEventListener('input', agg); agg();
   })();
 
   /* ---------- Barra d'acquisto sul telefono ---------- */

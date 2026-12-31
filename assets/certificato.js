@@ -222,7 +222,8 @@ export function certificato({ nome, titolo, sottotitolo = "", argomenti = "", co
   p.push(...marchio(S, 118, 23), { t: "rett", x: S + 112, y: 94, w: 1, h: 27, pieno: LINEA }, testo(S + 127, 115, "Academy", 17, 400, MUTO));
 
   // con la prova finale e un nome su due righe lo spazio è poco: il testo sale e i numeri scendono di qualche punto
-  const n = componiNome(chi, largo, [72, 66, 60, 54, 49, 43, 39, 35, 31], 49), stretto = prova && n.righe.length > 1, sali = stretto ? 16 : 0, giu = stretto ? 7 : 0;
+  const n = componiNome(chi, largo, [72, 66, 60, 54, 49, 43, 39, 35, 31], 49), t = componiTitolo(titolo, largo, [35, 34, 33, 32, 31, 30, 29]);
+  const stretto = prova && n.righe.length > 1, sali = stretto ? (t.righe.length > 1 ? 24 : 16) : 0, giu = stretto ? 7 : 0;
   p.push(testo(S, 224 - sali, "Certificato di completamento", 38, 600, BLU, { tra: -0.8 }));
   let y = 278 - sali;
   p.push(testo(S, y, "Rilasciato a", 17, 400, MUTO));
@@ -232,9 +233,8 @@ export function certificato({ nome, titolo, sottotitolo = "", argomenti = "", co
   p.push(testo(S, Math.round(y), "per aver completato tutte le tappe e le prove dei guardiani del corso", 17, 400, TESTO));
   // il nome del corso, a che cosa serve, gli argomenti
   y += 45;
-  const t = componiTitolo(titolo, largo, [35, 34, 33, 32, 31, 30, 29]);
-  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += 38; }
-  y -= 8;
+  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += t.corpo * 1.17; }
+  y += (t.righe.length > 1 ? 32 : 30) - t.corpo * 1.17;
   if (sottotitolo) { p.push(testo(S, Math.round(y), curvo(sottotitolo), 18, 400, TESTO)); y += 25; }
   if (argomenti) { p.push(testo(S, Math.round(y), curvo(argomenti), 14.5, 400, MUTO)); y += 25; }
   if (prova) p.push(...provaFinale(S, Math.round(y + (stretto ? 6 : 11)), 15.5, prova));
@@ -270,8 +270,8 @@ export function anteprima({ nome, titolo, sottotitolo = "", codice, semeSigillo 
   for (const r of n.righe) { p.push(testo(S, Math.round(y), r, n.corpo, 700, INK, { tra: -Math.round(n.corpo * 0.18) / 10 })); y += n.corpo * 1.03; }
   y += 54 - n.corpo * 1.03;
   const t = componiTitolo(titolo, largo - 36, [36, 35, 34, 33, 32, 31, 30]);
-  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += 41; }
-  if (sottotitolo) p.push(testo(S, Math.round(y - 5), curvo(sottotitolo), 21, 400, TESTO));
+  for (const r of t.righe) { p.push(testo(S, Math.round(y), r, t.corpo, 600, INK, { tra: t.tra })); y += t.corpo * 1.17; }
+  if (sottotitolo) p.push(testo(S, Math.round(y + 37 - t.corpo * 1.17), curvo(sottotitolo), 21, 400, TESTO));
   if (prova) p.push(...provaFinale(S, 526, 21, prova, false));
   p.push(testo(S, 562, `${dataEstesa(emesso_il)}  ·  ${codice}`, 21, 400, TESTO));
   p.push(testo(W - 48, 562, VERIFICA, 21, 600, BIANCO, { allinea: "d" }));

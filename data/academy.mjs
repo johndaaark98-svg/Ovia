@@ -19,9 +19,11 @@ export const VENDITORE = {
   email: 'oviaitalia@gmail.com',
 };
 
-// Fasce di prezzo per posto, IVA inclusa. Oltre `max` si scrive a Ovia.
-export const PREZZI = { fasce: [{ da: 1, euro: 29 }, { da: 5, euro: 24 }, { da: 10, euro: 19 }], max: 50 };
-export const prezzoPosto = n => PREZZI.fasce.filter(f => n >= f.da).at(-1).euro;
+// Un posto costa uguale per tutti, IVA inclusa. Oltre `max` posti si scrive a Ovia.
+// A rate: ognuna si paga prima e apre una parte del corso; `mondi` dice quanti ne sono aperti dopo ogni rata.
+// Sono gli stessi numeri di src/lib/catalogo.js sulla piattaforma (scaglioni, rate): si cambiano insieme.
+export const PREZZO = { euro: 200, max: 50, rate: { quante: 10, euro: 20, mondi: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } };
+export const A_RATE = `${PREZZO.rate.quante} rate da ${PREZZO.rate.euro} €`;
 
 export const RECESSO_GIORNI = 14;
 export const GARANZIA_MESI = 24;
@@ -32,7 +34,7 @@ export const TUTOR = { ora: 20, giorno: 60 };
 export const CORSO = {
   slug: 'project-management-sistemi-ai',
   // il nome del corso è uno solo: sulla pagina, sul certificato e su LinkedIn (`titolo` nel catalogo della piattaforma)
-  titolo: 'Project Management dei Sistemi AI',
+  titolo: 'Project Management e Governance dei sistemi AI',
   // a che cosa serve: sta sotto il nome (`sottotitolo` nel catalogo della piattaforma)
   sottotitolo: 'Per dirigere e governare l’AI, anche con dati riservati',
   path: '/academy/project-management-sistemi-ai.html',
@@ -70,14 +72,16 @@ export const LINK = {
   corsi: PIATTAFORMA + '/corsi',
   attiva: PIATTAFORMA + '/attiva',
   recesso: PIATTAFORMA + '/recesso',
+  rate: `${PIATTAFORMA}/rate/${CORSO.slug}`,
   acquista: (posti = 1) => `${PIATTAFORMA}/acquista/${CORSO.slug}${posti > 1 ? `?posti=${posti}` : ''}`,
+  aRate: `${PIATTAFORMA}/acquista/${CORSO.slug}?rate=1`,
   regalo: `${PIATTAFORMA}/acquista/${CORSO.slug}?regalo=1`,
 };
 
 export const HUB = '/academy/';
 export const CONDIZIONI = '/academy/condizioni.html';
-export const CONDIZIONI_VERSIONE = '1.2';
-export const CONDIZIONI_DATA = '30 dicembre 2026';
+export const CONDIZIONI_VERSIONE = '1.3';
+export const CONDIZIONI_DATA = '31 dicembre 2026';
 
 // ---------------------------------------------------------------------
 // PROGRAMMA: dodici mondi, nell'ordine in cui si attraversano.
@@ -175,13 +179,13 @@ export const MONDI = [
 export const T = {
   seo: {
     title: `${CORSO.titolo}: corso online da zero | Ovia`,
-    desc: `Il corso per dirigere e governare l’AI anche se non sai programmare: 12 mondi in 3D, un’insegnante virtuale alla lavagna, il piano del tuo progetto e il certificato. ${PREZZI.fasce[0].euro} €, primo mondo gratis.`,
+    desc: `Il corso per dirigere e governare l’AI anche se non sai programmare: 12 mondi in 3D, un’insegnante virtuale alla lavagna, il piano del tuo progetto e il certificato. ${PREZZO.euro} €, anche a rate.`,
   },
   hero: {
     et: 'Corso online da zero · circa 8 ore, quando vuoi',
     h1: 'Per dirigere e\u00a0governare l’AI.', // seconda riga del titolo: la prima è il nome del corso
     lead: 'Anche se non sai programmare. Dodici mondi in 3D, un’insegnante alla lavagna in ognuno, 70 lezioni da pochi minuti. E un risultato da portare via: il piano del tuo progetto, pronto da dare a chi lo costruirà.',
-    nota: 'IVA inclusa, un pagamento solo. Hai 14 giorni per ripensarci.',
+    nota: `IVA inclusa, anche in ${A_RATE} senza interessi. Hai ${RECESSO_GIORNI} giorni per ripensarci.`,
     gioca: 'Gioca gratis il primo mondo',
     qui: 'Gioca qui',
     quiNota: 'il primo mondo è gratis, senza registrazione',
@@ -304,17 +308,25 @@ export const T = {
   },
   prezzo: {
     h: 'Quanto costa',
-    p: 'Poco, di proposito: vogliamo che lo facciano in tanti. Il prezzo è uno, è scritto qui e vale per tutti.',
+    p: `${PREZZO.euro} € a persona, IVA inclusa. Li paghi insieme o in dieci mesi, senza interessi: la cifra non cambia.`,
     uno: {
-      h: 'Per te', sotto: 'IVA inclusa, una volta sola',
-      voci: ['Tutto il corso, con Chiara alla lavagna e la tutor a ogni ora', 'Il Piano del tuo progetto in PDF e i fogli di lavoro', 'Il certificato con il codice di verifica', 'Computer, tablet e telefono, con i progressi salvati', `Accesso senza scadenza, garantito per almeno ${GARANZIA_MESI} mesi`, `Rimborso completo entro ${RECESSO_GIORNI} giorni`],
-      cta: 'Iscriviti',
+      h: 'Tutto insieme', cifra: PREZZO.euro, sotto: 'IVA inclusa, una volta sola',
+      voci: ['Il corso si apre per intero, subito', 'Vai al passo che vuoi, anche tutto in un fine settimana', 'Puoi comprarlo per te, per un’altra persona o per un gruppo', `Rimborso completo entro ${RECESSO_GIORNI} giorni`],
+      cta: `Iscriviti · ${PREZZO.euro} €`, piu: ['È per un’altra persona?', 'Compralo come regalo'],
+    },
+    rate: {
+      h: `In ${PREZZO.rate.quante} rate`, cifra: PREZZO.rate.euro, accanto: 'al mese', sotto: `IVA inclusa, senza interessi. In tutto ${PREZZO.rate.quante * PREZZO.rate.euro} €`,
+      voci: ['La prima rata apre i primi tre mondi', 'Ogni mese si apre il mondo dopo. Con la decima è tutto aperto', 'Hai fretta? Paghi una rata in anticipo, quando vuoi', 'Ti fermi quando vuoi, e ciò che hai aperto resta tuo'],
+      cta: `Comincia con ${PREZZO.rate.euro} €`, piu: `Con la carta, per un posto solo. Rimborso completo entro ${RECESSO_GIORNI} giorni.`,
+    },
+    scala: {
+      h: 'Che cosa hai aperto, mese per mese', etichetta: 'Rate pagate',
+      p: 'Sposta il cursore: vedi i mondi aperti e quanto hai pagato.',
     },
     team: {
-      h: 'Per il tuo gruppo', sotto: 'Studio, azienda, associazione, classe',
-      p: 'Compri i posti una volta e ricevi un codice. Ognuno crea il suo account, attiva il suo posto e ha progressi, Piano e certificato suoi.',
-      etichetta: 'Quante persone?', cta: 'Acquista i posti',
-      oltre: 'Più di 50 persone? Scrivici.',
+      h: 'Per lo studio, l’azienda, la classe',
+      p: `${PREZZO.euro} € a persona. Compri i posti una volta e ricevi un codice: ognuno crea il suo account, attiva il suo posto e ha progressi, Piano e certificato suoi.`,
+      cta: 'Acquista più posti', oltre: `Più di ${PREZZO.max} persone? Scrivici.`,
     },
   },
   recesso: {
@@ -331,7 +343,7 @@ export const T = {
   },
   fine: {
     h: 'Il primo mondo è gratis. Comincia da lì.',
-    p: 'Chiara alla lavagna, cinque lezioni, un laboratorio, un guardiano. Se ti piace come si impara qui dentro, gli altri undici mondi costano ' + `${PREZZI.fasce[0].euro} €. Se non ti piace, non hai speso niente.`,
+    p: `Chiara alla lavagna, cinque lezioni, un laboratorio, un guardiano. Se ti piace come si impara qui dentro, gli altri undici mondi costano ${PREZZO.euro} €, anche in ${A_RATE}. Se non ti piace, non hai speso niente.`,
   },
 };
 
@@ -347,11 +359,14 @@ export const FAQ_CORSO = [
   ['Come faccio a sapere se ho imparato davvero?', 'Alla fine c’è una prova su un caso che nel corso non hai mai visto: sei fogli da leggere, dodici domande e una decisione da scrivere. Tre domande sono decisive, perché lì un errore farebbe male a qualcuno: vanno prese tutte. Se vuoi, fai anche una prova d’ingresso prima di cominciare: alla fine vedi i due risultati uno accanto all’altro.'],
   ['Il corso basta per dirigere un progetto?', 'Ti insegna un metodo e te lo fa usare: scopo, tappe, conti, rischi, fornitori, sicurezza, collaudo. Non sostituisce l’esperienza, e su un sistema con dati veri servono anche uno sviluppatore esperto e chi segue la privacy. Il corso ti insegna quando chiamarli e che cosa chiedere.'],
   ['Devo avere già un progetto in mente?', 'No. Se ce l’hai, esci con il suo Piano. Se non ce l’hai, segui il caso guida: Terraferma, un’associazione inventata con problemi molto reali. Potrai tornare e rispondere quando il progetto arriva.'],
-  ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato. Non devi spiegare perché. Con il recesso si chiude l’accesso e l’eventuale certificato viene revocato.'],
+  ['E se non mi piace?', 'Hai 14 giorni dall’acquisto per recedere e riavere tutto quello che hai pagato, anche se hai già cominciato e anche se paghi a rate. Non devi spiegare perché. Con il recesso si chiude l’accesso e l’eventuale certificato viene revocato.'],
   ['Quando scade l’accesso?', 'Non scade. Lo garantiamo per almeno 24 mesi dall’acquisto. Se un giorno dovessimo chiudere il corso, ti avvisiamo 90 giorni prima, così hai il tempo di finirlo e di scaricare Piano e certificato.'],
-  ['Posso comprarlo per i miei collaboratori, o regalarlo?', 'Sì. Quando acquisti più posti ricevi un codice da girare a chi vuoi: ognuno crea il proprio account e attiva il suo posto. ' + `Da ${PREZZI.fasce[1].da} posti costa ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Per regalarne uno solo, quando acquisti spunta «È un regalo»: ricevi un codice da consegnare a chi vuoi tu.`],
-  ['Ricevo la fattura?', 'Se acquisti con partita IVA inserisci i dati al momento del pagamento e la ricevi da L3 Innovation S.r.l., la società che gestisce Ovia. In ogni caso ti arriva per email la conferma dell’ordine.'],
-  ['Come si paga?', 'Online, su una pagina protetta di Stripe: i metodi disponibili li vedi lì. I dati della tua carta non passano da noi. È un pagamento unico: nessun abbonamento, nessun rinnovo.'],
+  ['Posso comprarlo per i miei collaboratori, o regalarlo?', `Sì. Quando acquisti più posti ricevi un codice da girare a chi vuoi: ognuno crea il proprio account e attiva il suo posto. Il prezzo è lo stesso per ogni persona, ${PREZZO.euro} €. Per regalarne uno solo, quando acquisti spunta «È un regalo»: ricevi un codice da consegnare a chi vuoi tu. I regali e i posti per i gruppi si pagano tutti insieme.`],
+  ['Ricevo la fattura?', 'Se acquisti con partita IVA inserisci i dati al momento del pagamento e la ricevi da L3 Innovation S.r.l., la società che gestisce Ovia: una sola se paghi tutto insieme, una per ogni rata se paghi a rate. In ogni caso ti arriva per email la conferma dell’ordine.'],
+  ['Come si paga?', `Online, su una pagina protetta di Stripe. I dati della tua carta non passano da noi. Puoi pagare ${PREZZO.euro} € una volta sola, con i metodi che vedi lì, oppure ${A_RATE} al mese con la carta. Dopo la decima rata gli addebiti finiscono da soli: nessun rinnovo.`],
+  ['Come funzionano le rate?', `Paghi ${PREZZO.rate.euro} € al mese per ${PREZZO.rate.quante} mesi, senza interessi: in tutto ${PREZZO.euro} €, come chi paga insieme. Ogni rata apre una parte del corso: la prima i primi tre mondi, ognuna delle altre il mondo dopo. Se vuoi correre, ne paghi una in anticipo o paghi tutto il resto: il mondo si apre subito e il piano si accorcia.`],
+  ['Perché con le rate il corso non si apre tutto subito?', 'Perché così non fai un debito. Paghi ogni parte prima di riceverla, quindi non c’è un finanziamento, non ci sono interessi e non c’è niente da restituire se cambi idea.'],
+  ['Posso fermare le rate?', 'Quando vuoi, da solo, dalla pagina «Le tue rate»: non devi spiegare perché e non ci sono penali. I mondi che hai aperto restano tuoi, con i progressi e le risposte. Se più avanti vuoi continuare, riparti da dove eri e paghi una rata alla volta. Il certificato arriva quando li hai completati tutti e dodici.'],
   ['Il certificato vale come titolo?', 'No, ed è giusto dirlo prima. È un certificato di completamento: dice che hai fatto tutto il percorso e superato le prove, e chiunque può controllarlo con il codice. Non è un titolo di studio né una certificazione professionale, non è rilasciato da un ente accreditato e non abilita a nessuna professione.'],
   ['È una consulenza legale?', 'No. Il corso spiega in parole semplici le regole su dati e AI e ti insegna quali domande portare a chi se ne occupa. Per decidere sul tuo caso serve un avvocato o chi segue la privacy per te.'],
   ['Che fine fanno i miei dati e le risposte sul mio progetto?', 'Servono a farti usare il corso: account, progressi, Piano, certificato. Non li vendiamo. Le risposte sul progetto le vedi tu; se vuoi mandarcele per un preventivo, sei tu a deciderlo. Le domande che fai a Chiara noi non le conserviamo: per avere la risposta passano da un fornitore di AI negli Stati Uniti. Ti chiediamo solo di non scrivere da nessuna parte dati di clienti veri. I dettagli, compreso dove stanno i dati, sono nella [Privacy Policy](/privacy.html).'],
@@ -382,7 +397,7 @@ export const T_HUB = {
       ['Si giocano', 'Ogni argomento è un mondo da attraversare. Una tappa dura dai 3 ai 5 minuti: si fa anche in pausa.'],
       ['Si fanno sul tuo lavoro', 'Mentre impari rispondi a domande sul tuo progetto. Alla fine hai un documento da usare, non solo appunti.'],
       ['Si controllano', 'Prove alla fine di ogni mondo e un certificato con un codice che chiunque può verificare.'],
-      ['Restano tuoi', 'Paghi una volta. L’accesso non scade e riprendi da dove eri, da qualsiasi dispositivo.'],
+      ['Restano tuoi', 'Quello che paghi resta aperto: l’accesso non scade e riprendi da dove eri, da qualsiasi dispositivo.'],
     ],
   },
   certificato: {
@@ -392,7 +407,7 @@ export const T_HUB = {
   team: {
     h: 'Per lo studio, l’azienda, la classe.',
     p: 'Un progetto AI funziona se chi lo usa sa che cosa sta usando. Compri i posti una volta, ricevi un codice e lo giri a chi vuoi: ognuno ha i suoi progressi, il suo Piano e il suo certificato.',
-    cta: 'Calcola il prezzo per il tuo gruppo',
+    cta: 'Compra più posti',
   },
   prossimi: {
     h: 'Altri corsi sono in preparazione.',

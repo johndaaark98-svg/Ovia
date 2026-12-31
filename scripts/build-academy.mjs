@@ -7,7 +7,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { SITE } from '../data/prodotti.mjs';
 import {
-  CORSO, CERTIFICATO, LINK, HUB, CONDIZIONI, PREZZI, prezzoPosto, MONDI, T, T_HUB, FAQ_CORSO, VENDITORE,
+  CORSO, CERTIFICATO, LINK, HUB, CONDIZIONI, PREZZO, A_RATE, MONDI, T, T_HUB, FAQ_CORSO, VENDITORE,
 } from '../data/academy.mjs';
 import { head, header, footer, esc } from './lib/layout.mjs';
 import { LOGO_SVG } from './lib/logo.mjs';
@@ -20,9 +20,9 @@ const IMG = '/assets/academy/';
 const ALT = path => ({ it: path, en: null });
 const nn = i => String(i + 1).padStart(2, '0');
 const euro = n => `${n} €`;
-// nei titoli grandi il nome va a capo in un punto solo: «Project Management / dei Sistemi AI»
-const NOME = esc(CORSO.titolo).replace('Project Management', 'Project&nbsp;Management').replace('Sistemi AI', 'Sistemi&nbsp;AI');
-const UNO = PREZZI.fasce[0].euro;
+// nei titoli grandi il nome va a capo dove ha senso: «Project Management / e Governance / dei sistemi AI»
+const NOME = esc(CORSO.titolo).replace('Project Management', 'Project&nbsp;Management').replace('e Governance', 'e&nbsp;Governance').replace('dei sistemi AI', 'dei&nbsp;sistemi&nbsp;AI');
+const COSTA = euro(PREZZO.euro);
 // la foto della classe: il server che la conserva la prepara nella misura che serve
 const FOTO = '037e147dd5d38f8d74511b6d00b2f6c3_generated_ccc09edc.jpg';
 const foto = w => `https://media.base44.com/images/public/6b322e7b0ba6e858b856d31a/${FOTO}/v1/fill/w_${w},h_${Math.round(w * 9 / 16)},al_c,q_84,usm_0.66_1.00_0.01,enc_auto,quality_auto/${FOTO}`;
@@ -44,7 +44,7 @@ const ORG = { '@type': 'Organization', '@id': SITE.url + '/#organization', name:
 const LUCA = { '@type': 'Person', '@id': SITE.url + '/chi-siamo.html#luca-lorenzo', name: 'Luca Lorenzo', jobTitle: 'Fondatore e CEO', url: 'https://lucalorenzo.it/' };
 
 function ldCorso() {
-  const url = SITE.url + CORSO.path, f = PREZZI.fasce;
+  const url = SITE.url + CORSO.path;
   const offerta = (o) => ({ '@type': 'Offer', category: 'Paid', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', seller: { '@id': SITE.url + '/#organization' }, ...o });
   return {
     '@type': 'Course', '@id': url + '#corso', name: CORSO.titolo, description: T.seo.desc, url, inLanguage: 'it',
@@ -53,11 +53,7 @@ function ldCorso() {
     educationalCredentialAwarded: { '@type': 'EducationalOccupationalCredential', name: 'Certificato di completamento', credentialCategory: 'Certificato di completamento' },
     hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${CORSO.numeri.ore}H`, inLanguage: 'it', instructor: LUCA }],
     syllabusSections: MONDI.map((m, i) => ({ '@type': 'Syllabus', name: `Mondo ${i + 1}: ${m.nome}`, description: `${m.sotto}. ${m.impari.join('. ')}.` })),
-    offers: [
-      offerta({ name: 'Un posto', price: f[0].euro.toFixed(2), url: url + '#prezzo' }),
-      offerta({ name: `Da ${f[1].da} posti, prezzo a persona`, price: f[1].euro.toFixed(2), url: url + '#gruppi', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: f[1].da, maxValue: f[2].da - 1 } }),
-      offerta({ name: `Da ${f[2].da} posti, prezzo a persona`, price: f[2].euro.toFixed(2), url: url + '#gruppi', eligibleQuantity: { '@type': 'QuantitativeValue', minValue: f[2].da, maxValue: PREZZI.max } }),
-    ],
+    offers: [offerta({ name: 'Un posto', description: `Anche in ${A_RATE} al mese, senza interessi.`, price: PREZZO.euro.toFixed(2), url: url + '#prezzo' })],
   };
 }
 
@@ -85,6 +81,17 @@ function mondo(m, i) {
       </details></li>`;
 }
 
+// Che cosa è aperto dopo ogni rata: si legge anche senza JavaScript, con il cursore si guarda mese per mese.
+function scala(t) {
+  const R = PREZZO.rate, aperti = R.mondi[0];
+  return `<div class="ac-scala" data-scala='${JSON.stringify({ mondi: R.mondi, euro: R.euro })}'>
+      <div class="ac-scala-t"><div><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>
+        <div class="ac-scala-c" data-scala-ui hidden><label for="ac-mese">${esc(t.etichetta)} <output for="ac-mese">1</output></label><input type="range" id="ac-mese" min="1" max="${R.quante}" value="1" step="1"></div></div>
+      <ol>${MONDI.map((m, i) => `<li${i < aperti ? ' class="on"' : ''}><img src="${IMG}mondo-${nn(i)}-s.webp" alt="" width="276" height="207" loading="lazy" decoding="async"><span><b>${esc(m.nome)}</b><small>${esc(`${R.mondi.findIndex(n => n > i) + 1}ª rata`)}</small></span></li>`).join('')}</ol>
+      <p class="ac-scala-d" data-scala-d aria-live="polite">Con la prima rata, ${euro(R.euro)}, hai ${aperti} mondi su ${MONDI.length}.</p>
+    </div>`;
+}
+
 function paginaCorso() {
   const voci = [['Home', '/'], ['Ovia Academy', HUB], [CORSO.titolo, CORSO.path]], url = SITE.url + CORSO.path;
   const jsonld = [{ '@context': 'https://schema.org', '@graph': [
@@ -92,7 +99,7 @@ function paginaCorso() {
     ORG, ldCorso(), ldBriciole(voci),
     { '@type': 'FAQPage', '@id': url + '#domande', mainEntity: FAQ_CORSO.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
   ] }];
-  const h = T.hero, f = PREZZI.fasce, pr = T.prezzo;
+  const h = T.hero, pr = T.prezzo;
   const visual = vetrine();
   const pre = `<link rel="preload" as="image" href="${IMG}testata.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">\n<link rel="preload" as="image" href="${IMG}testata-900.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">`;
 
@@ -105,7 +112,7 @@ function paginaCorso() {
         <p class="ac-et">${esc(h.et)}</p>
         <h1 id="ac-h1">${NOME} <span>${esc(h.h1)}</span></h1>
         <p class="ac-lead">${esc(h.lead)}</p>
-        <div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a><a class="ac-btn ac-btn-g" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a></div>
+        <div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${LINK.acquista()}">Iscriviti · ${COSTA}</a><a class="ac-btn ac-btn-g" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a></div>
         <p class="ac-nota">${esc(h.nota)}<br>Hai già il corso? <a href="${LINK.accedi}">Accedi</a></p>
       </div>
     </div>
@@ -119,7 +126,7 @@ function paginaCorso() {
 
   <div class="ov-wrap"><dl class="ac-fatti">${T.fatti.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
 
-  <div class="ac-barra" data-barra><nav class="ov-wrap ac-barra-in" aria-label="In questa pagina"><strong>${esc(CORSO.titolo)}</strong><a href="#come-funziona">Come funziona</a><a href="#chiara">Chiara</a><a href="#programma">Programma</a><a href="#piano">Il Piano</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="${LINK.accedi}">Accedi</a><a class="ac-btn" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a></nav></div>
+  <div class="ac-barra" data-barra><nav class="ov-wrap ac-barra-in" aria-label="In questa pagina"><strong>${esc(CORSO.titolo)}</strong><a href="#come-funziona">Come funziona</a><a href="#chiara">Chiara</a><a href="#programma">Programma</a><a href="#piano">Il Piano</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="${LINK.accedi}">Accedi</a><a class="ac-btn" href="${LINK.acquista()}">Iscriviti · ${COSTA}</a></nav></div>
 
   <section class="ov-section" id="per-chi"><div class="ov-wrap ac-due">
     <div><h2 class="ov-h2">${esc(T.perChi.h)}</h2><p class="ov-lead">${esc(T.perChi.p)}</p></div>
@@ -181,7 +188,7 @@ function paginaCorso() {
   </div></section>
 
   <section class="ov-section" id="compreso"><div class="ov-wrap ac-due">
-    <div><h2 class="ov-h2">${esc(T.compreso.h)}</h2><p class="ov-lead">Tutto, per ${euro(UNO)}. Non ci sono livelli a pagamento né pezzi venduti a parte.</p></div>
+    <div><h2 class="ov-h2">${esc(T.compreso.h)}</h2><p class="ov-lead">Tutto, per ${COSTA}. Non ci sono livelli a pagamento, e niente da aggiungere dopo.</p></div>
     <ul class="ac-compreso">${T.compreso.voci.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('')}</ul>
   </div></section>
 
@@ -194,25 +201,20 @@ function paginaCorso() {
     <h2 class="ov-h2">${esc(pr.h)}</h2><p class="ov-lead">${esc(pr.p)}</p>
     <div class="ac-prezzi">
       <div class="ac-carta">
-        <h3>${esc(pr.uno.h)}</h3><p class="ac-euro">${UNO}<small>€</small></p><p class="sotto">${esc(pr.uno.sotto)}</p>
+        <h3>${esc(pr.uno.h)}</h3><p class="ac-euro">${pr.uno.cifra}<small>€</small></p><p class="sotto">${esc(pr.uno.sotto)}</p>
         <ul>${pr.uno.voci.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <a class="ac-btn ac-btn-w" href="${LINK.acquista()}">${esc(pr.uno.cta)} · ${euro(UNO)}</a>
-        <p class="piu">È per un’altra persona? <a href="${LINK.regalo}">Compralo come regalo</a></p>
+        <a class="ac-btn ac-btn-w" href="${LINK.acquista()}">${esc(pr.uno.cta)}</a>
+        <p class="piu">${esc(pr.uno.piu[0])} <a href="${LINK.regalo}">${esc(pr.uno.piu[1])}</a></p>
       </div>
-      <div class="ac-carta notte" id="gruppi" data-calcolo='${JSON.stringify({ fasce: PREZZI.fasce, max: PREZZI.max, link: LINK.acquista() })}'>
-        <h3>${esc(pr.team.h)}</h3><p class="sotto">${esc(pr.team.sotto)}</p>
-        <p class="desc">${esc(pr.team.p)}</p>
-        <table class="ac-fasce"><caption class="ac-sr">Prezzo per persona secondo il numero di posti, IVA inclusa</caption><thead><tr><th scope="col">Posti</th><th scope="col" style="text-align:right">A persona</th></tr></thead><tbody>${f.map((x, i) => `<tr data-da="${x.da}"><th scope="row">${f[i + 1] ? `da ${x.da} a ${f[i + 1].da - 1}` : `da ${x.da} a ${PREZZI.max}`}</th><td>${euro(x.euro)}</td></tr>`).join('')}</tbody></table>
-        <div class="ac-calc" data-calc-ui hidden>
-          <label for="ac-posti">${esc(pr.team.etichetta)} <output for="ac-posti">5</output></label>
-          <input type="range" id="ac-posti" min="2" max="${PREZZI.max}" value="5" step="1">
-          <div class="ac-tot"><span data-tot-l>5 × ${euro(prezzoPosto(5))}, IVA inclusa</span><strong data-tot>${euro(5 * prezzoPosto(5))}</strong></div>
-          <p class="ac-dritta" data-dritta aria-live="polite"></p>
-        </div>
-        <a class="ac-btn ac-btn-w" data-compra-posti href="${LINK.acquista(5)}">${esc(pr.team.cta)}</a>
-        <p class="piu"><a href="mailto:${VENDITORE.email}?subject=${encodeURIComponent('Ovia Academy per più di 50 persone')}">${esc(pr.team.oltre)}</a></p>
+      <div class="ac-carta notte" id="rate">
+        <h3>${esc(pr.rate.h)}</h3><p class="ac-euro">${pr.rate.cifra}<small>€</small> <em>${esc(pr.rate.accanto)}</em></p><p class="sotto">${esc(pr.rate.sotto)}</p>
+        <ul>${pr.rate.voci.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <a class="ac-btn ac-btn-w" href="${LINK.aRate}">${esc(pr.rate.cta)}</a>
+        <p class="piu">${esc(pr.rate.piu)}</p>
       </div>
     </div>
+    ${scala(pr.scala)}
+    <div class="ac-gruppi" id="gruppi"><h3>${esc(pr.team.h)}</h3><p>${esc(pr.team.p)}</p><div><a class="ac-btn ac-btn-l" href="${LINK.acquista(2)}">${esc(pr.team.cta)}</a><a class="ac-link" href="mailto:${VENDITORE.email}?subject=${encodeURIComponent(`Ovia Academy per più di ${PREZZO.max} persone`)}">${esc(pr.team.oltre)}</a></div></div>
     <div class="ac-ripensaci" id="recesso"><h3>${esc(T.recesso.h)}</h3><p>${esc(T.recesso.p)}</p><div><a class="ac-btn ac-btn-l" href="${LINK.recesso}">${esc(T.recesso.btn)}</a><a class="ac-link" href="${CONDIZIONI}">Condizioni di vendita</a></div></div>
   </div></section>
 
@@ -224,11 +226,11 @@ function paginaCorso() {
   </div></section>
 
   <section class="ov-wrap" id="inizia"><div class="ac-fine ac-blu">
-    <div><h2>${esc(T.fine.h)}</h2><p>${esc(T.fine.p)}</p><div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a><a class="ac-btn ac-btn-g" href="${LINK.acquista()}">Iscriviti · ${euro(UNO)}</a></div></div>
+    <div><h2>${esc(T.fine.h)}</h2><p>${esc(T.fine.p)}</p><div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${CORSO.prova}" data-prova>${esc(h.gioca)}</a><a class="ac-btn ac-btn-g" href="${LINK.acquista()}">Iscriviti · ${COSTA}</a></div></div>
     <img src="${IMG}mondo-12.webp" alt="" width="1040" height="780" loading="lazy" decoding="async">
   </div></section>
 
-  <div class="ac-compra" data-compra><p><strong>${euro(UNO)}</strong>una volta sola</p><a class="ac-btn" href="${LINK.acquista()}">Iscriviti</a></div>
+  <div class="ac-compra" data-compra><p><strong>${COSTA}</strong>o ${esc(A_RATE)}</p><a class="ac-btn" href="${LINK.acquista()}">Iscriviti</a></div>
 </main>` + certificatoScript + chiudi();
 }
 
@@ -248,7 +250,7 @@ function paginaHub() {
     <section class="ac-hub-h"><h1>${t.hero.h1.map(x => `<span>${esc(x)}</span>`).join(' ')}</h1><div><p class="ov-lead">${esc(t.hero.lead)}</p><p>Hai già un corso? <a class="ac-link" href="${LINK.accedi}">Accedi</a></p></div></section>
     <section class="ac-primo ac-blu" aria-labelledby="ac-primo-h">
       <div class="ac-primo-t"><p class="ac-et">${esc(t.corso.et)}</p><h2 id="ac-primo-h">${NOME}</h2><p>${esc(t.corso.p)}</p>
-        <dl><div><dt>${N.mondi}</dt><dd>mondi</dd></div><div><dt>${N.lezioni}</dt><dd>lezioni</dd></div><div><dt>${N.ore}</dt><dd>ore circa</dd></div><div><dt>${euro(UNO)}</dt><dd>una volta sola</dd></div></dl>
+        <dl><div><dt>${N.mondi}</dt><dd>mondi</dd></div><div><dt>${N.lezioni}</dt><dd>lezioni</dd></div><div><dt>${N.ore}</dt><dd>ore circa</dd></div><div><dt>${COSTA}</dt><dd>o ${esc(A_RATE)}</dd></div></dl>
         <div class="ac-ctas"><a class="ac-btn ac-btn-w" href="${CORSO.path}">${esc(t.corso.cta)}</a><a class="ac-btn ac-btn-g" href="${CORSO.prova}">Gioca gratis</a></div></div>
       <img src="${IMG}testata.webp" srcset="${IMG}testata-900.webp 900w, ${IMG}testata.webp 1600w" sizes="(max-width: 960px) 104vw, 860px" alt="Due isole del mondo 3D del corso, collegate da un ponte" width="1600" height="1045" fetchpriority="high" decoding="async">
     </section>
@@ -259,7 +261,7 @@ function paginaHub() {
   ${certificatoBlocco({ h: t.certificato.h, p: t.certificato.p })}
 
   <section class="ov-section"><div class="ov-wrap ac-coppia" aria-label="Gruppi e prossimi corsi">
-    <div class="ac-carta"><h2>${esc(t.team.h)}</h2><p>${esc(t.team.p)} Da ${PREZZI.fasce[1].da} posti ${euro(PREZZI.fasce[1].euro)} a persona, da ${PREZZI.fasce[2].da} posti ${euro(PREZZI.fasce[2].euro)}.</p><a class="ac-btn ac-btn-w" href="${CORSO.path}#gruppi">${esc(t.team.cta)}</a></div>
+    <div class="ac-carta"><h2>${esc(t.team.h)}</h2><p>${esc(t.team.p)} ${COSTA} a persona.</p><a class="ac-btn ac-btn-w" href="${CORSO.path}#gruppi">${esc(t.team.cta)}</a></div>
     <div class="ac-carta notte"><h2>${esc(t.prossimi.h)}</h2><p>${esc(t.prossimi.p)}</p><a class="ac-btn ac-btn-w" href="mailto:${VENDITORE.email}?subject=${encodeURIComponent('Ovia Academy: il corso che vorrei')}">${esc(t.prossimi.cta)}</a></div>
   </div></section>
 
@@ -339,6 +341,6 @@ export function buildAcademy({ log = console.log } = {}) {
 export const ACADEMY_PAGINE = [HUB, CORSO.path, CORSO.prova, CONDIZIONI, CERTIFICATO.verifica];
 export const academyLlms = () => `## Ovia Academy (corsi online)
 - [Ovia Academy](${SITE.url}${HUB}): i corsi di Ovia per chi deve decidere che cosa far fare all'AI e risponderne, senza programmare.
-- [${CORSO.titolo}](${SITE.url}${CORSO.path}): corso online in italiano per dirigere e governare l'AI, per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, un’insegnante virtuale alla lavagna in ogni mondo (creata con l'AI e dichiarata come tale), circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${UNO} € IVA inclusa, una volta sola; da ${PREZZI.fasce[1].da} posti ${PREZZI.fasce[1].euro} € a persona, da ${PREZZI.fasce[2].da} posti ${PREZZI.fasce[2].euro} €. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
+- [${CORSO.titolo}](${SITE.url}${CORSO.path}): corso online in italiano per dirigere e governare l'AI, per chi non programma. ${CORSO.numeri.mondi} mondi in 3D, ${CORSO.numeri.lezioni} lezioni da 3-5 minuti, ${CORSO.numeri.laboratori} laboratori, un’insegnante virtuale alla lavagna in ogni mondo (creata con l'AI e dichiarata come tale), circa ${CORSO.numeri.ore} ore. Si esce con il Piano di progetto in PDF e un certificato di completamento verificabile con un codice (attesta che il corso è stato completato: non è un titolo di studio né una certificazione professionale, e non è rilasciato da un ente accreditato). Prezzo ${COSTA} IVA inclusa, una volta sola oppure in ${A_RATE} al mese senza interessi (ogni rata si paga prima e apre una parte del corso; ci si può fermare quando si vuole). Per i gruppi il prezzo a persona è lo stesso. Recesso entro 14 giorni con rimborso completo. Primo mondo gratis e senza registrazione: ${SITE.url}${CORSO.prova}
 - [Verifica un certificato](${SITE.url}${CERTIFICATO.verifica}): chi riceve un certificato di Ovia Academy controlla qui il codice.
 - [Condizioni di vendita dei corsi](${SITE.url}${CONDIZIONI})`;
